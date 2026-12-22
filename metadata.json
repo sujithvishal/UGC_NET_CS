@@ -1,0 +1,6 @@
+{
+  "name": "UGC NET Prep Studio",
+  "description": "Interactive UGC NET Computer Science tutorial, visual diagram studio, section practice quizzes, and timed mock tests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
