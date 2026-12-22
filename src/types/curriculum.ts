@@ -55,6 +55,12 @@ export interface KeyFormula {
   note?: string;
 }
 
+export interface TopicTable {
+  title: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface Topic {
   id: string;
   title: string;
@@ -68,6 +74,7 @@ export interface Topic {
     body: string;
     points?: string[];
   }[];
+  tables?: TopicTable[];
   formulas: KeyFormula[];
   examTips: string[];
   examples: WorkedExample[];

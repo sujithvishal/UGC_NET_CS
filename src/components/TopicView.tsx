@@ -128,6 +128,48 @@ export const TopicView: React.FC<TopicViewProps> = ({
             ))}
           </div>
 
+          {/* Structured Reference & Truth Tables */}
+          {topic.tables && topic.tables.length > 0 && (
+            <div className="space-y-5">
+              {topic.tables.map((tbl, ti) => (
+                <div key={ti} className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+                  <h3 className="font-display text-base font-bold text-slate-900">
+                    {tbl.title}
+                  </h3>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs sm:text-sm border-collapse tabular-nums">
+                      <thead>
+                        <tr className="bg-slate-50 border-y border-slate-200 text-slate-700">
+                          {tbl.headers.map((h, hi) => (
+                            <th key={hi} className="py-2.5 px-3 text-left font-semibold whitespace-nowrap">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {tbl.rows.map((row, ri) => (
+                          <tr key={ri} className="hover:bg-slate-50/60">
+                            {row.map((cell, ci) => (
+                              <td
+                                key={ci}
+                                className={`py-2.5 px-3 align-top text-slate-700 ${
+                                  ci === 0 ? 'font-mono font-medium text-slate-900' : ''
+                                }`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Key Formulas & Exam Tips Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {topic.formulas.length > 0 && (

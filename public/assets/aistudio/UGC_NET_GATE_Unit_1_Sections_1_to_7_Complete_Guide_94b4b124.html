@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UGC NET & GATE CS — Unit 1 Complete Guide (Sections 1–7)</title>
+<style>
+:root{--ink:#182238;--muted:#5d687b;--blue:#2457b7;--line:#dce3ed;--pale:#f1f5ff;--green:#edf8f1;--amber:#fff6e8;--purple:#f6f0ff}
+*{box-sizing:border-box}body{margin:0;background:#edf1f6;color:var(--ink);font:15.5px/1.68 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:1120px;margin:25px auto;padding:0 16px}.hero{background:linear-gradient(135deg,#152744,#2759b6);color:white;padding:38px;border-radius:18px}.hero h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.12;margin:8px 0}.hero p{max-width:850px;color:#e4ebff}.tag{display:inline-block;border:1px solid #ffffff66;border-radius:50px;padding:4px 11px;margin:5px 5px 0 0;font-size:.83rem}.toc,.section{background:white;border:1px solid var(--line);border-radius:14px;margin:17px 0;padding:23px}.toc a{color:var(--blue);text-decoration:none;display:inline-block;margin:4px 12px 4px 0}.toc a:hover{text-decoration:underline}.section h2{color:#1e468d;margin:0 0 12px;font-size:1.55rem}.section h3{color:#294b7c;margin:21px 0 7px;font-size:1.12rem}.section h4{margin:14px 0 5px;color:#354b6c}.formula{font-family:Cambria,Georgia,serif;font-size:1.08rem;background:var(--pale);border-left:4px solid var(--blue);padding:11px 14px;border-radius:7px;margin:11px 0;overflow-wrap:anywhere}.example,.tip,.trap{padding:12px 15px;border-radius:9px;margin:12px 0}.example{background:var(--green);border:1px solid #cce7d4}.tip{background:var(--purple);border:1px solid #e3d5f5}.trap{background:var(--amber);border:1px solid #efd8ae}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f0f3f9}ul,ol{padding-left:24px}li{margin:5px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcff}.muted{color:var(--muted)}code{background:#f1f3f7;padding:1px 4px;border-radius:4px}pre{white-space:pre-wrap;background:#f3f5f9;padding:12px;border-radius:8px;overflow:auto}.chapter{border-top:1px solid var(--line);margin-top:20px;padding-top:10px}details{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:9px 0}summary{font-weight:650;cursor:pointer;color:#244a83}.small{font-size:.9rem;color:var(--muted)}.section-intro{font-size:1.04rem;color:#4c5a70}.footer{text-align:center;color:var(--muted);padding:22px}@media print{body{background:white;font-size:12px}.wrap{max-width:none}.hero{background:white;color:#111;border:2px solid #333}.hero p{color:#333}.toc{display:none}.section{break-inside:auto;box-shadow:none}.chapter{break-before:page}}
+</style></head><body><main class="wrap">
+<header class="hero"><div>UGC NET / GATE Computer Science · Discrete Structures and Optimization</div><h1>Unit 1: Complete Study Guide</h1><p>Detailed explanations of all seven sections, with definitions, formulas, worked examples, algorithms, exam shortcuts and common mistakes. Sections 1–5 consolidate the topics already studied; Sections 6 and 7 complete the Boolean Algebra and Optimization syllabus.</p><span class="tag">7 sections</span><span class="tag">Concepts + worked examples</span><span class="tag">Formula revision</span><span class="tag">Exam-focused</span></header>
+<nav class="toc"><b>Jump to a section</b><p>
+<a href="#s1">1. Mathematical Logic</a><a href="#s2">2. Sets and Relations</a><a href="#s3">3. Counting and Probability</a><a href="#s4">4. Algebraic Structures</a><a href="#s5">5. Graph Theory</a><a href="#s6">6. Boolean Algebra</a><a href="#s7">7. Optimization</a><a href="#master">Master formula sheet</a><a href="#practice">Self-check</a></p></nav>
+
+<section class="section" id="s1"><h2>Section 1 — Mathematical Logic</h2><p class="section-intro">Logic studies statements, their truth values, valid transformations and valid reasoning. It is foundational for proofs, digital systems and computer science.</p>
+<h3>1.1 Propositional logic</h3><p>A <b>proposition</b> is a declarative statement that is either true or false, but not both. A question or command is not a proposition. A proposition containing an unspecified variable is not a complete proposition until the variable is assigned or quantified.</p>
+<table><tr><th>Symbol</th><th>Name</th><th>Meaning / truth condition</th></tr><tr><td>¬P</td><td>Negation</td><td>True exactly when P is false.</td></tr><tr><td>P∧Q</td><td>Conjunction</td><td>True only when both are true.</td></tr><tr><td>P∨Q</td><td>Inclusive disjunction</td><td>True when at least one is true.</td></tr><tr><td>P→Q</td><td>Implication</td><td>False only when P is true and Q is false.</td></tr><tr><td>P↔Q</td><td>Biconditional</td><td>True when P and Q have the same truth value.</td></tr><tr><td>P⊕Q</td><td>Exclusive OR</td><td>True when exactly one of P,Q is true.</td></tr></table>
+<table><tr><th>P</th><th>Q</th><th>¬P</th><th>P∧Q</th><th>P∨Q</th><th>P→Q</th><th>P↔Q</th><th>P⊕Q</th></tr><tr><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td></tr><tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td></tr><tr><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td></tr></table>
+<div class="formula">P→Q ≡ ¬P∨Q &nbsp;&nbsp; | &nbsp;&nbsp; ¬(P→Q) ≡ P∧¬Q</div>
+<p><b>Converse:</b> Q→P. <b>Inverse:</b> ¬P→¬Q. <b>Contrapositive:</b> ¬Q→¬P. The original implication is equivalent only to its contrapositive; converse and inverse are equivalent to each other, but not generally to the original.</p>
+<h3>1.2 Tautology, contradiction and contingency</h3><p>A tautology is true under every assignment (P∨¬P). A contradiction is false under every assignment (P∧¬P). A contingency is true for some assignments and false for others. Two formulas are logically equivalent if their truth columns match for every assignment.</p>
+<h3>1.3 Propositional equivalence laws</h3>
+<table><tr><th>Law</th><th>Equivalence</th></tr><tr><td>Identity</td><td>P∧T≡P; P∨F≡P</td></tr><tr><td>Domination</td><td>P∨T≡T; P∧F≡F</td></tr><tr><td>Idempotent</td><td>P∨P≡P; P∧P≡P</td></tr><tr><td>Double negation</td><td>¬¬P≡P</td></tr><tr><td>Complement</td><td>P∨¬P≡T; P∧¬P≡F</td></tr><tr><td>Commutative</td><td>P∨Q≡Q∨P; P∧Q≡Q∧P</td></tr><tr><td>Associative</td><td>(P∨Q)∨R≡P∨(Q∨R), similarly ∧</td></tr><tr><td>Distributive</td><td>P∧(Q∨R)≡(P∧Q)∨(P∧R)</td></tr><tr><td>Distributive</td><td>P∨(Q∧R)≡(P∨Q)∧(P∨R)</td></tr><tr><td>Absorption</td><td>P∨(P∧Q)≡P; P∧(P∨Q)≡P</td></tr><tr><td>De Morgan</td><td>¬(P∧Q)≡¬P∨¬Q; ¬(P∨Q)≡¬P∧¬Q</td></tr><tr><td>Implication</td><td>P→Q≡¬P∨Q</td></tr><tr><td>Biconditional</td><td>P↔Q≡(P→Q)∧(Q→P)</td></tr></table>
+<h3>1.4 Normal forms: CNF, DNF, PDNF and PCNF</h3>
+<ul><li><b>Literal:</b> a variable or its negation.</li><li><b>DNF:</b> OR of AND terms, e.g. (P∧Q)∨(¬P∧R).</li><li><b>CNF:</b> AND of OR clauses, e.g. (P∨Q)∧(¬P∨R).</li><li><b>Minterm:</b> an AND term containing every variable exactly once, complemented or uncomplemented.</li><li><b>Maxterm:</b> an OR clause containing every variable exactly once.</li><li><b>PDNF:</b> OR of minterms corresponding to truth-table rows where output is 1.</li><li><b>PCNF:</b> AND of maxterms corresponding to rows where output is 0.</li></ul>
+<table><tr><th>Bit in truth-table row</th><th>Minterm literal</th><th>Maxterm literal</th></tr><tr><td>0</td><td>Complemented</td><td>Uncomplemented</td></tr><tr><td>1</td><td>Uncomplemented</td><td>Complemented</td></tr></table>
+<div class="example"><b>Example:</b> For variables A,B,C and row 101 (decimal index 5), minterm is A¬BC and maxterm is (¬A∨B∨¬C). If F=1 at rows 001, 011 and 111, its PDNF is m₁∨m₃∨m₇.</div>
+<h3>1.5 Predicate logic and quantifiers</h3><p>A predicate P(x) is a statement whose truth depends on x. Its <b>domain</b> must be known. Quantifiers turn predicates into propositions.</p>
+<table><tr><th>Form</th><th>Meaning</th><th>Example</th></tr><tr><td>∀x P(x)</td><td>For every x, P(x).</td><td>Every natural number is ≥0.</td></tr><tr><td>∃x P(x)</td><td>At least one x satisfies P.</td><td>There is an even prime.</td></tr><tr><td>∃!x P(x)</td><td>Exactly one x satisfies P.</td><td>There is a unique identity element in a group.</td></tr></table>
+<table><tr><th>English statement</th><th>Logical form</th></tr><tr><td>All A are B</td><td>∀x(A(x)→B(x))</td></tr><tr><td>No A are B</td><td>∀x(A(x)→¬B(x))</td></tr><tr><td>Some A are B</td><td>∃x(A(x)∧B(x))</td></tr><tr><td>Some A are not B</td><td>∃x(A(x)∧¬B(x))</td></tr><tr><td>Not all A are B</td><td>∃x(A(x)∧¬B(x))</td></tr></table>
+<div class="formula">¬∀xP(x) ≡ ∃x¬P(x) &nbsp;&nbsp; ; &nbsp;&nbsp; ¬∃xP(x) ≡ ∀x¬P(x)</div>
+<h3>1.6 Nested quantifiers</h3><p>Quantifier order matters when different quantifiers are nested.</p>
+<table><tr><th>Expression</th><th>Meaning</th></tr><tr><td>∀x∀y P(x,y)</td><td>Every x is related to every y as P specifies.</td></tr><tr><td>∃x∃y P(x,y)</td><td>There is at least one pair x,y satisfying P.</td></tr><tr><td>∀x∃y P(x,y)</td><td>For each x, a possibly different y can be chosen.</td></tr><tr><td>∃y∀x P(x,y)</td><td>One fixed y works for every x.</td></tr></table>
+<div class="example">Over integers, ∀x∃y(y&gt;x) is true (choose y=x+1), but ∃y∀x(y&gt;x) is false (there is no integer greater than every integer).</div>
+<h3>1.7 Rules of inference</h3>
+<table><tr><th>Rule</th><th>Premises</th><th>Conclusion</th></tr><tr><td>Modus Ponens</td><td>P→Q; P</td><td>Q</td></tr><tr><td>Modus Tollens</td><td>P→Q; ¬Q</td><td>¬P</td></tr><tr><td>Hypothetical syllogism</td><td>P→Q; Q→R</td><td>P→R</td></tr><tr><td>Disjunctive syllogism</td><td>P∨Q; ¬P</td><td>Q</td></tr><tr><td>Addition</td><td>P</td><td>P∨Q</td></tr><tr><td>Simplification</td><td>P∧Q</td><td>P (or Q)</td></tr><tr><td>Conjunction</td><td>P; Q</td><td>P∧Q</td></tr><tr><td>Resolution</td><td>P∨Q; ¬P∨R</td><td>Q∨R</td></tr></table>
+<p>Predicate rules: Universal Instantiation (∀xP(x)⇒P(c)); Universal Generalization (P(c)⇒∀xP(x), only if c is arbitrary); Existential Instantiation (∃xP(x)⇒P(c), with a fresh name); Existential Generalization (P(c)⇒∃xP(x)).</p>
+<div class="trap"><b>Invalid fallacies:</b> Affirming the consequent: P→Q, Q, therefore P. Denying the antecedent: P→Q, ¬P, therefore ¬Q. Both are invalid.</div>
+<div class="tip"><b>Fast exam cues:</b> P→Q and P ⇒ MP gives Q. P→Q and ¬Q ⇒ MT gives ¬P. OR plus negation of one option ⇒ DS. “P only if Q” means P→Q; “P if Q” means Q→P.</div></section>
+
+<section class="section" id="s2"><h2>Section 2 — Sets and Relations</h2><p class="section-intro">Sets collect objects; relations describe connections between objects; equivalence relations form partitions; partial orders organise elements where some pairs may be incomparable.</p>
+<h3>2.1 Set basics</h3><p>A set is a well-defined collection of distinct objects. If x belongs to A, write x∈A. If every element of A belongs to B, write A⊆B. A proper subset A⊂B also requires A≠B.</p>
+<table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Empty set ∅</td><td>No elements; subset of every set.</td></tr><tr><td>Singleton</td><td>Exactly one element.</td></tr><tr><td>Finite / infinite</td><td>Has finitely / infinitely many elements.</td></tr><tr><td>Universal set U</td><td>All objects in the current discussion.</td></tr><tr><td>Disjoint sets</td><td>A∩B=∅.</td></tr><tr><td>Power set P(A)</td><td>Set of all subsets of A.</td></tr></table>
+<div class="formula">If |A|=n: |P(A)|=2ⁿ; number of proper subsets = 2ⁿ−1.</div>
+<h3>2.2 Set operations</h3>
+<table><tr><th>Operation</th><th>Definition</th><th>Interpretation</th></tr><tr><td>Union A∪B</td><td>{x:x∈A or x∈B}</td><td>In either or both.</td></tr><tr><td>Intersection A∩B</td><td>{x:x∈A and x∈B}</td><td>Common elements.</td></tr><tr><td>Difference A−B</td><td>{x:x∈A and x∉B}</td><td>In A but not B.</td></tr><tr><td>Complement A′</td><td>U−A</td><td>Outside A within U.</td></tr><tr><td>Symmetric difference</td><td>(A−B)∪(B−A)</td><td>In exactly one set.</td></tr></table>
+<p>Core laws: commutative, associative, distributive, idempotent, identity, domination, complement and absorption. De Morgan's laws are (A∪B)′=A′∩B′ and (A∩B)′=A′∪B′.</p>
+<div class="example">Let U={1,2,3,4,5,6}, A={1,2,3,4}, B={3,4,5}. Then A∪B={1,2,3,4,5}; A∩B={3,4}; A−B={1,2}; A′={5,6}; A△B={1,2,5}.</div>
+<h3>2.3 Cardinality and inclusion-exclusion</h3>
+<div class="formula">|A∪B|=|A|+|B|−|A∩B|</div>
+<div class="formula">|A∪B∪C|=|A|+|B|+|C|−|A∩B|−|A∩C|−|B∩C|+|A∩B∩C|</div>
+<p>“At least one” means union. “Neither” means total minus union. “Only A” means |A|−|A∩B|. “Exactly one of A,B” means |A|+|B|−2|A∩B|.</p>
+<div class="example">In a group of 60, 35 study Maths, 30 study CS, 12 study both. At least one =35+30−12=53; neither=60−53=7.</div>
+<h3>2.4 Cartesian products</h3><p>A×B={(a,b):a∈A,b∈B}. Ordered-pair order matters, so generally A×B≠B×A.</p><div class="formula">|A×B|=|A||B|; if |A|=n, |A×A|=n².</div>
+<h3>2.5 Relations and representations</h3><p>A relation from A to B is any subset R⊆A×B. A relation on A is a subset of A×A. If |A|=m and |B|=n, there are 2^(mn) relations from A to B. On an n-element set, there are 2^(n²) relations.</p>
+<p>Represent a relation using ordered pairs, a 0–1 matrix, or a directed graph. In the matrix, Mᵢⱼ=1 exactly when (aᵢ,aⱼ)∈R.</p>
+<h3>2.6 Properties of relations</h3>
+<table><tr><th>Property</th><th>Definition</th><th>Quick check</th></tr><tr><td>Reflexive</td><td>aRa for every a.</td><td>Every diagonal matrix entry is 1; all loops present.</td></tr><tr><td>Irreflexive</td><td>No aRa.</td><td>Diagonal all zero.</td></tr><tr><td>Symmetric</td><td>aRb⇒bRa.</td><td>M=Mᵀ; every arrow has reverse.</td></tr><tr><td>Antisymmetric</td><td>aRb and bRa⇒a=b.</td><td>No two-way arrows between distinct vertices.</td></tr><tr><td>Transitive</td><td>aRb and bRc⇒aRc.</td><td>Every two-step path has shortcut edge.</td></tr></table>
+<div class="trap">Symmetric and antisymmetric are not opposites. A relation can be both (for example, the identity relation).</div>
+<p>For Boolean matrix multiplication, a relation is transitive when every 1 in the Boolean square M² is also a 1 in M (M²≤M).</p>
+<h3>2.7 Equivalence relations</h3><p>An equivalence relation is reflexive, symmetric and transitive (RST). It groups elements into equivalence classes. The classes are non-empty, pairwise disjoint and cover the original set; hence they form a partition.</p>
+<div class="formula">a≡b (mod n) ⇔ n divides (a−b).</div>
+<div class="example">Congruence modulo 3 on integers has three classes: [0]={...,−6,−3,0,3,6,...}, [1]={...,−5,−2,1,4,7,...}, and [2]={...,−4,−1,2,5,8,...}.</div>
+<p>The quotient set A/R is the set of equivalence classes. The number of partitions of an n-element set is the Bell number Bₙ; this also counts equivalence relations on that labelled set.</p>
+<h3>2.8 Partial orders and posets</h3><p>A partial order is reflexive, antisymmetric and transitive (RAT). A set with a partial order is a poset. Not every pair must be comparable. A total order requires every pair to be comparable.</p>
+<p>A Hasse diagram omits loops and transitive edges; draw only cover relations, with larger elements usually higher.</p>
+<table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Minimal</td><td>No distinct element strictly below it; multiple possible.</td></tr><tr><td>Maximal</td><td>No distinct element strictly above it; multiple possible.</td></tr><tr><td>Least</td><td>Below every element; at most one.</td></tr><tr><td>Greatest</td><td>Above every element; at most one.</td></tr><tr><td>Upper bound</td><td>An element above every element in a chosen subset.</td></tr><tr><td>Lower bound</td><td>An element below every element in a chosen subset.</td></tr><tr><td>LUB / join</td><td>Smallest upper bound.</td></tr><tr><td>GLB / meet</td><td>Largest lower bound.</td></tr></table>
+<p>A lattice is a poset in which every pair has both a unique LUB and a unique GLB. In a subset lattice, join=union and meet=intersection. In a divisibility poset, join=LCM and meet=GCD when those values exist in the poset. A chain has every pair comparable; an antichain has no distinct comparable pair.</p>
+<div class="tip"><b>Memory:</b> Equivalence = RST. Partial order = RAT. Minimal is not necessarily least; maximal is not necessarily greatest.</div></section>
+
+<section class="section" id="s3"><h2>Section 3 — Counting and Probability</h2><p class="section-intro">Counting principles calculate the number of outcomes; probability assigns likelihood to events. The key is translating the wording into the correct structure before calculating.</p>
+<h3>3.1 Basics of counting</h3><p><b>Addition principle:</b> if mutually exclusive alternatives can happen in m and n ways, total ways=m+n. <b>Multiplication principle:</b> if a process has successive stages with m and n choices, total ways=m×n.</p>
+<div class="example">A code has 2 letters followed by 3 digits. With repetition allowed: 26×26×10×10×10=676,000 codes.</div>
+<p>Factorial: n!=n(n−1)…2·1 and 0!=1. Factorials count arrangements of n distinct objects.</p>
+<h3>3.2 Permutations</h3><p>A permutation is an arrangement where order matters.</p><div class="formula">ⁿPᵣ = n!/(n−r)!</div>
+<p>Arranging all n distinct objects gives n!. If objects repeat with multiplicities p,q,r,…, the number of distinct arrangements is n!/(p!q!r!…). Circular arrangements of n distinct objects around a circle, where rotations are considered the same, are (n−1)!.</p>
+<div class="example">Choose and arrange 3 of 5 students: ⁵P₃=5×4×3=60. Arrangements of the letters in LEVEL: 5!/(2!×2!)=30.</div>
+<h3>3.3 Combinations</h3><p>A combination is a selection where order does not matter.</p><div class="formula">ⁿCᵣ = n!/[r!(n−r)!] &nbsp; ; &nbsp; ⁿPᵣ = ⁿCᵣ × r!</div>
+<p>Useful identities: ⁿCᵣ=ⁿCₙ₋ᵣ; ⁿC₀=ⁿCₙ=1; ⁿCᵣ+ⁿCᵣ₋₁=ⁿ⁺¹Cᵣ.</p>
+<div class="example">Choose 3 people from 8: ⁸C₃=56. If a 4-person team must contain exactly 2 women from 3 women and 2 men from 5 men: ³C₂×⁵C₂=3×10=30.</div>
+<div class="trap">“Select a committee” usually means combination. “Arrange in a row” means permutation. If positions or roles differ, order matters.</div>
+<h3>3.4 Pigeonhole principle</h3><p>If more objects than boxes are distributed among boxes, at least one box contains more than one object.</p>
+<div class="formula">N objects in k boxes ⇒ some box has at least ⌈N/k⌉ objects.</div>
+<div class="formula">To guarantee at least r objects in one of k boxes, minimum N=k(r−1)+1.</div>
+<div class="example">To guarantee 4 people share a birth month: 12(4−1)+1=37 people.</div>
+<h3>3.5 Inclusion-exclusion principle</h3><p>For two finite sets, add their sizes and subtract the overlap. For three sets, add individual sizes, subtract pairwise overlaps, then add the triple overlap.</p>
+<p>For integers 1 to N, count multiples of a by ⌊N/a⌋. Count multiples of both a and b using LCM(a,b).</p>
+<div class="example">From 1 to 100, multiples of 4 or 6 =⌊100/4⌋+⌊100/6⌋−⌊100/12⌋=25+16−8=33.</div>
+<h3>3.6 Mathematical induction</h3><p>To prove P(n) for all integers n≥n₀:</p><ol><li><b>Base case:</b> verify P(n₀).</li><li><b>Induction hypothesis:</b> assume P(k) for an arbitrary k≥n₀.</li><li><b>Inductive step:</b> use the hypothesis to prove P(k+1).</li></ol>
+<p>Strong induction assumes P(n₀),…,P(k) to prove P(k+1). It is useful when the next case depends on multiple earlier cases.</p>
+<div class="example">Prove 1+2+…+n=n(n+1)/2. Base n=1 works. Assume sum to k is k(k+1)/2. Then sum to k+1 is k(k+1)/2+(k+1)=(k+1)(k+2)/2.</div>
+<h3>3.7 Probability foundations</h3><p>A sample space S contains all possible outcomes. An event A is a subset of S. For equally likely outcomes, P(A)=|A|/|S|.</p>
+<ul><li>0≤P(A)≤1; P(S)=1; P(∅)=0.</li><li>Complement: P(A′)=1−P(A).</li><li>Addition: P(A∪B)=P(A)+P(B)−P(A∩B).</li><li>If A and B are mutually exclusive, P(A∩B)=0.</li></ul>
+<h3>3.8 Conditional probability and independence</h3>
+<div class="formula">P(A|B)=P(A∩B)/P(B), provided P(B)&gt;0.</div>
+<div class="formula">P(A∩B)=P(A|B)P(B)=P(B|A)P(A).</div>
+<p>A and B are independent if P(A∩B)=P(A)P(B). Equivalently, when defined, P(A|B)=P(A). Mutually exclusive events with positive probabilities are not independent.</p>
+<p>With replacement, successive draws are often independent. Without replacement, probabilities usually change after each draw.</p>
+<h3>3.9 Total probability and Bayes' theorem</h3><p>If B₁,…,Bₙ form a mutually exclusive and exhaustive partition of the sample space:</p>
+<div class="formula">P(A)=Σᵢ P(A|Bᵢ)P(Bᵢ).</div>
+<div class="formula">P(Bⱼ|A)=P(A|Bⱼ)P(Bⱼ) / ΣᵢP(A|Bᵢ)P(Bᵢ).</div>
+<p>Bayes' theorem updates a prior probability using observed evidence. Prior=P(Bⱼ), likelihood=P(A|Bⱼ), evidence=P(A), posterior=P(Bⱼ|A).</p>
+<div class="example"><b>Medical test illustration:</b> prevalence 1%, sensitivity 99%, false-positive rate 5%. Then P(positive)=0.99×0.01+0.05×0.99=0.0594. Posterior probability of disease after a positive test =0.0099/0.0594≈16.67%. A highly accurate test can still yield a modest posterior when the condition is rare.</div>
+<h3>3.10 Common exam traps</h3><ul><li>Use permutation if order matters; combination if it does not.</li><li>For “at least one,” consider complement counting.</li><li>Do not add probabilities without subtracting overlap unless events are disjoint.</li><li>Independent does not mean mutually exclusive.</li><li>For Bayes, identify the condition after the vertical bar: what is already observed?</li><li>Check that probabilities in a partition sum to 1.</li></ul></section>
+
+<section class="section" id="s4"><h2>Section 4 — Algebraic Structures</h2><p class="section-intro">An algebraic structure is a set equipped with operations and axioms. Learn the hierarchy: semigroup → monoid → group, then ring → integral domain → field under the standard conventions below.</p>
+<h3>4.1 Binary operations and properties</h3><p>A binary operation on S is a function *:S×S→S. Closure is built into this definition.</p>
+<table><tr><th>Property</th><th>Definition</th><th>Example</th></tr><tr><td>Closure</td><td>a*b∈S for all a,b∈S.</td><td>Integers are closed under addition.</td></tr><tr><td>Associativity</td><td>(a*b)*c=a*(b*c).</td><td>Integer addition.</td></tr><tr><td>Identity</td><td>e*a=a*e=a.</td><td>0 for addition, 1 for multiplication.</td></tr><tr><td>Inverse</td><td>Each a has a⁻¹ with aa⁻¹=e.</td><td>−a under addition.</td></tr><tr><td>Commutativity</td><td>a*b=b*a.</td><td>Integer addition.</td></tr></table>
+<h3>4.2 Semigroups and monoids</h3><p><b>Semigroup</b> = non-empty set + closed associative operation. <b>Monoid</b> = semigroup + identity. A monoid does not require inverses.</p>
+<div class="example">(ℤ⁺,+) is a semigroup but not a monoid if positive integers exclude 0. (ℤ≥0,+) is a monoid with identity 0. Strings under concatenation form a monoid with empty string ε.</div>
+<h3>4.3 Groups and Abelian groups</h3><p>A group (G,*) satisfies closure, associativity, identity and inverses. It is Abelian if the operation is also commutative.</p>
+<div class="example">(ℤ,+) is an Abelian group: identity 0 and inverse of a is −a. (ℤ,×) is not a group because most integers do not have multiplicative inverses in ℤ.</div>
+<p>Identity is unique and each element's inverse is unique. In a group, cancellation laws hold. The order of a finite group is |G|. The order of an element a is the smallest positive n such that aⁿ=e (or na=0 in additive notation).</p>
+<h3>4.4 Subgroups and Lagrange's theorem</h3><p>H⊆G is a subgroup if it is itself a group under the same operation. For non-empty H, the one-step subgroup test is: for all a,b∈H, ab⁻¹∈H. In additive notation: a−b∈H.</p>
+<div class="formula">Lagrange: if G is finite and H≤G, then |H| divides |G|.</div>
+<p>Every subgroup order must divide the group order. The converse is not guaranteed: a divisor need not be the order of a subgroup in every group.</p>
+<h3>4.5 Cyclic groups</h3><p>A group is cyclic if one element generates all elements. In additive ℤₙ, the order of a is:</p>
+<div class="formula">ord(a)=n/gcd(n,a).</div>
+<p>a generates ℤₙ exactly when gcd(a,n)=1. The number of generators is Euler's totient φ(n), the count of integers from 1 to n coprime to n. Every cyclic group is Abelian; not every Abelian group is cyclic.</p>
+<div class="example">In additive ℤ₁₂, ord(8)=12/gcd(12,8)=3. The generators are 1,5,7,11; φ(12)=4.</div>
+<h3>4.6 Product and quotient structures</h3><p>The direct product G×H uses componentwise operation: (g₁,h₁)(g₂,h₂)=(g₁g₂,h₁h₂). Its size is |G||H| when finite.</p>
+<p>A quotient group G/N consists of cosets of N and requires N to be a <b>normal subgroup</b> (N◁G). Every subgroup of an Abelian group is normal.</p>
+<h3>4.7 Homomorphism, isomorphism and automorphism</h3><p>A homomorphism f:G→H preserves the operation: f(ab)=f(a)f(b). The kernel is ker(f)={g∈G:f(g)=eH}; the image is Im(f)={f(g):g∈G}. A homomorphism is injective iff its kernel contains only the identity.</p>
+<div class="formula">First isomorphism theorem: G/ker(f) ≅ Im(f).</div>
+<p>An <b>isomorphism</b> is a bijective homomorphism, showing two structures are structurally identical. An <b>automorphism</b> is an isomorphism from a structure to itself.</p>
+<div class="example">f:ℤ→ℤ₇ defined by f(n)=n mod 7 is a homomorphism under addition. Its kernel is 7ℤ and its image is all of ℤ₇.</div>
+<h3>4.8 Rings, integral domains and fields</h3>
+<p>A ring has addition forming an Abelian group, multiplication associative, and multiplication distributes over addition. Some texts require a multiplicative identity in the definition of ring; check the convention used in a question. Here, the integral-domain and field definitions include unity.</p>
+<table><tr><th>Structure</th><th>Additional requirements</th></tr><tr><td>Commutative ring with unity</td><td>Multiplication commutative; multiplicative identity exists.</td></tr><tr><td>Integral domain</td><td>Commutative ring with unity and no zero divisors.</td></tr><tr><td>Field</td><td>Commutative ring with unity; every nonzero element has a multiplicative inverse.</td></tr></table>
+<p>A zero divisor is a nonzero a for which ab=0 for some nonzero b. Every field is an integral domain. Every finite integral domain is a field. ℤ is an integral domain but not a field. ℤₙ is an integral domain / field exactly when n is prime.</p>
+<h3>4.9 Applications</h3><p>Group theory appears in symmetry and rotations, cryptography, coding theory, number theory, permutation groups, graphics and mathematical physics. Modular arithmetic underlies many public-key cryptographic constructions.</p>
+<div class="tip"><b>Hierarchy reminder:</b> Semigroup: closure + associativity. Monoid: add identity. Group: add inverses. Abelian group: add commutativity. Field: nonzero elements invertible under multiplication.</div></section>
+
+<section class="section" id="s5"><h2>Section 5 — Graph Theory</h2><p class="section-intro">A graph models relationships using vertices and edges. It is used in networks, routing, scheduling, dependency analysis and optimization.</p>
+<h3>5.1 Graph basics and representations</h3><div class="formula">G=(V,E); order=|V|; size=|E|.</div><p>Represent graphs using an edge list, adjacency list, adjacency matrix or incidence matrix. For an undirected simple graph, the adjacency matrix is symmetric with zero diagonal.</p>
+<h3>5.2 Types of graphs</h3><p><b>Simple:</b> no loops or parallel edges. <b>Multigraph:</b> allows parallel edges (loop convention varies). <b>Pseudograph:</b> commonly allows loops and parallel edges. <b>Directed:</b> arcs have direction. <b>Weighted:</b> edges carry costs/distances. <b>Complete Kₙ:</b> every distinct vertex pair is adjacent. <b>r-regular:</b> every vertex has degree r. <b>Null:</b> vertices but no edges.</p>
+<div class="formula">Maximum edges in simple undirected graph = n(n−1)/2.</div>
+<h3>5.3 Degree and handshaking</h3><p>Degree counts incident edge-ends; a loop contributes 2. Isolated vertex has degree 0; pendant vertex has degree 1.</p>
+<div class="formula">Σᵥ deg(v)=2|E|.</div>
+<p>Therefore the number of odd-degree vertices is even. For an r-regular graph with n vertices and m edges, nr=2m. In a directed graph, total indegree=total outdegree=number of arcs.</p>
+<h3>5.4 Walks, trails, paths and connectivity</h3><p>A walk may repeat vertices and edges. A trail does not repeat edges. A path does not repeat vertices. A circuit is a closed trail; a cycle is a closed path. A connected undirected graph has a path between every vertex pair. A bridge is an edge whose removal disconnects its component; a cut-vertex is a vertex whose removal increases the number of components.</p>
+<h3>5.5 Shortest paths</h3><p>Dijkstra's algorithm finds shortest paths from one source when all edge weights are non-negative: initialize source distance 0 and others ∞; repeatedly settle the unvisited vertex with smallest tentative distance; relax its outgoing edges; continue.</p>
+<p>Bellman–Ford handles negative edge weights and detects reachable negative cycles. Floyd–Warshall computes all-pairs shortest paths.</p>
+<div class="example">Edges A–B=4, A–C=1, C–B=2, B–D=1, C–D=5. From A to D, A→C→B→D costs 1+2+1=4.</div>
+<h3>5.6 Eulerian paths and circuits</h3><p>An Euler trail uses every edge exactly once. An Euler circuit is closed. For a connected undirected graph (ignoring isolated vertices): 0 odd-degree vertices ⇔ Euler circuit; exactly 2 odd-degree vertices ⇔ open Euler trail; more than 2 odd-degree vertices ⇔ no Euler trail.</p>
+<h3>5.7 Hamiltonian paths and circuits</h3><p>A Hamiltonian path visits every vertex exactly once. A Hamiltonian circuit also returns to the start. No simple necessary-and-sufficient degree test exists for general Hamiltonicity. Dirac's sufficient condition: for a simple graph with n≥3, if every degree is at least n/2, the graph is Hamiltonian. Ore's sufficient condition: for every nonadjacent u,v, deg(u)+deg(v)≥n.</p>
+<div class="tip">Euler = every edge once. Hamilton = every vertex once.</div>
+<h3>5.8 Planar graphs</h3><p>A planar graph can be drawn without edge crossings. For a connected planar embedding, counting the outer face:</p><div class="formula">V−E+F=2.</div>
+<p>For a simple connected planar graph with V≥3, E≤3V−6. For a simple connected planar bipartite graph with V≥3, E≤2V−4. K₅ and K₃,₃ are non-planar.</p>
+<h3>5.9 Graph coloring</h3><p>A proper vertex coloring gives different colors to adjacent vertices. The minimum number is χ(G). χ(Kₙ)=n. An even cycle needs 2 colors; an odd cycle needs 3. A nontrivial bipartite graph needs 2. A tree with at least one edge needs 2. Every planar graph can be colored with at most 4 colors.</p>
+<h3>5.10 Bipartite graphs</h3><p>Vertices can be split into two parts so every edge crosses between parts. A graph is bipartite iff it has no odd cycle. Kₘ,ₙ has m+n vertices and mn edges.</p>
+<h3>5.11 Trees and rooted trees</h3><p>A tree is connected and acyclic. Equivalent facts: a tree with n vertices has n−1 edges; exactly one simple path joins each vertex pair; removing any edge disconnects it; adding an edge creates one cycle.</p>
+<p>Rooted-tree terms: root, parent, child, sibling, leaf, internal node, depth and height. A binary tree has at most two children per node. Full binary tree: each node has either 0 or 2 children. Complete binary tree: all levels except possibly last are full and the last is filled left to right. Perfect binary tree: all internal nodes have two children and all leaves share a depth.</p>
+<div class="formula">Full binary tree: leaves = internal nodes + 1; total nodes = 2i+1.</div>
+<h3>5.12 Prefix codes and Huffman coding</h3><p>A prefix code has no codeword that is the prefix of another. This makes left-to-right decoding unambiguous. Huffman coding repeatedly combines the two least frequent nodes, then labels branches 0 and 1; more frequent symbols tend to receive shorter codes.</p>
+<h3>5.13 Tree traversals</h3>
+<table><tr><th>Traversal</th><th>Visit order</th></tr><tr><td>Preorder</td><td>Root, Left, Right</td></tr><tr><td>Inorder</td><td>Left, Root, Right</td></tr><tr><td>Postorder</td><td>Left, Right, Root</td></tr><tr><td>Level order</td><td>Level by level, typically using a queue</td></tr></table>
+<p>Inorder traversal of a binary search tree visits keys in sorted order.</p>
+<h3>5.14 Spanning trees and MST</h3><p>A spanning tree of a connected graph includes every vertex and is a tree, so it has n−1 edges. A disconnected graph has a spanning forest. A minimum spanning tree (MST) minimizes total edge weight.</p>
+<ul><li><b>Kruskal:</b> sort edges by increasing weight; add the next lightest edge that does not create a cycle; stop after n−1 edges.</li><li><b>Prim:</b> start at a vertex; repeatedly add the cheapest edge from the current tree to an outside vertex.</li></ul>
+<p>If all edge weights are distinct, the MST is unique. Equal weights may permit multiple MSTs.</p>
+<h3>5.15 Cut-sets</h3><p>A cut partitions vertices into two non-empty subsets; its cut-set contains edges crossing between the subsets. Removing all cut-set edges disconnects the two sides. A bridge is a one-edge cut. A minimum cut minimizes total capacity separating specified source and destination vertices.</p>
+<div class="tip"><b>Do not confuse:</b> Dijkstra solves shortest path; Prim and Kruskal solve minimum spanning tree.</div></section>
+
+<section class="section" id="s6"><h2>Section 6 — Boolean Algebra</h2><p class="section-intro">Boolean algebra operates on binary values 0 and 1. It is the mathematical foundation of logic gates, switching circuits and digital hardware. Boolean variables use AND, OR and NOT rather than ordinary arithmetic operations.</p>
+<h3>6.1 Boolean variables and operations</h3><p>A Boolean variable takes a value in {0,1}. The basic operations are:</p>
+<table><tr><th>Operation</th><th>Notation</th><th>Output is 1 when…</th></tr><tr><td>AND</td><td>A·B or AB</td><td>Both inputs are 1.</td></tr><tr><td>OR</td><td>A+B</td><td>At least one input is 1.</td></tr><tr><td>NOT</td><td>A′ or ¬A</td><td>A is 0.</td></tr><tr><td>XOR</td><td>A⊕B</td><td>Inputs differ.</td></tr><tr><td>XНOR</td><td>(A⊕B)′</td><td>Inputs are equal.</td></tr></table>
+<table><tr><th>A</th><th>B</th><th>AB</th><th>A+B</th><th>A′</th><th>A⊕B</th><th>(A⊕B)′</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table>
+<p>Boolean OR is inclusive OR. Boolean algebra is not ordinary arithmetic: for example, 1+1=1 in Boolean OR, not 2.</p>
+<h3>6.2 Boolean algebra laws</h3>
+<table><tr><th>Law</th><th>OR form</th><th>AND form</th></tr><tr><td>Identity</td><td>A+0=A</td><td>A·1=A</td></tr><tr><td>Null / domination</td><td>A+1=1</td><td>A·0=0</td></tr><tr><td>Idempotent</td><td>A+A=A</td><td>A·A=A</td></tr><tr><td>Complement</td><td>A+A′=1</td><td>A·A′=0</td></tr><tr><td>Commutative</td><td>A+B=B+A</td><td>AB=BA</td></tr><tr><td>Associative</td><td>(A+B)+C=A+(B+C)</td><td>(AB)C=A(BC)</td></tr><tr><td>Distributive</td><td>A+BC=(A+B)(A+C)</td><td>A(B+C)=AB+AC</td></tr><tr><td>Absorption</td><td>A+AB=A</td><td>A(A+B)=A</td></tr><tr><td>Involution</td><td colspan="2">(A′)′=A</td></tr><tr><td>De Morgan</td><td colspan="2">(A+B)′=A′B′; (AB)′=A′+B′</td></tr></table>
+<p>Useful derived identities: A+A′B=A+B; A(A′+B)=AB; AB+A′B=B; (A+B)(A′+B)=B; A+AB′=A+B′? Use algebraic verification before applying any unfamiliar pattern.</p>
+<h3>6.3 Boolean functions and representations</h3><p>A Boolean function of n variables maps {0,1}ⁿ to {0,1}. Its truth table has 2ⁿ rows. There are 2^(2ⁿ) distinct Boolean functions of n variables because each row can independently be assigned output 0 or 1.</p>
+<p>Represent a Boolean function using a truth table, algebraic expression, logic circuit, minterm/maxterm notation or Karnaugh map.</p>
+<h3>6.4 Literals, minterms and maxterms</h3><p>A minterm is an AND product containing every variable once. It equals 1 for exactly one input combination. A maxterm is an OR sum containing every variable once. It equals 0 for exactly one input combination.</p>
+<table><tr><th>Input bit</th><th>Minterm literal</th><th>Maxterm literal</th></tr><tr><td>0</td><td>Complement variable</td><td>Uncomplemented variable</td></tr><tr><td>1</td><td>Uncomplemented variable</td><td>Complement variable</td></tr></table>
+<p>For three variables A,B,C, m₅ corresponds to binary 101, so m₅=A B′ C. M₅=(A′+B+C′). Σm(…) lists minterms where F=1; ΠM(…) lists maxterms where F=0.</p>
+<div class="example"><b>Worked example:</b> F(A,B,C)=Σm(0,1,3,7). Binary rows: 000,001,011,111. Thus F=A′B′C′+A′B′C+A′BC+ABC. Grouping gives the simplified SOP A′B′+A′C+BC. Each of these three implicants is essential.</div>
+<h3>6.5 SOP and POS forms</h3><p><b>Sum of Products (SOP):</b> OR of product terms, e.g. AB+A′C. <b>Product of Sums (POS):</b> AND of sum terms, e.g. (A+B)(A′+C). Canonical SOP is a sum of minterms (PDNF); canonical POS is a product of maxterms (PCNF). A simplified expression may omit variables in individual terms.</p>
+<h3>6.6 Simplification using algebra</h3><p>Typical workflow: eliminate redundant terms using absorption; factor common literals; apply complement and De Morgan laws; use distributivity; then verify against the truth table if possible.</p>
+<div class="example"><b>Example:</b> AB+AB′=A(B+B′)=A·1=A. Another: A+AB=A by absorption.</div>
+<h3>6.7 Karnaugh maps (K-maps)</h3><p>A K-map arranges truth-table cells in Gray-code order so adjacent cells differ in exactly one variable. For n variables there are 2ⁿ cells. Group 1-cells to obtain SOP; group 0-cells to obtain POS.</p>
+<ul><li>Groups must contain 1, 2, 4, 8, … cells (powers of two).</li><li>Make groups as large as possible; groups may wrap around edges.</li><li>Diagonal cells are not adjacent.</li><li>Groups may overlap if it helps simplify the expression.</li><li>Every required 1 (for SOP) must be covered at least once; use don't-care cells as 0 or 1 when they help.</li><li>Essential prime implicant covers at least one required 1 not covered by any other prime implicant.</li></ul>
+<div class="tip"><b>Gray code order:</b> for two bits use 00, 01, 11, 10—not ordinary binary 00,01,10,11. The first and last positions are adjacent.</div>
+<h3>6.8 Don't-care conditions</h3><p>Don't-care combinations are input combinations for which output is irrelevant or unspecified. Mark them X. In simplification, treat each X as either 0 or 1 if it creates a larger group; it need not be covered.</p>
+<h3>6.9 Logic gates and universal gates</h3>
+<table><tr><th>Gate</th><th>Function</th></tr><tr><td>AND</td><td>Y=AB</td></tr><tr><td>OR</td><td>Y=A+B</td></tr><tr><td>NOT</td><td>Y=A′</td></tr><tr><td>NAND</td><td>Y=(AB)′</td></tr><tr><td>NOR</td><td>Y=(A+B)′</td></tr><tr><td>XOR</td><td>Y=A⊕B</td></tr><tr><td>XNOR</td><td>Y=(A⊕B)′</td></tr></table>
+<p>NAND and NOR are universal gates: any Boolean function can be implemented using only NAND gates or only NOR gates.</p>
+<div class="example">Using NAND: NOT A = A NAND A. AND = (A NAND B) NAND (A NAND B). OR = (A NAND A) NAND (B NAND B).</div>
+<div class="trap">Do not confuse minterm and maxterm bit rules. For minterms, bit 1 gives an uncomplemented variable; for maxterms, bit 1 gives a complemented variable.</div></section>
+
+<section class="section" id="s7"><h2>Section 7 — Optimization</h2><p class="section-intro">Optimization selects the best feasible decision under constraints. This section combines linear programming, integer models, transportation and assignment, and project scheduling through PERT–CPM.</p>
+<h3>7.1 Linear programming mathematical model</h3><p>A linear programming problem (LPP) optimizes a linear objective subject to linear constraints.</p>
+<div class="formula">Maximize / Minimize Z = c₁x₁+c₂x₂+…+cₙxₙ</div>
+<p>Subject to linear constraints aᵢ₁x₁+…+aᵢₙxₙ ≤, = or ≥ bᵢ, plus non-negativity restrictions xⱼ≥0 (unless the model specifies otherwise).</p>
+<p><b>Decision variables</b> represent choices. The <b>objective function</b> measures what is optimized. <b>Constraints</b> encode limited resources or requirements. The <b>feasible region</b> contains all points satisfying every constraint.</p>
+<table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Feasible solution</td><td>Satisfies all constraints.</td></tr><tr><td>Optimal solution</td><td>Feasible solution with best objective value.</td></tr><tr><td>Infeasible</td><td>No point satisfies all constraints.</td></tr><tr><td>Unbounded</td><td>Objective can improve without finite limit in the feasible region.</td></tr><tr><td>Redundant constraint</td><td>Does not change the feasible region.</td></tr><tr><td>Binding constraint</td><td>Holds with equality at the solution.</td></tr></table>
+<div class="example"><b>Model example:</b> A factory makes products X and Y. Profit is 40 and 30 per unit. Each X uses 2 machine hours and each Y uses 1; at most 100 hours. Labour uses 1 hour per X and 2 per Y; at most 80 hours. Let x,y be production quantities. Maximize Z=40x+30y subject to 2x+y≤100, x+2y≤80, x,y≥0.</div>
+<h3>7.2 Graphical solution</h3><p>Applicable to two decision variables. Plot each constraint boundary, identify the common feasible region, find its corner points, and evaluate the objective function at each corner. For a bounded LP with a non-empty feasible region, at least one optimum occurs at a corner point.</p>
+<ol><li>Convert inequalities to boundary lines.</li><li>Plot each line and identify the correct half-plane using a test point.</li><li>Intersect all half-planes with non-negativity constraints.</li><li>Find feasible vertices by solving pairs of boundary equations.</li><li>Evaluate Z at each vertex and choose max/min as requested.</li></ol>
+<p>Iso-profit / iso-cost lines are lines of constant objective value. If an objective line is parallel to a binding edge at optimum, there may be multiple optimal solutions along that edge.</p>
+<div class="example"><b>Example using the model above:</b> Vertices are (0,0), (50,0), (40,20), (0,40). Objective values are 0, 2000, 2200, 1200. The maximum is Z=2200 at (40,20).</div>
+<h3>7.3 Simplex method</h3><p>Simplex moves from one basic feasible solution (corner) to an adjacent one while improving the objective, until an optimality condition is met.</p>
+<h4>Standard-form conversion</h4><ul><li>For a ≤ constraint in a maximization setup, add a non-negative <b>slack variable</b>: 2x+y≤100 becomes 2x+y+s₁=100.</li><li>For a ≥ constraint, subtract a <b>surplus variable</b> and generally add an <b>artificial variable</b> to obtain an initial basis.</li><li>Equality constraints may also need an artificial variable if no obvious basic variable exists.</li></ul>
+<p>Key terms: basis, basic variables, non-basic variables, basic feasible solution, entering variable, leaving variable and pivot element. Choose an entering variable that improves the objective under the chosen tableau convention; use the minimum non-negative ratio bᵢ/aᵢⱼ among positive pivot-column entries to choose the leaving variable. Pivot to update the tableau.</p>
+<div class="trap">Simplex tableau sign rules vary by whether the objective row is written as Cj−Zj or Zj−Cj. State the convention and apply its optimality rule consistently; do not mix sign conventions.</div>
+<h3>7.4 Big-M and two-phase methods</h3><p>When artificial variables are needed, Big-M assigns them a very large penalty in the objective (−M for maximization, +M for minimization under the common convention). The two-phase method first minimizes the sum of artificial variables (Phase I) to find a feasible basis; if the optimum is zero, Phase II optimizes the original objective.</p>
+<h3>7.5 Dual simplex method</h3><p>Dual simplex maintains dual feasibility while restoring primal feasibility. It is useful when the tableau satisfies the optimality condition but has a negative right-hand side (under the selected tableau convention). Choose a leaving row with an infeasible RHS and select an entering column using the dual ratio test, respecting signs. It is not simply the ordinary simplex method run backwards.</p>
+<h3>7.6 Duality and sensitivity analysis</h3><p>Every LP has an associated dual problem. In a standard max problem with ≤ resource constraints and nonnegative variables, the dual is a min problem with ≥ constraints. Dual variables can be interpreted as shadow prices of resources.</p>
+<p><b>Shadow price:</b> marginal change in optimal objective value from one additional unit of a resource, within the allowable sensitivity range. <b>Reduced cost:</b> indicates how much an objective coefficient of a nonbasic variable must improve before it becomes attractive to enter the solution, subject to convention.</p>
+<p>Sensitivity analysis asks how the optimum changes when objective coefficients, resource RHS values or model coefficients change. Allowable increase/decrease ranges identify where the current basis remains optimal. A nonbinding constraint generally has zero shadow price in a regular LP optimum; binding does not automatically mean a positive shadow price in every degenerate case.</p>
+<h3>7.7 Integer programming</h3><p>An integer programming problem requires some or all decision variables to be integers. A binary (0–1) variable represents yes/no, selected/not selected, or activation decisions. The LP relaxation removes integrality restrictions and provides a bound, but its solution may be fractional and unusable.</p>
+<ul><li><b>Branch-and-bound:</b> solve an LP relaxation; if fractional, branch by adding constraints such as x≤⌊x*⌋ and x≥⌈x*⌉; use bounds to prune branches that cannot beat the incumbent.</li><li><b>Cutting planes:</b> add valid inequalities that remove fractional LP solutions without removing any feasible integer solution.</li></ul>
+<p>Integer problems are generally harder than continuous LPs. The integrality gap is the difference (or ratio, depending on definition) between the integer optimum and the LP-relaxation bound.</p>
+<h3>7.8 Transportation model</h3><p>Transportation problems allocate shipments from m sources to n destinations at minimum cost, subject to source supplies and destination demands.</p>
+<div class="formula">Minimize Z=ΣᵢΣⱼ cᵢⱼxᵢⱼ; row sums = supplies; column sums = demands; xᵢⱼ≥0.</div>
+<p>Balanced if total supply equals total demand. If unbalanced, add a dummy destination or source with the difference as demand or supply, often with zero transportation cost unless a penalty is specified.</p>
+<h4>Initial basic feasible solutions</h4><ul><li><b>North-West Corner:</b> start top-left; allocate the minimum of remaining supply and demand; move right or down as a row/column is satisfied.</li><li><b>Least Cost:</b> repeatedly allocate as much as possible to the lowest-cost available cell.</li><li><b>Vogel's Approximation Method (VAM):</b> compute row/column penalties as the difference between the two smallest available costs; select the largest penalty and allocate to its least-cost cell.</li></ul>
+<p>For a non-degenerate basic feasible solution, the number of occupied basic cells is m+n−1. Degeneracy occurs when fewer independent basic allocations exist; a tiny ε allocation is sometimes used carefully to preserve the basis structure.</p>
+<h4>MODI (u–v) optimality test</h4><p>For occupied cells, determine potentials uᵢ,vⱼ satisfying uᵢ+vⱼ=cᵢⱼ. For each unoccupied cell calculate Δᵢⱼ=cᵢⱼ−uᵢ−vⱼ. For a minimization problem, if all Δᵢⱼ≥0, the solution is optimal under this convention. If a negative value exists, enter a most improving cell and adjust allocations along a closed loop with alternating + and − signs.</p>
+<h3>7.9 Assignment model and Hungarian algorithm</h3><p>Assignment is a special transportation problem where each agent is assigned to exactly one task and each task to exactly one agent. The cost matrix is square; add a dummy row or column if needed. Each assignment variable is binary.</p>
+<ol><li>For minimization, subtract the smallest element of each row from every element in that row.</li><li>Subtract the smallest element of each column from every element in that column.</li><li>Cover all zeros using the minimum number of horizontal/vertical lines.</li><li>If the number of lines equals matrix order, select independent zeros for assignments.</li><li>If not, find the smallest uncovered value; subtract it from uncovered entries and add it at line intersections; repeat.</li></ol>
+<p>For maximization, convert to an equivalent minimization matrix by subtracting each entry from the largest matrix entry. Forbidden assignments use a sufficiently large penalty M in minimization, while ensuring M is chosen safely.</p>
+<h3>7.10 PERT and CPM: network representation</h3><p>Project scheduling represents activities and precedence constraints in a network. In Activity-on-Node (AON), nodes are activities. In Activity-on-Arrow (AOA), arrows are activities and dummy arrows may represent precedence only; dummy activities have zero duration.</p>
+<p><b>CPM</b> commonly uses known activity durations. <b>PERT</b> uses three estimates: optimistic a, most likely m, pessimistic b.</p>
+<div class="formula">PERT expected time tₑ=(a+4m+b)/6; variance σ²=((b−a)/6)².</div>
+<h3>7.11 Critical path calculations</h3><p>The critical path is the longest-duration path through the project network; its length is the minimum project completion time when the network and durations are fixed.</p>
+<table><tr><th>Quantity</th><th>Meaning / calculation</th></tr><tr><td>ES</td><td>Earliest start.</td></tr><tr><td>EF</td><td>Earliest finish = ES + duration.</td></tr><tr><td>LS</td><td>Latest start without delaying project = LF − duration.</td></tr><tr><td>LF</td><td>Latest finish without delaying project.</td></tr><tr><td>Total float</td><td>TF=LS−ES=LF−EF.</td></tr></table>
+<p><b>Forward pass:</b> ES of start activities is 0; EF=ES+duration. For an activity with multiple predecessors, ES is the maximum predecessor EF. <b>Backward pass:</b> set LF of final activities to project duration; LS=LF−duration. For an activity with multiple successors, LF is the minimum successor LS.</p>
+<p>Activities with zero total float are critical (under the standard CPM assumptions). There may be more than one critical path.</p>
+<div class="example"><b>Small example:</b> A=3 days, then B=4 days and C=2 days can run in parallel after A, then D=2 days follows both B and C. Path A–B–D=3+4+2=9 days; A–C–D=3+2+2=7 days. Critical path is A–B–D; project duration is 9 days.</div>
+<h3>7.12 Resource levelling and resource smoothing</h3><p>Resource levelling adjusts the schedule to resolve resource over-allocation or availability limits; it may extend the project duration. Resource smoothing shifts noncritical activities within available float to reduce peaks while preserving the required completion date, where possible. The exact terminology can vary across project-management texts, so use the definition specified in the question.</p>
+<h3>7.13 Cost consideration and project crashing</h3><p>Direct costs are costs of performing activities (labour, equipment, materials). Indirect costs are time-related overheads (administration, site rent, supervision). Shortening the project often increases direct cost but may reduce indirect cost.</p>
+<div class="formula">Cost slope = (Crash cost − Normal cost)/(Normal time − Crash time).</div>
+<p>Crashing reduces activity duration by spending additional direct cost. To crash efficiently, identify activities on the current critical path and compare cost slopes; after each reduction, recompute the critical path because another path may become critical. The total project cost is direct + indirect cost. The least-cost duration balances the two.</p>
+<div class="trap"><b>Optimization traps:</b> Slack variables are added to ≤ constraints; surplus variables are subtracted from ≥ constraints. A feasible solution is not automatically optimal. Dijkstra is not an MST algorithm. PERT expected time is weighted toward the most likely estimate. Resource levelling can change the finish date; smoothing aims to preserve it.</div></section>
+
+<section class="section" id="master"><h2>Master Formula Sheet — Sections 1 to 7</h2>
+<table><tr><th>Section</th><th>Formula / rule</th></tr>
+<tr><td>Logic</td><td>P→Q≡¬P∨Q; ¬(P→Q)≡P∧¬Q; ¬∀xP≡∃x¬P; ¬∃xP≡∀x¬P.</td></tr>
+<tr><td>Truth tables</td><td>Rows=2ⁿ; Boolean functions=2^(2ⁿ).</td></tr>
+<tr><td>Sets</td><td>|P(A)|=2ⁿ; |A×B|=|A||B|.</td></tr>
+<tr><td>Relations</td><td>Relations A→B=2^(mn); on n elements=2^(n²).</td></tr>
+<tr><td>Inclusion-exclusion</td><td>|A∪B|=|A|+|B|−|A∩B|.</td></tr>
+<tr><td>Permutations</td><td>ⁿPᵣ=n!/(n−r)!.</td></tr>
+<tr><td>Combinations</td><td>ⁿCᵣ=n!/[r!(n−r)!].</td></tr>
+<tr><td>Pigeonhole</td><td>Guarantee r in k boxes: k(r−1)+1 objects.</td></tr>
+<tr><td>Probability</td><td>P(A|B)=P(A∩B)/P(B); independent: P(A∩B)=P(A)P(B).</td></tr>
+<tr><td>Bayes</td><td>P(B|A)=P(A|B)P(B)/P(A).</td></tr>
+<tr><td>Groups</td><td>ord(a) in additive ℤₙ=n/gcd(n,a); Lagrange: |H| divides |G|.</td></tr>
+<tr><td>Homomorphism</td><td>G/ker(f)≅Im(f).</td></tr>
+<tr><td>Graphs</td><td>Σdeg(v)=2m; max simple edges=n(n−1)/2; tree edges=n−1.</td></tr>
+<tr><td>Planar graphs</td><td>V−E+F=2; E≤3V−6; bipartite planar E≤2V−4.</td></tr>
+<tr><td>Complete bipartite</td><td>Kₘ,ₙ: |V|=m+n; |E|=mn.</td></tr>
+<tr><td>Full binary tree</td><td>Leaves=internal nodes+1.</td></tr>
+<tr><td>Boolean algebra</td><td>(A+B)′=A′B′; (AB)′=A′+B′; A+AB=A.</td></tr>
+<tr><td>LP</td><td>Linear objective + linear constraints + variable bounds.</td></tr>
+<tr><td>PERT</td><td>tₑ=(a+4m+b)/6; variance=((b−a)/6)².</td></tr>
+<tr><td>CPM</td><td>EF=ES+d; LS=LF−d; TF=LS−ES=LF−EF.</td></tr>
+<tr><td>Crashing</td><td>Cost slope=(Crash cost−Normal cost)/(Normal time−Crash time).</td></tr></table>
+<h3>High-value distinctions</h3><div class="grid">
+<div class="card"><b>CNF vs DNF</b><p>CNF = AND of ORs. DNF = OR of ANDs.</p></div>
+<div class="card"><b>Equivalence vs order</b><p>Equivalence: RST. Partial order: RAT.</p></div>
+<div class="card"><b>Permutation vs combination</b><p>Order matters vs order does not matter.</p></div>
+<div class="card"><b>Independent vs exclusive</b><p>Independent: product rule. Exclusive: intersection zero.</p></div>
+<div class="card"><b>Homomorphism vs isomorphism</b><p>Operation-preserving vs bijective operation-preserving.</p></div>
+<div class="card"><b>Euler vs Hamilton</b><p>Every edge once vs every vertex once.</p></div>
+<div class="card"><b>Shortest path vs MST</b><p>Dijkstra/Bellman–Ford vs Prim/Kruskal.</p></div>
+<div class="card"><b>SOP vs POS</b><p>OR of products vs AND of sums.</p></div>
+<div class="card"><b>Levelling vs smoothing</b><p>Respect resource limits, possibly extend duration vs use float to smooth while preserving finish.</p></div>
+</div></section>
+
+<section class="section" id="practice"><h2>Quick Self-Check — All Seven Sections</h2><p class="muted">Try each question first, then open the answer.</p>
+<details><summary>1. When is P→Q false?</summary><p>Only when P is true and Q is false.</p></details>
+<details><summary>2. What is the negation of ∀x∃y P(x,y)?</summary><p>∃x∀y ¬P(x,y).</p></details>
+<details><summary>3. How many subsets does a 6-element set have?</summary><p>2⁶=64.</p></details>
+<details><summary>4. Is a relation that is reflexive, symmetric and transitive an equivalence relation?</summary><p>Yes.</p></details>
+<details><summary>5. How many ways can 3 of 7 people be selected?</summary><p>⁷C₃=35.</p></details>
+<details><summary>6. What minimum number guarantees 3 objects in one of 5 boxes?</summary><p>5(3−1)+1=11.</p></details>
+<details><summary>7. Find the order of 4 in additive ℤ₁₂.</summary><p>12/gcd(12,4)=3.</p></details>
+<details><summary>8. Can a group of order 18 have a subgroup of order 5?</summary><p>No. Lagrange requires subgroup order to divide 18.</p></details>
+<details><summary>9. A connected graph has exactly two odd-degree vertices. What exists?</summary><p>An Euler trail but no Euler circuit.</p></details>
+<details><summary>10. Is C₇ bipartite?</summary><p>No, because it contains an odd cycle.</p></details>
+<details><summary>11. Simplify AB+AB′.</summary><p>A(B+B′)=A.</p></details>
+<details><summary>12. Which Boolean gates are universal?</summary><p>NAND and NOR.</p></details>
+<details><summary>13. In a maximization LP, what is the slack variable for 3x+2y≤12?</summary><p>3x+2y+s=12, with s≥0.</p></details>
+<details><summary>14. What is the PERT expected duration for a=2, m=5, b=8?</summary><p>(2+4×5+8)/6=5.</p></details>
+<details><summary>15. What is the number of edges in a spanning tree with 12 vertices?</summary><p>11.</p></details>
+<details><summary>16. What does zero total float indicate in CPM?</summary><p>The activity is critical under the standard CPM assumptions.</p></details>
+</section>
+<footer class="footer">UGC NET & GATE Computer Science · Unit 1: Discrete Structures and Optimization · Sections 1–7</footer>
+</main>
+<section class="section" id="expanded-learning">
+<h2>Expanded Learning Notes: Concepts, Reasoning and Worked Examples</h2>
+<p>This part is deliberately more than a formula sheet. For each topic, it explains what the concept means, why the rule works, how to solve a typical problem, and what to watch for in UGC NET/GATE questions. Read the worked examples line by line rather than memorising only the final result.</p>
+
+<div class="chapter" id="s1-deep">
+<h2>Section 1 — Mathematical Logic: Detailed Understanding</h2>
+<h3>1. What a proposition really is</h3>
+<p>A proposition is a declarative statement that has exactly one truth value: true or false. “Chennai is in Tamil Nadu” is a proposition. “Close the door” is not, because it is a command. “x + 2 = 5” is an open sentence until a value or a quantifier is supplied.</p>
+<p>Compound propositions are built from simpler propositions using connectives. Negation reverses a truth value; conjunction requires both parts to be true; disjunction is inclusive OR; implication says that whenever the antecedent is true, the consequent must be true.</p>
+<table><tr><th>Connective</th><th>Meaning</th><th>When it is false</th></tr>
+<tr><td>¬P</td><td>not P</td><td>When P is true</td></tr><tr><td>P ∧ Q</td><td>P and Q</td><td>At least one is false</td></tr><tr><td>P ∨ Q</td><td>P or Q (inclusive)</td><td>Both are false</td></tr><tr><td>P → Q</td><td>If P, then Q</td><td>Only P=true, Q=false</td></tr><tr><td>P ↔ Q</td><td>P iff Q</td><td>When truth values differ</td></tr></table>
+<div class="example"><b>Worked example — implication.</b><br>Let P = “a number is divisible by 4” and Q = “the number is even”. The statement P → Q is true for every integer: whenever P holds, Q follows. The row P=true, Q=false cannot occur. Notice that the implication does not claim that every even number is divisible by 4; that would be Q → P.</div>
+<h3>2. Equivalence laws: why they help</h3>
+<p>Logical equivalence means two expressions have the same truth value under every assignment. The laws are rewriting tools: they let you remove implications, push negations inward, and arrange expressions into standard forms.</p>
+<div class="formula">P → Q ≡ ¬P ∨ Q &nbsp;&nbsp; | &nbsp;&nbsp; ¬(P ∧ Q) ≡ ¬P ∨ ¬Q &nbsp;&nbsp; | &nbsp;&nbsp; ¬(P ∨ Q) ≡ ¬P ∧ ¬Q</div>
+<div class="example"><b>Worked example — simplify an expression.</b><br>¬(P → Q) ≡ ¬(¬P ∨ Q) by implication elimination. By De Morgan’s law this becomes P ∧ ¬Q. Therefore an implication is false exactly when its premise is true and its conclusion is false.</div>
+<h3>3. CNF and DNF: how to recognise the structure</h3>
+<p>In conjunctive normal form (CNF), clauses are ORs of literals and the clauses are ANDed. In disjunctive normal form (DNF), terms are ANDs of literals and the terms are ORed. A literal is a variable or its negation. The distinction is about the outermost connective.</p>
+<div class="example"><b>Worked example.</b><br>(P ∨ ¬Q) ∧ (R ∨ S) is CNF: it is an AND of OR-clauses. (P ∧ Q) ∨ (¬R ∧ S) is DNF: it is an OR of AND-terms. To convert (P ∧ Q) ∨ R into CNF, distribute OR over AND: (P ∨ R) ∧ (Q ∨ R).</div>
+<h3>4. Quantifiers and scope</h3>
+<p>Universal quantification means a predicate holds for every element in the domain. Existential quantification means at least one element satisfies it. The domain matters: “every x has a larger y” can be true over integers but false over a finite set with a largest element.</p>
+<div class="example"><b>Worked example — order matters.</b><br>∀x ∃y (y &gt; x) over the integers is true: for each integer x, choose y=x+1. But ∃y ∀x (y &gt; x) is false: it asks for one integer larger than every integer. The first allows y to depend on x; the second requires a single fixed y.</div>
+<h3>5. Rules of inference</h3>
+<p>Inference rules preserve truth: if their premises are true, their conclusion must be true. Modus ponens uses P and P→Q to conclude Q. Modus tollens uses ¬Q and P→Q to conclude ¬P. Hypothetical syllogism chains implications. Disjunctive syllogism eliminates one alternative when it is known to be false.</p>
+<div class="example"><b>Worked example.</b><br>Premises: If the server is down, the health check fails (D→F). The health check does not fail (¬F). By modus tollens, ¬D: the server is not down, assuming the implication is reliable. Do not confuse this with affirming the consequent: F therefore D is not generally valid.</div>
+</div>
+
+<div class="chapter" id="s2-deep">
+<h2>Section 2 — Sets and Relations: Detailed Understanding</h2>
+<h3>1. Set operations as membership tests</h3>
+<p>A set is a collection of distinct objects. To understand an operation, test whether an arbitrary element x belongs to the result. x∈A∪B means x is in A or B; x∈A∩B means x is in both; x∈A−B means x is in A but not B. Symmetric difference keeps elements that belong to exactly one of the sets.</p>
+<div class="example"><b>Worked example.</b><br>Let A={1,2,3,4} and B={3,4,5}. Then A∪B={1,2,3,4,5}; A∩B={3,4}; A−B={1,2}; B−A={5}; and A△B={1,2,5}. The intersection is removed from both sides in symmetric difference.</div>
+<h3>2. Counting subsets and relations</h3>
+<p>Each of n elements has two independent choices when forming a subset: include it or exclude it. Hence there are 2ⁿ subsets. A relation on A is any selection of ordered pairs from A×A. If |A|=n, there are n² possible pairs, each either selected or not selected, giving 2ⁿ² possible relations.</p>
+<div class="example"><b>Worked example.</b><br>If A={a,b,c}, then A×A has 9 ordered pairs. Every relation on A is a subset of those 9 pairs, so the total number of relations is 2⁹=512. This counts all possible relations, not just equivalence relations or partial orders.</div>
+<h3>3. Testing relation properties systematically</h3>
+<p>For a relation R on A, reflexivity checks every diagonal pair (a,a). Symmetry checks whether each arrow a→b has a reverse b→a. Antisymmetry says that arrows in both directions are allowed only when the two elements are equal. Transitivity checks whether a→b and b→c force a→c.</p>
+<div class="example"><b>Worked example.</b><br>On integers, define aRb iff a≤b. It is reflexive because a≤a; antisymmetric because a≤b and b≤a imply a=b; and transitive because a≤b and b≤c imply a≤c. It is therefore a partial order. It is also total because any two integers are comparable.</div>
+<div class="trap"><b>Common trap:</b> symmetric and antisymmetric are not opposites. A relation can be both (for example, equality), neither, or one but not the other.</div>
+<h3>4. Equivalence relations and partitions</h3>
+<p>An equivalence relation groups elements into classes of elements considered equivalent. The class [a] contains all b such that bRa. Equivalence classes are either identical or disjoint, and together they partition the original set.</p>
+<div class="example"><b>Worked example — modulo 3.</b><br>On integers, define aRb when 3 divides (a−b). There are three classes: [0] = {...,−3,0,3,6,...}, [1] = {...,−2,1,4,7,...}, and [2] = {...,−1,2,5,8,...}. Every integer belongs to exactly one class, determined by its remainder modulo 3.</div>
+<h3>5. Posets, Hasse diagrams and bounds</h3>
+<p>A partial order need not compare every pair. In a Hasse diagram, omit loops and arrows implied by transitivity; place smaller elements lower and connect cover relations. A least element is below every element; a minimal element merely has no strictly smaller element. A greatest element and maximal element have the corresponding distinction.</p>
+<div class="example"><b>Worked example — divisibility.</b><br>Consider the positive divisors of 12 ordered by divisibility: {1,2,3,4,6,12}. The least element is 1 and the greatest is 12. Elements 3 and 4 are incomparable because neither divides the other. The set is therefore a poset, not a chain.</div>
+</div>
+
+<div class="chapter" id="s3-deep">
+<h2>Section 3 — Counting and Probability: Detailed Understanding</h2>
+<h3>1. Decide whether order matters</h3>
+<p>Counting questions become easier when you first identify the decision structure. Use the multiplication principle for successive choices and the addition principle for mutually exclusive alternatives. Use permutations when different orders count as different outcomes; use combinations when only the selected group matters.</p>
+<div class="example"><b>Worked example — committee vs positions.</b><br>Choose 3 students from 8 for a committee: C(8,3)=56 because the same three students form the same committee in any order. Choose a president, secretary and treasurer from 8: 8×7×6=336 because assigning the same people to different offices produces different outcomes.</div>
+<h3>2. Repeated objects and circular arrangements</h3>
+<p>If n objects include repeated types with multiplicities a,b,..., divide n! by the factorial of each repeated multiplicity. For a circle, rotations are treated as the same arrangement, so fix one object and arrange the remaining n−1 objects.</p>
+<div class="example"><b>Worked example.</b><br>The word LEVEL has 5 letters, with L repeated twice and E repeated twice. Distinct arrangements = 5!/(2!2!)=30. Five distinct people around a round table can be seated in (5−1)!=24 circular arrangements.</div>
+<h3>3. Pigeonhole principle: guarantee, not probability</h3>
+<p>The pigeonhole principle is a worst-case guarantee. If N objects are distributed among k boxes, at least one box contains at least ceil(N/k) objects. To guarantee r objects in one of k boxes, N must be k(r−1)+1.</p>
+<div class="example"><b>Worked example.</b><br>How many people guarantee that at least 3 were born in the same month? There are 12 months. In the most spread-out arrangement, put 2 people in each month: 24 people. One more person forces a month to contain 3. Answer: 12(3−1)+1=25.</div>
+<h3>4. Inclusion-exclusion avoids double counting</h3>
+<p>When counting “A or B”, adding |A| and |B| counts the overlap twice. Subtract the intersection once. For three sets, add the individual sizes, subtract pairwise intersections, then add the triple intersection back.</p>
+<div class="example"><b>Worked example.</b><br>From 1 to 100, multiples of 4: floor(100/4)=25. Multiples of 6: 16. Multiples of both are multiples of lcm(4,6)=12, giving 8. Therefore multiples of 4 or 6 = 25+16−8=33.</div>
+<h3>5. Mathematical induction</h3>
+<p>Induction proves a statement for every integer n from a starting value. The base case establishes the first value. The induction hypothesis assumes the statement at k. The inductive step uses that assumption to prove the statement at k+1. The hypothesis is a temporary assumption inside the proof, not an assertion that the result is already established for all n.</p>
+<div class="example"><b>Worked example — sum of first n integers.</b><br>Claim: 1+2+...+n=n(n+1)/2. Base n=1: both sides equal 1. Assume it holds for n=k. Then the sum to k+1 is k(k+1)/2+(k+1)=(k+1)(k+2)/2. This is the required formula with n=k+1, so induction completes the proof.</div>
+<h3>6. Conditional probability and Bayes' theorem</h3>
+<p>Conditional probability updates the sample space after learning that B occurred. Independence means learning B does not change the probability of A: P(A|B)=P(A). Bayes' theorem reverses a conditional probability by combining the likelihood with the prior probability.</p>
+<div class="example"><b>Worked example — medical test.</b><br>Suppose 1% of a population has a condition. A test is positive for 99% of affected people and falsely positive for 5% of unaffected people. In 10,000 people, about 100 are affected; 99 test positive. Of 9,900 unaffected people, 495 test positive falsely. Thus 594 tests are positive, of which 99 are true positives. P(condition|positive)=99/594≈16.67%. A highly sensitive test can still have a modest positive predictive value when the condition is rare.</div>
+</div>
+
+<div class="chapter" id="s4-deep">
+<h2>Section 4 — Algebraic Structures: Detailed Understanding</h2>
+<h3>1. Why algebraic structures are defined by axioms</h3>
+<p>An algebraic structure consists of a set together with one or more operations satisfying specified properties. The same operation can behave differently on different sets. For example, integers under addition form a group, while positive integers under addition do not have an additive identity inside the set.</p>
+<table><tr><th>Structure</th><th>Required properties</th><th>Example</th></tr>
+<tr><td>Semigroup</td><td>Closure, associativity</td><td>Positive integers under addition</td></tr>
+<tr><td>Monoid</td><td>Semigroup + identity</td><td>Nonnegative integers under addition</td></tr>
+<tr><td>Group</td><td>Monoid + inverse for every element</td><td>Integers under addition</td></tr>
+<tr><td>Abelian group</td><td>Group + commutativity</td><td>Integers under addition</td></tr></table>
+<div class="example"><b>Worked example — integers under addition.</b><br>Closure: sum of integers is an integer. Associativity: (a+b)+c=a+(b+c). Identity: 0 because a+0=a. Inverse: −a because a+(−a)=0. Commutativity also holds, so (Z,+) is an Abelian group.</div>
+<h3>2. Subgroups and cyclic groups</h3>
+<p>A subgroup is a subset that is itself a group under the inherited operation. For a nonempty subset H of a group G, the one-step subgroup test is: for every a,b in H, ab⁻¹ is in H. In additive notation this becomes a−b∈H. A cyclic group is generated by repeated application of one element.</p>
+<div class="example"><b>Worked example — subgroup of Z₁₂.</b><br>Under addition modulo 12, the subgroup generated by 4 is {0,4,8}. Adding 4 repeatedly gives 4, 8, 12≡0, then repeats. Its order is 3. The order of element 4 is 12/gcd(12,4)=3.</div>
+<h3>3. Homomorphism, kernel and isomorphism</h3>
+<p>A homomorphism preserves the operation: f(a*b)=f(a)∘f(b). The kernel contains elements mapped to the identity of the codomain; the image contains all values actually produced. A homomorphism is injective exactly when its kernel contains only the identity. An isomorphism is a bijective homomorphism, meaning the two structures have the same algebraic structure despite possibly different labels.</p>
+<div class="example"><b>Worked example.</b><br>Define f: Z→Z₆ by f(n)=n mod 6. Then f(a+b)=f(a)+f(b) mod 6, so it is a homomorphism. Its kernel is 6Z={...,−12,−6,0,6,12,...}; its image is all of Z₆. It is not injective because 0 and 6 have the same image.</div>
+<h3>4. Rings, integral domains and fields</h3>
+<p>A ring has addition forming an Abelian group and multiplication that is associative and distributes over addition. In a commutative ring with unity, an integral domain additionally has no zero divisors. A field is stronger: every nonzero element has a multiplicative inverse. Thus every field is an integral domain, but not every integral domain is a field.</p>
+<div class="example"><b>Worked example — Z₆ versus Z₇.</b><br>In Z₆, 2×3≡0 mod 6 even though neither 2 nor 3 is zero; these are zero divisors, so Z₆ is not an integral domain. In Z₇, every nonzero residue has an inverse (for example, 3×5≡1 mod 7), so Z₇ is a field. For Zₙ, the ring is an integral domain and a field exactly when n is prime.</div>
+</div>
+
+<div class="chapter" id="s5-deep">
+<h2>Section 5 — Graph Theory: Detailed Understanding</h2>
+<h3>1. Graph vocabulary and representations</h3>
+<p>A graph G=(V,E) has vertices and edges. In a simple undirected graph, edges join two distinct vertices and parallel edges are not allowed. A multigraph permits multiple edges between the same pair (definitions vary on whether loops are allowed). A weighted graph assigns a cost, distance or time to each edge. The degree of a vertex is the number of incident edges; a loop contributes 2 to degree in an undirected graph.</p>
+<div class="example"><b>Worked example — Handshaking lemma.</b><br>If vertex degrees are 3, 3, 2, 2 and 2, their sum is 12. Therefore |E|=12/2=6. The number of odd-degree vertices must be even; here there are two odd-degree vertices.</div>
+<h3>2. Walks, trails, paths and cycles</h3>
+<p>A walk may repeat vertices and edges. A trail does not repeat edges. A path does not repeat vertices. A circuit is a closed trail, and a cycle is a closed path (terminology can vary slightly by text). Connectivity asks whether a path exists between every pair of vertices.</p>
+<h3>3. Shortest path is not minimum spanning tree</h3>
+<p>A shortest-path algorithm finds a minimum-cost route from a chosen source to a destination. Dijkstra's algorithm works when edge weights are nonnegative. Bellman–Ford can handle negative edge weights and can detect a reachable negative cycle. A minimum spanning tree instead connects every vertex with minimum total edge weight and contains no cycle.</p>
+<div class="example"><b>Worked example — Dijkstra's idea.</b><br>Suppose S–A costs 2, S–B costs 5, A–B costs 1 and B–T costs 3. Starting at S, tentative distances are A=2 and B=5. Visit A first; relaxing A–B improves B to 2+1=3. Then reach T at 3+3=6. The shortest S-to-T route is S→A→B→T with total cost 6.</div>
+<h3>4. Eulerian versus Hamiltonian</h3>
+<p>An Euler trail uses every edge exactly once; an Euler circuit is an Euler trail that returns to its start. In a connected undirected graph, an Euler circuit exists iff every vertex has even degree. An open Euler trail exists iff exactly two vertices have odd degree. A Hamiltonian path visits every vertex exactly once; a Hamiltonian cycle returns to its start. Degree parity does not provide a complete Hamiltonian test.</p>
+<h3>5. Planarity and coloring</h3>
+<p>A planar graph can be drawn in the plane without edge crossings. For a connected planar graph, V−E+F=2. For a simple planar graph with V≥3, E≤3V−6. K₅ and K₃,₃ are standard non-planar examples. A proper vertex coloring assigns different colors to adjacent vertices; the chromatic number is the minimum number of colors needed. A graph is bipartite exactly when it has no odd cycle, so every bipartite graph can be colored with at most two colors.</p>
+<div class="example"><b>Worked example — bipartite test.</b><br>A cycle C₆ has even length, so alternate two colors around it and the last vertex is adjacent to a different color. C₅ has odd length; alternating colors eventually forces adjacent vertices to share a color, so it needs 3 colors.</div>
+<h3>6. Trees, traversal and prefix codes</h3>
+<p>A tree is connected and acyclic. A tree with n vertices has n−1 edges, and there is exactly one simple path between each pair of vertices. In a rooted tree, preorder visits root before subtrees, inorder visits left subtree then root then right subtree (for binary trees), and postorder visits subtrees before root. Level-order uses breadth-first traversal.</p>
+<div class="example"><b>Worked example — binary tree counts.</b><br>In a full binary tree, every internal node has exactly two children. If there are i internal nodes, the number of leaves is i+1. With 7 internal nodes, there are 8 leaves and 15 total nodes.</div>
+<p>A prefix code is a variable-length code in which no codeword is the prefix of another. This makes decoding unambiguous from left to right. Huffman coding repeatedly combines the two least frequent symbols to construct an optimal prefix code for known symbol frequencies.</p>
+<h3>7. Spanning trees, MST and cut-sets</h3>
+<p>A spanning tree includes every vertex of a connected graph and has exactly V−1 edges. Kruskal sorts edges by increasing weight and adds an edge only if it does not create a cycle. Prim grows one tree by repeatedly choosing the cheapest edge from the current tree to a new vertex. A cut partitions the vertices into two nonempty groups; a cut-set is a set of edges whose removal disconnects the graph. The cut property says a lightest edge crossing a cut is safe for some minimum spanning tree (unique lightest edge is in every MST).</p>
+<div class="example"><b>Worked example — Kruskal.</b><br>Consider edges AB=1, BC=2, AC=3, CD=4 and BD=5. Choose AB (1), BC (2); skip AC (3) because it would form a cycle A–B–C–A; choose CD (4). The spanning tree has 3 edges and total weight 1+2+4=7.</div>
+</div>
+
+<div class="chapter" id="s6-deep">
+<h2>Section 6 — Boolean Algebra: Detailed Understanding</h2>
+<h3>1. Boolean variables and functions</h3>
+<p>A Boolean variable can take only 0 or 1. Boolean algebra uses OR (+), AND (·) and NOT (complement). These symbols are not ordinary arithmetic: 1+1=1 in Boolean OR, while 1·1=1 in Boolean AND. A Boolean function maps n input bits to one output bit. With n variables, there are 2ⁿ possible input rows and 2^(2ⁿ) possible Boolean functions.</p>
+<h3>2. Truth-table representation and minterms</h3>
+<p>A truth table lists every input combination. A minterm is an AND term containing every variable exactly once, either complemented or uncomplemented, and is true for exactly one row. A maxterm is an OR term containing every variable exactly once and is false for exactly one row. In a minterm, bit 0 gives a complemented variable and bit 1 gives an uncomplemented variable; for maxterms the choices are reversed.</p>
+<div class="example"><b>Worked example — identify minterms.</b><br>For variables A,B,C, row 101 corresponds to A·B'·C, which is m₅. Row 010 corresponds to A'·B·C', which is m₂. Therefore F=Σm(2,5) means the output is 1 on rows 010 and 101 and 0 on all other rows.</div>
+<h3>3. SOP and POS forms</h3>
+<p>Sum of Products (SOP) is an OR of AND terms. Product of Sums (POS) is an AND of OR terms. Canonical SOP includes every minterm for which F=1. Canonical POS includes every maxterm for which F=0. A simplified SOP/POS may omit variables when adjacent truth-table rows can be combined.</p>
+<div class="example"><b>Worked example — simplify by pairing minterms.</b><br>For F(A,B)=Σm(1,3), the binary rows are 01 and 11. They differ only in A, while B remains 1. Pairing eliminates A, giving F=B. This illustrates why adjacent minterms that differ in one bit can combine.</div>
+<h3>4. Karnaugh maps</h3>
+<p>A Karnaugh map places truth-table rows so adjacent cells differ in exactly one variable (Gray-code order). For SOP, group 1s; for POS, group 0s. Groups must contain powers of two cells: 1, 2, 4, 8, and so on. Groups may wrap around edges and may overlap when useful. Make groups as large as possible while covering every required cell.</p>
+<div class="example"><b>Worked example — three-variable map reasoning.</b><br>Suppose minterms m₀ and m₁ are both 1. Their binary forms are 000 and 001. Only C changes, so C is eliminated and the implicant is A'B'. If m₂ and m₃ are also 1, all four rows with A=0 combine into the single implicant A'.</div>
+<h3>5. Don't-care conditions and logic implementation</h3>
+<p>Don't-care input combinations may be treated as either 0 or 1 to obtain a simpler expression, but only when that choice helps. The simplified Boolean expression can be implemented with AND, OR and NOT gates, or transformed into NAND-only or NOR-only circuits using De Morgan's laws. NAND and NOR are universal gates because either one can implement NOT, AND and OR.</p>
+<div class="trap"><b>Common trap:</b> A don't-care is not automatically a 1. Use it only if it makes a larger valid group or a simpler expression; otherwise leave it unused.</div>
+</div>
+
+<div class="chapter" id="s7-deep">
+<h2>Section 7 — Optimization: Detailed Understanding</h2>
+<h3>1. Linear programming model</h3>
+<p>Linear programming optimizes a linear objective subject to linear constraints. Decision variables represent choices to be made. The objective measures the quantity to maximize or minimize. Constraints represent limited resources, requirements or capacities. Non-negativity restrictions usually ensure variables cannot be negative.</p>
+<div class="example"><b>Worked example — formulate a production model.</b><br>A workshop makes products X and Y. Each X earns ₹40 and each Y earns ₹30. X uses 2 machine-hours and Y uses 1; at most 100 machine-hours are available. X uses 1 labour-hour and Y uses 2; at most 80 labour-hours are available. Let x and y be quantities. Maximize Z=40x+30y subject to 2x+y≤100, x+2y≤80, x≥0, y≥0. This is the mathematical model; solving it is the next step.</div>
+<h3>2. Graphical solution and corner points</h3>
+<p>For two variables, plot each constraint boundary and shade the feasible side. The intersection of all feasible half-planes is the feasible region. If the problem has a finite optimum, at least one corner point is optimal. Evaluate the objective at every feasible corner rather than choosing a point by visual guess.</p>
+<div class="example"><b>Worked example — corner-point method.</b><br>For the model above, axis intercepts give feasible corners (0,0), (50,0), (0,40), and the intersection of 2x+y=100 and x+2y=80. Solving gives x=40, y=20. Objective values are 0, 2000, 1200 and 2200 respectively. Thus the optimum is x=40, y=20 with Z=₹2200.</div>
+<h3>3. Simplex method: what each step means</h3>
+<p>The simplex method moves from one basic feasible solution (a corner point) to an adjacent one with an improved objective value. Convert inequalities to equations using slack variables for ≤ constraints. A basic variable is selected as part of the current basis; nonbasic variables are set to zero. A pivot changes the basis while preserving feasibility. The entering variable is selected to improve the objective; the leaving variable is selected using the minimum-ratio test among positive pivot-column entries.</p>
+<div class="example"><b>Small setup example.</b><br>For 2x+y≤100 and x+2y≤80, introduce slacks s₁,s₂: 2x+y+s₁=100 and x+2y+s₂=80. Initially x=y=0, s₁=100 and s₂=80 is a basic feasible solution. Simplex pivots bring x and/or y into the basis until no improving entering variable remains under the chosen tableau convention.</div>
+<p>The dual simplex method is useful when the current tableau satisfies the dual optimality condition but violates primal feasibility. Sign rules depend on whether the objective is written as maximization or minimization and on the tableau convention; always state the convention before applying a memorised sign test.</p>
+<h3>4. Duality and sensitivity analysis</h3>
+<p>Every linear program has an associated dual problem. In a standard maximization problem with ≤ resource constraints, dual variables can be interpreted as shadow prices: the marginal value of one additional unit of a resource, within the allowable range. Sensitivity analysis asks how the optimal solution changes when objective coefficients, resource limits or constraint coefficients change.</p>
+<div class="example"><b>Interpretation example.</b><br>If a machine-hour constraint has a shadow price of ₹8, then one extra machine-hour can improve the optimal objective by about ₹8, provided the change remains within the allowable RHS range and the current basis remains optimal. It does not mean every extra hour always earns ₹8 under arbitrarily large changes.</div>
+<h3>5. Integer programming</h3>
+<p>Integer programming adds integrality restrictions to an LP. Binary variables model yes/no decisions, such as whether to open a facility or select a project. The LP relaxation removes integrality constraints and provides a bound, but its solution may be fractional and therefore unusable. Branch-and-bound partitions the problem into subproblems and prunes branches using bounds and infeasibility; cutting planes add valid constraints that remove fractional solutions without removing valid integer solutions.</p>
+<div class="example"><b>Worked example — why rounding can fail.</b><br>If an LP relaxation gives x=2.6 and x must be an integer, simply rounding to 3 may violate a constraint, while rounding to 2 may be feasible but not optimal. Integer programming must search the feasible integer points rather than assume ordinary rounding preserves optimality.</div>
+<h3>6. Transportation and assignment models</h3>
+<p>A transportation problem ships quantities from several sources to several destinations at minimum total cost while meeting supply and demand. It is balanced when total supply equals total demand. If not, add a dummy destination or source with appropriate zero or penalty costs. North-West Corner, Least Cost and Vogel's Approximation Method produce initial feasible solutions; MODI (u-v) evaluates and improves them toward optimality.</p>
+<div class="example"><b>Transportation example.</b><br>Two factories supply 20 and 30 units; two stores demand 25 and 25. Total supply and demand are both 50, so the problem is balanced. A feasible plan must ship 50 units in total, use no more than each factory's supply, and satisfy both store demands. The cost table determines which allocation is cheapest; supply and demand totals alone do not determine the optimum.</div>
+<p>An assignment problem is a special one-to-one case: each worker is assigned to exactly one job and each job receives exactly one worker. The Hungarian algorithm uses row and column reductions and zero assignments to find an optimal assignment. For a rectangular matrix, add dummy rows or columns to make it square.</p>
+<h3>7. PERT and CPM networks</h3>
+<p>A project network represents activities and precedence relationships. In Activity-on-Node (AON), activities are nodes; in Activity-on-Arrow (AOA), activities are arrows and dummy arrows may represent precedence without consuming time. CPM usually uses fixed activity durations. PERT models uncertainty with optimistic a, most likely m and pessimistic b estimates.</p>
+<div class="formula">PERT expected time: tₑ=(a+4m+b)/6 &nbsp;&nbsp; | &nbsp;&nbsp; Variance: σ²=((b−a)/6)²</div>
+<div class="example"><b>Worked example — PERT duration.</b><br>If a=2 days, m=5 days and b=8 days, expected duration is (2+4×5+8)/6=5 days. Variance is ((8−2)/6)²=1 day². The standard deviation is 1 day.</div>
+<h3>8. Critical path calculations</h3>
+<p>The forward pass calculates earliest start (ES) and earliest finish (EF): EF=ES+duration, and an activity's ES is the maximum EF among its predecessors. The backward pass calculates latest finish (LF) and latest start (LS): LS=LF−duration, and an activity's LF is the minimum LS among its successors. Total float is TF=LS−ES=LF−EF. Activities with zero total float are critical; the critical path is a longest-duration path through the network.</p>
+<div class="example"><b>Worked example — a small network.</b><br>A (3 days) starts the project. After A, B (4 days) and C (2 days) can run in parallel. D (2 days) follows both B and C. Path A–B–D takes 3+4+2=9 days; A–C–D takes 3+2+2=7 days. The project duration is 9 days and A–B–D is critical. C has 2 days of float because it can finish later without delaying D's earliest start.</div>
+<h3>9. Resource levelling and project cost</h3>
+<p>Resource levelling adjusts activity timing to address resource over-allocation, and it may extend the project completion date. Resource smoothing uses available float to reduce peaks while keeping the completion date unchanged. Crashing shortens project duration by spending extra direct cost on activities, usually choosing the least-cost way to reduce the current critical path.</p>
+<div class="formula">Crash cost slope = (Crash cost − Normal cost) / (Normal time − Crash time)</div>
+<div class="example"><b>Worked example — crash slope.</b><br>An activity normally takes 8 days and costs ₹4,000. It can be crashed to 5 days for ₹5,500. Cost slope=(5,500−4,000)/(8−5)=₹500 per day saved. Before crashing, check whether the activity is on the current critical path; shortening a noncritical activity may not shorten the project.</div>
+</div>
+
+<div class="chapter">
+<h2>How to use this guide for exam preparation</h2>
+<ol>
+<li><b>First pass:</b> Read the concept explanations and reproduce each worked example without looking at the solution.</li>
+<li><b>Second pass:</b> Solve a fresh question of the same type, changing the numbers. Explain why each step is valid.</li>
+<li><b>Third pass:</b> Practise mixed questions. Identify the topic and method before calculating.</li>
+<li><b>Error log:</b> Record whether each mistake came from a concept gap, wrong formula, arithmetic error, or misreading the question.</li>
+<li><b>Final revision:</b> Use the original formula sheet only after you understand the reasoning in these expanded notes.</li>
+</ol>
+<p class="muted"><b>Important:</b> Some textbooks use slightly different conventions for rings, multigraphs, graph terminology and simplex tableau signs. Follow the convention stated in the question or prescribed by your course material.</p>
+</div>
+</section>
+
+</body></html>

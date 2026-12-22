@@ -5,50 +5,86 @@ export const setsRelationsSection: Section = {
   number: 2,
   title: 'Sets and Relations',
   shortTitle: 'Sets & Relations',
-  description: 'Set algebra, Cartesian products, relation representations, properties, equivalence classes, partitions, and posets with Hasse diagrams.',
+  description: 'Sets collect objects; relations describe connections between objects; equivalence relations form partitions; partial orders organise elements where some pairs may be incomparable.',
   topics: [
     {
       id: 'set-operations',
       title: 'Set Operations',
-      summary: 'Union, intersection, difference, symmetric difference, power sets, Cartesian products, and set identities.',
-      readMinutes: 5,
+      summary: 'A set is a well-defined collection of distinct objects. Covers membership tests, set operations, cardinality, inclusion-exclusion, power sets, and Cartesian products.',
+      readMinutes: 6,
       diagramType: 'set-venn',
       diagramCaption: 'Interactive Venn Diagram Explorer — toggle set operations (A∪B, A∩B, A−B, A⊕B, (A∪B)ᶜ) to inspect shaded regions.',
       concepts: [
         {
-          heading: 'Algebra of Sets',
-          body: 'Sets are unordered collections of distinct objects. Power set P(A) contains all subsets of A, including ∅ and A itself.',
+          heading: '2.1 Set Basics & Membership Tests',
+          body: 'A set is a well-defined collection of distinct objects. If x belongs to A, write x ∈ A. If every element of A belongs to B, write A ⊆ B. A proper subset A ⊂ B also requires A ≠ B. To understand any set operation, test whether an arbitrary element x belongs to the result.',
           points: [
-            'Symmetric Difference: A ⊕ B = (A − B) ∪ (B − A) = (A ∪ B) − (A ∩ B).',
-            'Power Set Cardinality: If |A| = n, then |P(A)| = 2ⁿ.',
-            'Cartesian Product: |A × B| = |A| · |B|, and A × (B ∪ C) = (A × B) ∪ (A × C).'
+            'Each of n elements has two independent choices when forming a subset (include or exclude), giving |P(A)| = 2ⁿ subsets and 2ⁿ − 1 proper subsets.',
+            'Core laws: commutative, associative, distributive, idempotent, identity, domination, complement, and absorption.',
+            'De Morgan’s laws: (A ∪ B)′ = A′ ∩ B′ and (A ∩ B)′ = A′ ∪ B′.'
           ]
         },
         {
-          heading: 'Countable vs Uncountable Sets',
-          body: 'A set is countable if it is finite or has the same cardinality as ℕ (ℤ and ℚ are countable). By Cantor’s diagonal argument, ℝ and P(ℕ) are uncountable.'
+          heading: '2.3 Cardinality, Inclusion-Exclusion & Cartesian Products',
+          body: '"At least one" means union; "Neither" means total minus union; "Only A" means |A| − |A ∩ B|; "Exactly one of A, B" means |A| + |B| − 2|A ∩ B|. For Cartesian products, A × B = {(a, b) : a ∈ A, b ∈ B}; ordered-pair order matters, so generally A × B ≠ B × A.'
+        }
+      ],
+      tables: [
+        {
+          title: 'Key Set Terminology',
+          headers: ['Term', 'Meaning'],
+          rows: [
+            ['Empty set ∅', 'No elements; subset of every set.'],
+            ['Singleton', 'Exactly one element.'],
+            ['Finite / infinite', 'Has finitely / infinitely many elements.'],
+            ['Universal set U', 'All objects in the current discussion.'],
+            ['Disjoint sets', 'A ∩ B = ∅.'],
+            ['Power set P(A)', 'Set of all subsets of A (size 2ⁿ).']
+          ]
+        },
+        {
+          title: 'Set Operations',
+          headers: ['Operation', 'Definition', 'Interpretation'],
+          rows: [
+            ['Union A ∪ B', '{x : x ∈ A or x ∈ B}', 'In either or both.'],
+            ['Intersection A ∩ B', '{x : x ∈ A and x ∈ B}', 'Common elements.'],
+            ['Difference A − B', '{x : x ∈ A and x ∉ B}', 'In A but not B.'],
+            ['Complement A′', 'U − A', 'Outside A within U.'],
+            ['Symmetric difference A △ B', '(A − B) ∪ (B − A)', 'In exactly one set (intersection removed from both sides).']
+          ]
         }
       ],
       formulas: [
-        { label: 'Power Set Size', expression: '|P(A)| = 2^|A|' },
-        { label: 'Symmetric Diff Identity', expression: '|A ⊕ B| = |A| + |B| − 2|A ∩ B|' },
-        { label: 'Nested Power Set', expression: '|P(P(∅))| = 2^(2^0) = 2' }
+        { label: 'Power Set & Proper Subsets', expression: '|P(A)| = 2ⁿ ; proper subsets = 2ⁿ − 1' },
+        { label: '2-Set Inclusion-Exclusion', expression: '|A ∪ B| = |A| + |B| − |A ∩ B|' },
+        { label: '3-Set Inclusion-Exclusion', expression: '|A ∪ B ∪ C| = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|' },
+        { label: 'Cartesian Product Size', expression: '|A × B| = |A||B| ; if |A| = n, |A × A| = n²' }
       ],
       examTips: [
-        'Remember P(∅) = {∅}, which has cardinality 1 (NOT 0). Therefore |P(P(∅))| = 2 and |P(P(P(∅)))| = 4.',
-        'Symmetric difference ⊕ is both commutative and associative, with ∅ as identity and every set as its own inverse (A ⊕ A = ∅).'
+        'For "Neither A nor B", compute Total − |A ∪ B|.',
+        'In symmetric difference A △ B, elements in the intersection A ∩ B are excluded from both sides.'
       ],
       examples: [
         {
-          title: 'Nested Power Set Cardinality',
-          problem: 'Find the cardinality of P(P(P({a}))).',
+          title: 'Worked Example — Set Operations',
+          problem: 'Let U = {1, 2, 3, 4, 5, 6}, A = {1, 2, 3, 4}, B = {3, 4, 5}. Find A ∪ B, A ∩ B, A − B, B − A, A′, and A △ B.',
           steps: [
-            '|{a}| = 1.',
-            '|P({a})| = 2¹ = 2.',
-            '|P(P({a}))| = 2² = 4.',
-            '|P(P(P({a})))| = 2⁴ = 16.'
+            'A ∪ B = {1, 2, 3, 4, 5} (elements in either or both).',
+            'A ∩ B = {3, 4} (common elements).',
+            'A − B = {1, 2} and B − A = {5}.',
+            'A′ = U − A = {5, 6}.',
+            'A △ B = (A − B) ∪ (B − A) = {1, 2, 5}.'
           ],
-          answer: '16'
+          answer: 'A∪B={1,2,3,4,5}, A∩B={3,4}, A−B={1,2}, A′={5,6}, A△B={1,2,5}'
+        },
+        {
+          title: 'Worked Example — Cardinality in a Group',
+          problem: 'In a group of 60 students, 35 study Maths, 30 study CS, and 12 study both. How many study at least one, and how many study neither?',
+          steps: [
+            'At least one = |M ∪ C| = 35 + 30 − 12 = 53.',
+            'Neither = Total − |M ∪ C| = 60 − 53 = 7.'
+          ],
+          answer: 'At least one = 53; Neither = 7.'
         }
       ],
       quiz: [
@@ -67,7 +103,7 @@ export const setsRelationsSection: Section = {
           question: 'If A ⊕ B = A ⊕ C, which of the following MUST be true?',
           options: ['B ∩ C = ∅', 'B = C', 'A = ∅', 'B ∪ C = A'],
           correctIndex: 1,
-          explanation: 'Since (P(U), ⊕) forms an abelian group where every element is its own inverse, A ⊕ A ⊕ B = A ⊕ A ⊕ C ⇒ B = C.',
+          explanation: 'Symmetric difference forms an abelian group where every set is its own inverse, so cancelling A yields B = C.',
           difficulty: 'Moderate'
         },
         {
@@ -84,57 +120,66 @@ export const setsRelationsSection: Section = {
     {
       id: 'relations-properties',
       title: 'Representation and Properties of Relations',
-      summary: 'Zero-one matrix and digraph representations, counting reflexive, symmetric, antisymmetric, and transitive relations, plus closures.',
-      readMinutes: 7,
+      summary: 'A relation is a subset of A × B (or A × A). Covers ordered pairs, 0–1 matrix & digraph representations, and systematic checks for relation properties.',
+      readMinutes: 6,
       diagramType: 'relation-matrix',
       diagramCaption: 'Interactive Relation Matrix & Digraph Analyzer — click matrix cells to toggle edges and test Reflexive, Symmetric, Antisymmetric, and Transitive properties live.',
       concepts: [
         {
-          heading: 'Matrix & Digraph Properties',
-          body: 'A relation R on finite set A (|A| = n) is represented by an n × n Boolean matrix M_R or a directed graph.',
+          heading: '2.5 Relations and Representations',
+          body: 'A relation from A to B is any subset R ⊆ A × B. A relation on A is a subset of A × A. If |A| = m and |B| = n, there are 2^(mn) relations from A to B. On an n-element set, A × A has n² pairs, each either selected or excluded, giving 2^(n²) total relations.',
           points: [
-            'Reflexive: (a, a) ∈ R for all a ∈ A (all main diagonal entries are 1; self-loops at every vertex).',
-            'Irreflexive: (a, a) ∉ R for all a ∈ A (all diagonal entries are 0). Note: a relation can be neither reflexive nor irreflexive!',
-            'Symmetric: (a, b) ∈ R ⇒ (b, a) ∈ R (M_R = M_R^T).',
-            'Antisymmetric: (a, b) ∈ R ∧ (b, a) ∈ R ⇒ a = b (no pair of distinct vertices has bidirectional edges).',
-            'Asymmetric: Irreflexive AND Antisymmetric.',
-            'Transitive: (a, b) ∈ R ∧ (b, c) ∈ R ⇒ (a, c) ∈ R (M_R^{[2]} ≤ M_R).'
+            'Represent a relation using ordered pairs, a 0–1 matrix M (where Mᵢⱼ = 1 iff (aᵢ, aⱼ) ∈ R), or a directed graph.',
+            'For Boolean matrix multiplication, a relation is transitive when every 1 in the Boolean square M² is also a 1 in M (M² ≤ M).'
           ]
         },
         {
-          heading: 'Counting Relations on an n-Element Set',
-          body: 'UGC NET loves counting formulas for relations satisfying specific properties on a set of size n.',
-          points: [
-            'Total relations: 2^(n²).',
-            'Reflexive relations: 2^(n² − n) (diagonal fixed to 1).',
-            'Symmetric relations: 2^(n(n+1)/2).',
-            'Reflexive & Symmetric: 2^(n(n−1)/2).',
-            'Antisymmetric relations: 2ⁿ · 3^(n(n−1)/2).'
+          heading: '2.6 Testing Relation Properties Systematically',
+          body: 'For a relation R on A: reflexivity checks every diagonal pair (a, a); symmetry checks whether each arrow a → b has a reverse b → a; antisymmetry says two-way arrows are allowed only when a = b; transitivity checks whether a → b and b → c force a → c.'
+        }
+      ],
+      tables: [
+        {
+          title: 'Properties of Relations & Quick Checks',
+          headers: ['Property', 'Definition', 'Quick Matrix / Digraph Check'],
+          rows: [
+            ['Reflexive', 'aRa for every a ∈ A.', 'Every diagonal matrix entry is 1; all self-loops present.'],
+            ['Irreflexive', 'No aRa holds.', 'Diagonal entries are all zero; no self-loops.'],
+            ['Symmetric', 'aRb ⇒ bRa.', 'M = Mᵀ; every arrow has a reverse arrow.'],
+            ['Antisymmetric', 'aRb and bRa ⇒ a = b.', 'No two-way arrows between distinct vertices.'],
+            ['Transitive', 'aRb and bRc ⇒ aRc.', 'Every two-step path has a shortcut edge (M² ≤ M).']
           ]
         }
       ],
       formulas: [
-        { label: 'Reflexive Count', expression: '2^(n² − n)' },
-        { label: 'Symmetric Count', expression: '2^(n(n + 1)/2)' },
-        { label: 'Antisymmetric Count', expression: '2^n · 3^(n(n − 1)/2)' },
-        { label: 'Transitive Closure (Warshall)', expression: 'R⁺ = R ∪ R² ∪ ... ∪ Rⁿ' }
+        { label: 'Relations from A to B', expression: '2^(mn) where |A| = m, |B| = n' },
+        { label: 'Relations on n-Element Set', expression: '2^(n²)' },
+        { label: 'Boolean Transitivity Check', expression: 'M² ≤ M (Boolean matrix product)' }
       ],
       examTips: [
-        'Empty relation ∅ on a non-empty set is Irreflexive, Symmetric, Antisymmetric, AND Transitive (vacuously)! It is NOT Reflexive.',
-        'A relation can be BOTH Symmetric and Antisymmetric—namely any subset of the identity relation {(a, a) | a ∈ A}.'
+        'Common trap: Symmetric and antisymmetric are NOT opposites! A relation can be both (e.g., the identity/equality relation), neither, or one without the other.'
       ],
       examples: [
         {
-          title: 'Counting Reflexive and Symmetric Relations',
-          problem: 'How many relations on A = {1, 2, 3, 4} are both reflexive and symmetric?',
+          title: 'Worked Example — Counting Relations on A = {a, b, c}',
+          problem: 'How many total binary relations exist on A = {a, b, c}?',
           steps: [
-            'Here n = 4.',
-            'All 4 diagonal entries must be 1 (1 choice each).',
-            'Above the diagonal, there are n(n − 1)/2 = 4(3)/2 = 6 pairs.',
-            'Each pair (i, j) with i < j can be either included (with its mirror (j, i)) or excluded: 2 choices.',
-            'Total = 2⁶ = 64.'
+            '|A| = 3, so A × A has 3² = 9 ordered pairs.',
+            'Every relation on A is any subset of those 9 pairs.',
+            'Total number of relations = 2⁹ = 512 (counting all possible relations, not just equivalence or order relations).'
           ],
-          answer: '64'
+          answer: '512 relations'
+        },
+        {
+          title: 'Worked Example — Testing aRb iff a ≤ b on Integers',
+          problem: 'Check reflexivity, antisymmetry, and transitivity for a ≤ b on ℤ.',
+          steps: [
+            'Reflexive: a ≤ a holds for every integer.',
+            'Antisymmetric: a ≤ b and b ≤ a imply a = b.',
+            'Transitive: a ≤ b and b ≤ c imply a ≤ c.',
+            'Every two integers are also comparable, so it is a total order.'
+          ],
+          answer: 'Reflexive, Antisymmetric, and Transitive (a Total Order).'
         }
       ],
       quiz: [
@@ -159,7 +204,7 @@ export const setsRelationsSection: Section = {
             'Asymmetric and Reflexive'
           ],
           correctIndex: 1,
-          explanation: 'Missing (3,3) means not reflexive; having (1,1) means not irreflexive. Every pair is (a,a), so it is symmetric, antisymmetric, and transitive.',
+          explanation: 'Every pair is (a,a), so it is symmetric, antisymmetric, and transitive (not reflexive because (3,3) is missing).',
           difficulty: 'Moderate'
         },
         {
@@ -176,50 +221,39 @@ export const setsRelationsSection: Section = {
     {
       id: 'equivalence-relations',
       title: 'Equivalence Relations',
-      summary: 'Reflexive, symmetric, and transitive relations; equivalence classes, quotient sets, partitions, and Bell numbers.',
+      summary: 'An equivalence relation is reflexive, symmetric, and transitive (RST). Its equivalence classes form a partition of the set.',
       readMinutes: 5,
       diagramType: 'relation-matrix',
-      diagramCaption: 'Equivalence Partition Visualizer — view how equivalence classes partition a set into disjoint cliques.',
+      diagramCaption: 'Equivalence Partition Visualizer — inspect reflexive, symmetric, and transitive equivalence cliques.',
       concepts: [
         {
-          heading: 'Equivalence Classes & Partitions',
-          body: 'A relation R on set A is an Equivalence Relation iff it is Reflexive, Symmetric, and Transitive. Equivalence relations induce a Partition of A into non-empty, pairwise disjoint equivalence classes.',
+          heading: '2.7 Equivalence Relations, Classes & Partitions',
+          body: 'An equivalence relation is Reflexive, Symmetric, and Transitive (RST). It groups elements into equivalence classes [a] = {b : bRa}. Equivalence classes are non-empty, pairwise disjoint (either identical or disjoint), and cover the original set; hence they form a partition.',
           points: [
-            'Equivalence class of a: [a]_R = {x ∈ A | (a, x) ∈ R}.',
-            'Either [a] = [b] or [a] ∩ [b] = ∅ for any a, b ∈ A.',
-            'Fundamental Theorem: There is a 1-to-1 correspondence between Equivalence Relations on A and Partitions of A.'
-          ]
-        },
-        {
-          heading: 'Counting Equivalence Relations (Bell Numbers)',
-          body: 'The number of equivalence relations (partitions) on an n-element set is the Bell number B_n = ∑ S(n, k) where S(n, k) are Stirling numbers of the second kind.',
-          points: [
-            'B₀ = 1, B₁ = 1, B₂ = 2, B₃ = 5, B₄ = 15, B₅ = 52.'
+            'Quotient set A/R: the set of all equivalence classes of A under R.',
+            'Bell number Bₙ: counts the number of partitions of an n-element set, which equals the number of equivalence relations on that labelled set.'
           ]
         }
       ],
       formulas: [
-        { label: 'Bell Recurrence', expression: 'B_{n+1} = ∑_{k=0}^n C(n, k) · B_k' },
-        { label: 'Stirling 2nd Kind', expression: 'S(n, k) = k·S(n−1, k) + S(n−1, k−1)' },
-        { label: 'Congruence Mod m', expression: 'a ≡ b (mod m) ⇔ m | (a − b)', note: 'm equivalence classes' }
+        { label: 'Congruence Modulo n', expression: 'a ≡ b (mod n) ⇔ n divides (a − b)' },
+        { label: 'Partition Correspondence', expression: '# Equivalence relations on n elements = Bell number Bₙ' }
       ],
       examTips: [
-        'Memorize Bell numbers up to B₅: 1, 1, 2, 5, 15, 52. They appear repeatedly in UGC NET!',
-        'Intersection of two equivalence relations is ALWAYS an equivalence relation, whereas their union is NOT necessarily transitive.'
+        'Memory key: Equivalence = RST (Reflexive, Symmetric, Transitive). Partial order = RAT (Reflexive, Antisymmetric, Transitive).'
       ],
       examples: [
         {
-          title: 'Finding Number of Equivalence Relations',
-          problem: 'How many equivalence relations exist on A = {1, 2, 3, 4}?',
+          title: 'Worked Example — Congruence Modulo 3 on Integers',
+          problem: 'Define aRb when 3 divides (a − b) on ℤ. Describe the resulting equivalence classes.',
           steps: [
-            'Count partitions using Stirling numbers S(4, k):',
-            'k = 1 block: S(4, 1) = 1',
-            'k = 2 blocks: S(4, 2) = 7 (splits of 3+1 [4 ways] and 2+2 [3 ways])',
-            'k = 3 blocks: S(4, 3) = C(4, 2) = 6',
-            'k = 4 blocks: S(4, 4) = 1',
-            'Total B₄ = 1 + 7 + 6 + 1 = 15.'
+            'Reflexive: 3 divides a − a = 0. Symmetric: 3 | (a−b) ⇒ 3 | (b−a). Transitive: 3 | (a−b) and 3 | (b−c) ⇒ 3 | (a−c).',
+            'Every integer belongs to exactly one class, determined by its remainder modulo 3:',
+            '[0] = {..., −6, −3, 0, 3, 6, ...}',
+            '[1] = {..., −5, −2, 1, 4, 7, ...}',
+            '[2] = {..., −4, −1, 2, 5, 8, ...}'
           ],
-          answer: '15'
+          answer: 'Three disjoint classes [0], [1], and [2] partitioning ℤ.'
         }
       ],
       quiz: [
@@ -239,7 +273,7 @@ export const setsRelationsSection: Section = {
           question: 'If R and S are two equivalence relations on set A, which of the following is ALWAYS an equivalence relation?',
           options: ['R ∪ S', 'R ∩ S', 'R − S', 'R ⊕ S'],
           correctIndex: 1,
-          explanation: 'Reflexivity, symmetry, and transitivity are all preserved under set intersection (R ∩ S). R ∪ S may violate transitivity.',
+          explanation: 'Reflexivity, symmetry, and transitivity are preserved under set intersection (R ∩ S).',
           difficulty: 'Moderate'
         },
         {
@@ -248,7 +282,7 @@ export const setsRelationsSection: Section = {
           question: 'What is the size of the quotient set ℤ / ≡ (mod 5)?',
           options: ['1', '4', '5', 'Infinite'],
           correctIndex: 2,
-          explanation: 'Congruence modulo 5 partitions ℤ into exactly 5 residue classes: [0], [1], [2], [3], [4].',
+          explanation: 'Congruence modulo 5 partitions ℤ into 5 residue classes: [0], [1], [2], [3], [4].',
           difficulty: 'Core'
         }
       ]
@@ -256,49 +290,57 @@ export const setsRelationsSection: Section = {
     {
       id: 'partially-ordering',
       title: 'Partially Ordering',
-      summary: 'Posets, Hasse diagrams, maximal/minimal/greatest/least elements, LUB, GLB, Lattices, and Distributive/Complemented lattices.',
-      readMinutes: 7,
+      summary: 'A partial order is reflexive, antisymmetric, and transitive (RAT). Covers posets, Hasse diagrams, bounds, LUB/GLB, lattices, chains, and antichains.',
+      readMinutes: 6,
       diagramType: 'hasse-poset',
-      diagramCaption: 'Interactive Hasse Diagram Explorer — click elements in Divisibility Poset D₁₂ or D₃₀ to inspect upper/lower bounds, LUB, GLB, and complements.',
+      diagramCaption: 'Interactive Hasse Diagram Explorer — click elements in Divisibility Poset D₁₂ to inspect bounds and comparability.',
       concepts: [
         {
-          heading: 'Posets & Hasse Diagrams',
-          body: 'A relation R on S is a Partial Order if it is Reflexive, Antisymmetric, and Transitive. (S, ⪯) is a Poset. A Hasse diagram simplifies the digraph by removing self-loops, transitive edges, and arrowheads (edges always point upward).',
+          heading: '2.8 Partial Orders, Posets & Hasse Diagrams',
+          body: 'A partial order is Reflexive, Antisymmetric, and Transitive (RAT). A set with a partial order is a poset. Not every pair must be comparable (unlike a total order, where every pair is comparable).',
           points: [
-            'Maximal element: no element strictly above it (can be multiple). Greatest element: above ALL elements (unique if it exists).',
-            'Minimal element: no element strictly below it. Least element: below ALL elements.',
-            'Upper Bound / Least Upper Bound (Join, a ∨ b) and Lower Bound / Greatest Lower Bound (Meet, a ∧ b).'
+            'Hasse diagram: omit self-loops and transitive edges; draw only cover relations, placing smaller elements lower and larger elements higher.',
+            'Lattice: a poset in which every pair has both a unique LUB (join) and a unique GLB (meet).',
+            'In a subset lattice, join = union and meet = intersection. In a divisibility poset, join = LCM and meet = GCD when those values exist in the poset.',
+            'A chain has every pair comparable; an antichain has no distinct comparable pair.'
           ]
-        },
+        }
+      ],
+      tables: [
         {
-          heading: 'Lattices & Special Posets',
-          body: 'A poset in which every pair of elements has both a Join (LUB) and a Meet (GLB) is a Lattice.',
-          points: [
-            'Total Order (Chain): every two elements are comparable (a ⪯ b or b ⪯ a).',
-            'Distributive Lattice: contains no sublattice isomorphic to M₃ (diamond) or N₅ (pentagon).',
-            'Boolean Algebra: a finite, complemented, distributive lattice (size must be 2ⁿ).'
+          title: 'Poset Elements & Bounds Terminology',
+          headers: ['Term', 'Meaning'],
+          rows: [
+            ['Minimal', 'No distinct element strictly below it; multiple possible.'],
+            ['Maximal', 'No distinct element strictly above it; multiple possible.'],
+            ['Least', 'Below every element; at most one.'],
+            ['Greatest', 'Above every element; at most one.'],
+            ['Upper bound', 'An element above every element in a chosen subset.'],
+            ['Lower bound', 'An element below every element in a chosen subset.'],
+            ['LUB / join', 'Smallest upper bound.'],
+            ['GLB / meet', 'Largest lower bound.']
           ]
         }
       ],
       formulas: [
-        { label: 'Divisibility Poset D_n', expression: 'D_n is Boolean iff n is square-free' },
-        { label: 'Boolean Lattice Size', expression: '|L| = 2^k for some k ≥ 0' },
-        { label: 'M₃ and N₅ Theorem', expression: 'Distributive ⇔ no M₃ or N₅ sublattice' }
+        { label: 'Subset Lattice Operations', expression: 'Join = A ∪ B ; Meet = A ∩ B' },
+        { label: 'Divisibility Poset Operations', expression: 'Join = LCM(a, b) ; Meet = GCD(a, b)' }
       ],
       examTips: [
-        'Every finite Total Order is a Distributive Lattice, though not necessarily complemented (unless size ≤ 2).',
-        'To test if divisibility poset (D_n, |) is a Boolean Algebra, factorize n: if any prime has exponent ≥ 2 (like 12 = 2²·3), it is NOT complemented, hence NOT a Boolean algebra!'
+        'Memory: Minimal is not necessarily least; maximal is not necessarily greatest.',
+        'If two elements like 3 and 4 in D₁₂ do not divide each other, they are incomparable—so the poset is not a chain.'
       ],
       examples: [
         {
-          title: 'Analyzing Divisibility Poset D₁₂',
-          problem: 'For D₁₂ = {1, 2, 3, 4, 6, 12} under divisibility (|), find LUB(4, 6), GLB(4, 6), and check if D₁₂ is a Boolean algebra.',
+          title: 'Worked Example — Divisors of 12 Under Divisibility',
+          problem: 'Consider the positive divisors of 12 ordered by divisibility: {1, 2, 3, 4, 6, 12}. Identify least/greatest elements and comparability.',
           steps: [
-            'In divisibility posets, LUB(a, b) = lcm(a, b) and GLB(a, b) = gcd(a, b).',
-            'LUB(4, 6) = lcm(4, 6) = 12; GLB(4, 6) = gcd(4, 6) = 2.',
-            'Check size: |D₁₂| = 6, which is not a power of 2 (and 12 = 2² · 3 is not square-free; element 2 has no complement).'
+            '1 divides every element, so 1 is the least element.',
+            'Every element divides 12, so 12 is the greatest element.',
+            'Check 3 and 4: neither divides the other, so 3 and 4 are incomparable.',
+            'Because incomparable elements exist, {1, 2, 3, 4, 6, 12} is a poset, not a total order (chain).'
           ],
-          answer: 'LUB = 12, GLB = 2; D₁₂ is a distributive lattice but NOT a Boolean algebra.'
+          answer: 'Least = 1, Greatest = 12; 3 and 4 are incomparable (not a chain).'
         }
       ],
       quiz: [
@@ -323,7 +365,7 @@ export const setsRelationsSection: Section = {
             'B₂ and B₃'
           ],
           correctIndex: 1,
-          explanation: 'A lattice is distributive if and only if it contains no sublattice isomorphic to the 5-element diamond M₃ or pentagon N₅.',
+          explanation: 'A lattice is distributive iff it contains no sublattice isomorphic to M₃ or N₅.',
           difficulty: 'Moderate'
         },
         {
@@ -337,7 +379,7 @@ export const setsRelationsSection: Section = {
             'All edges incident to the minimal elements'
           ],
           correctIndex: 2,
-          explanation: 'A Hasse diagram removes reflexive self-loops, edges implied by transitivity, and replaces arrowheads with upward vertical orientation.',
+          explanation: 'A Hasse diagram omits self-loops and transitive edges and places larger elements higher without arrowheads.',
           difficulty: 'Core'
         }
       ]

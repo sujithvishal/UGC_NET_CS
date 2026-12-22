@@ -5,49 +5,45 @@ export const countingProbabilitySection: Section = {
   number: 3,
   title: 'Counting, Mathematical Induction & Discrete Probability',
   shortTitle: 'Counting & Probability',
-  description: 'Sum/product rules, Pigeonhole Principle, permutations & combinations, Inclusion-Exclusion, induction proofs, probability spaces, and Bayes’ theorem.',
+  description: 'Counting principles calculate the number of outcomes; probability assigns likelihood to events. The key is translating the wording into the correct structure before calculating.',
   topics: [
     {
       id: 'basics-of-counting',
       title: 'Basics of Counting',
-      summary: 'Product rule, sum rule, subtraction rule, division rule, and bijection counting in discrete structures.',
+      summary: 'Addition principle for mutually exclusive alternatives, Multiplication principle for successive stages, and factorial foundations.',
       readMinutes: 5,
       diagramType: 'combinatorics-pascal',
-      diagramCaption: 'Counting Rules & Combinatorial Tree Visualizer — step through branching decisions and rule applications.',
+      diagramCaption: 'Counting Rules & Combinatorial Explorer — inspect decision structures and subset sums.',
       concepts: [
         {
-          heading: 'Fundamental Counting Principles',
-          body: 'Complex enumeration breaks down into sequential stages or mutually disjoint cases.',
+          heading: '3.1 Addition & Multiplication Principles',
+          body: 'Counting questions become straightforward once you identify the decision structure before calculating.',
           points: [
-            'Product Rule: If a task consists of k independent steps with n₁, n₂, ..., n_k choices, total ways = n₁ · n₂ · ... · n_k.',
-            'Sum Rule: If a task can be done in EITHER n₁ ways OR n₂ disjoint ways, total = n₁ + n₂.',
-            'Division Rule: If a procedure produces each distinct outcome d times, divide total count by d.'
+            'Addition principle: if mutually exclusive alternatives can happen in m and n ways, total ways = m + n.',
+            'Multiplication principle: if a process has successive stages with m and n choices, total ways = m × n.',
+            'Factorial: n! = n(n − 1)…2·1 with 0! = 1. Factorials count arrangements of n distinct objects.'
           ]
-        },
-        {
-          heading: 'Tree Diagrams & Bit Strings',
-          body: 'Bit strings of length n have 2ⁿ outcomes. Strings with symmetry (palindromes of length n) are fixed by their first ⌈n/2⌉ positions, yielding 2^⌈n/2⌉ palindromes.'
         }
       ],
       formulas: [
-        { label: 'Functions A → B', expression: '|B|^|A|', note: '|A| = m, |B| = n ⇒ n^m' },
-        { label: 'Injective (1-1) Functions', expression: 'P(n, m) = n! / (n − m)!', note: 'requires m ≤ n' },
-        { label: 'Palindromes of Length n', expression: 'k^⌈n/2⌉', note: 'over alphabet of size k' }
+        { label: 'Multiplication Principle', expression: 'Stage 1 (m) × Stage 2 (n) = m · n ways' },
+        { label: 'Addition Principle', expression: 'Disjoint Option 1 (m) + Option 2 (n) = m + n ways' },
+        { label: 'Factorial Base', expression: '0! = 1 ; n! = n(n − 1)!' }
       ],
       examTips: [
-        'Always verify whether choices are sequential (multiply) or mutually exclusive alternatives (add).',
-        'For "at least one" problems, count the complement: Total − (none).'
+        'First identify whether choices are successive stages (multiply) or mutually exclusive alternatives (add).',
+        'For "at least one," consider complement counting: Total − (none).'
       ],
       examples: [
         {
-          title: 'Counting Functions vs One-to-One Functions',
-          problem: 'Let |A| = 4 and |B| = 6. How many total functions and how many injective functions exist from A to B?',
+          title: 'Worked Example — Alphanumeric Codes',
+          problem: 'A code has 2 uppercase letters followed by 3 digits, with repetition allowed. How many codes exist?',
           steps: [
-            'Each of the 4 elements in A can independently map to any of 6 elements in B: 6⁴ = 1296 total functions.',
-            'For 1-to-1 (injective), first element has 6 choices, second 5, third 4, fourth 3.',
-            '6 × 5 × 4 × 3 = 360 injective functions.'
+            'Stage 1 & 2 (letters): 26 choices each.',
+            'Stages 3, 4 & 5 (digits 0–9): 10 choices each.',
+            'By the multiplication principle: 26 × 26 × 10 × 10 × 10 = 676,000 codes.'
           ],
-          answer: '1296 total functions; 360 injective functions.'
+          answer: '676,000 codes'
         }
       ],
       quiz: [
@@ -57,7 +53,7 @@ export const countingProbabilitySection: Section = {
           question: 'How many bit strings of length 8 either start with a 1 bit or end with the two bits 00?',
           options: ['128', '160', '192', '224'],
           correctIndex: 1,
-          explanation: 'Start with 1: 2⁷ = 128. End with 00: 2⁶ = 64. Both (start with 1 and end with 00): 2⁵ = 32. By Sum-Subtraction rule: 128 + 64 − 32 = 160.',
+          explanation: 'Start with 1: 2⁷ = 128. End with 00: 2⁶ = 64. Both: 2⁵ = 32. Total = 128 + 64 − 32 = 160.',
           difficulty: 'Core'
         },
         {
@@ -66,7 +62,7 @@ export const countingProbabilitySection: Section = {
           question: 'How many 6-letter palindromes can be formed using the 26 English uppercase letters?',
           options: ['26³', '26⁴', '26⁶', '26 × 25 × 24'],
           correctIndex: 0,
-          explanation: 'The first ⌈6/2⌉ = 3 letters uniquely determine the remaining 3 in reverse, giving 26³.',
+          explanation: 'The first 3 letters uniquely determine the remaining 3 in reverse, giving 26³.',
           difficulty: 'Core'
         },
         {
@@ -75,7 +71,7 @@ export const countingProbabilitySection: Section = {
           question: 'How many functions from a 3-element set to a 5-element set are NOT one-to-one?',
           options: ['60', '65', '125', '243'],
           correctIndex: 1,
-          explanation: 'Total functions = 5³ = 125. One-to-one functions = 5 × 4 × 3 = 60. Non-injective = 125 − 60 = 65.',
+          explanation: 'Total functions = 5³ = 125. One-to-one = 5 × 4 × 3 = 60. Non-injective = 125 − 60 = 65.',
           difficulty: 'Moderate'
         }
       ]
@@ -83,44 +79,33 @@ export const countingProbabilitySection: Section = {
     {
       id: 'pigeonhole-principle',
       title: 'Pigeonhole Principle',
-      summary: 'Basic and Generalized Pigeonhole Principle, worst-case guarantee bounds, and applications to Ramsey theory & sequences.',
+      summary: 'A worst-case guarantee (not a probability statement): distributing N objects into k boxes forces at least ⌈N/k⌉ objects into some box.',
       readMinutes: 5,
       diagramType: 'pigeonhole-counting',
-      diagramCaption: 'Interactive Pigeonhole Distributor — adjust Pigeons (N) and Boxes (k) to see the minimum guaranteed max-box occupancy ⌈N/k⌉.',
+      diagramCaption: 'Interactive Pigeonhole Distributor — adjust Pigeons (N) and Boxes (k) to see the guaranteed max-box occupancy ⌈N/k⌉.',
       concepts: [
         {
-          heading: 'Basic & Generalized Forms',
-          body: 'The Pigeonhole Principle (Dirichlet’s drawer principle) yields existence proofs without constructing explicit objects.',
-          points: [
-            'Basic PHP: If k + 1 or more objects are placed into k boxes, at least one box contains ≥ 2 objects.',
-            'Generalized PHP: If N objects are placed into k boxes, at least one box contains at least ⌈N / k⌉ objects.'
-          ]
-        },
-        {
-          heading: 'Reverse / Minimum-Objects Formula',
-          body: 'To guarantee at least r objects in one box across k boxes, the minimum N needed in the worst case is N = k(r − 1) + 1.'
+          heading: '3.4 Guarantee, Not Probability',
+          body: 'If more objects than boxes are distributed among boxes, at least one box contains more than one object. The pigeonhole principle provides a worst-case mathematical guarantee: even in the most spread-out arrangement, one box must reach the threshold.'
         }
       ],
       formulas: [
-        { label: 'Generalized PHP', expression: 'max box ≥ ⌈N / k⌉' },
-        { label: 'Minimum N for r in 1 box', expression: 'N_min = k(r − 1) + 1' },
-        { label: 'Erdős–Szekeres Theorem', expression: 'Sequence of n² + 1 distinct reals has monotone subseq ≥ n + 1' }
+        { label: 'Generalized Pigeonhole', expression: 'N objects in k boxes ⇒ some box has ≥ ⌈N / k⌉ objects' },
+        { label: 'Guarantee r in One Box', expression: 'Minimum N = k(r − 1) + 1' }
       ],
       examTips: [
-        'For "how many items must be drawn in the dark to guarantee r of the SAME color", place (r − 1) of every color first, then add 1: N = k(r − 1) + 1.',
-        'Watch out for subset-sum / remainder mod k problems: use k boxes representing remainders {0, 1, ..., k − 1}.'
+        'To construct the worst case, place (r − 1) objects in each of the k boxes first (k(r − 1) total), then add 1 more object to force one box to reach r.'
       ],
       examples: [
         {
-          title: 'Worst-Case Sock/Ball Guarantee',
-          problem: 'A box contains 10 red, 12 blue, and 15 green balls. What is the minimum number of balls to draw blindly to guarantee at least 4 balls of the same color?',
+          title: 'Worked Example — Birth Months Guarantee',
+          problem: 'How many people guarantee that (a) at least 4 share a birth month, and (b) at least 3 share a birth month?',
           steps: [
-            'Here k = 3 colors, desired r = 4.',
-            'Worst-case scenario before reaching 4 of any color: draw 3 red, 3 blue, and 3 green (total 9).',
-            'The very next ball (10th) MUST make some color reach 4.',
-            'Formula: 3(4 − 1) + 1 = 10.'
+            'There are k = 12 birth months.',
+            '(a) For r = 4: 12(4 − 1) + 1 = 36 + 1 = 37 people.',
+            '(b) For r = 3: put 2 in each month (24 people); one more forces 3 ⇒ 12(3 − 1) + 1 = 25 people.'
           ],
-          answer: '10 balls'
+          answer: '(a) 37 people; (b) 25 people.'
         }
       ],
       quiz: [
@@ -145,7 +130,7 @@ export const countingProbabilitySection: Section = {
             'Both are odd'
           ],
           correctIndex: 1,
-          explanation: 'Write each number as 2^k · m where m is odd (n possible odd parts in {1..2n}). With n + 1 numbers, two share the same odd part m, so the smaller divides the larger.',
+          explanation: 'Write each number as 2^k · m where m is odd; two share the same odd part m, so the smaller divides the larger.',
           difficulty: 'Exam Level'
         },
         {
@@ -162,46 +147,47 @@ export const countingProbabilitySection: Section = {
     {
       id: 'permutations-combinations',
       title: 'Permutations and Combinations',
-      summary: 'r-permutations, r-combinations, Stars-and-Bars (combinations with repetition), circular permutations, and Binomial/Multinomial theorems.',
+      summary: 'Use permutations when order matters (arrangements, assigned offices) and combinations when only the selected group matters (committees).',
       readMinutes: 6,
       diagramType: 'combinatorics-pascal',
-      diagramCaption: 'Interactive Pascal Triangle & Stars-and-Bars Visualizer — explore C(n, r) identities and integer solutions.',
+      diagramCaption: 'Interactive Pascal Triangle Explorer — verify C(n, r) symmetry and Pascal’s identity.',
       concepts: [
         {
-          heading: 'Four Canonical Selection Models',
-          body: 'Choosing r elements from n types depends on whether order matters and whether repetition is permitted.',
-          points: [
-            'Order matters, no repetition: P(n, r) = n! / (n − r)!',
-            'Order irrelevant, no repetition: C(n, r) = n! / (r!(n − r)!)',
-            'Order matters, with repetition: n^r',
-            'Order irrelevant, with repetition (Stars & Bars): C(n + r − 1, r)'
-          ]
+          heading: '3.2 Permutations (Order Matters)',
+          body: 'A permutation is an arrangement where order matters. Arranging all n distinct objects gives n!. If objects repeat with multiplicities p, q, r, …, divide n! by p!q!r!…. Circular arrangements of n distinct objects around a circle (where rotations are considered identical) are (n − 1)!.'
         },
         {
-          heading: 'Circular Permutations & Multinomial Coefficients',
-          body: 'Arranging n distinct items in a circle gives (n − 1)! arrangements (or (n − 1)!/2 if reflections/necklaces are identical). Permuting n items with groups of identical elements n₁, ..., n_k gives n! / (n₁! n₂! ... n_k!).'
+          heading: '3.3 Combinations (Order Does Not Matter)',
+          body: 'A combination is a selection where order does not matter. Useful identities: ⁿCᵣ = ⁿCₙ₋ᵣ, ⁿC₀ = ⁿCₙ = 1, and Pascal’s identity ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ.'
         }
       ],
       formulas: [
-        { label: 'Stars & Bars (xᵢ ≥ 0)', expression: 'C(n + r − 1, r)', note: '∑ xᵢ = r with n vars' },
-        { label: 'Positive Solutions (xᵢ ≥ 1)', expression: 'C(r − 1, n − 1)', note: 'pre-assign 1 to each var' },
-        { label: 'Pascal Identity', expression: 'C(n, r) = C(n − 1, r − 1) + C(n − 1, r)' }
+        { label: 'Permutations', expression: 'ⁿPᵣ = n! / (n − r)!' },
+        { label: 'Repeated Objects', expression: 'n! / (p! · q! · r! …)' },
+        { label: 'Circular Arrangements', expression: '(n − 1)!' },
+        { label: 'Combinations & Link', expression: 'ⁿCᵣ = n! / [r!(n − r)!] ; ⁿPᵣ = ⁿCᵣ × r!' }
       ],
       examTips: [
-        'For "non-negative integer solutions to x₁ + x₂ + x₃ = 10", use C(10 + 3 − 1, 10) = C(12, 2) = 66.',
-        'For "positive integer solutions to x₁ + x₂ + x₃ = 10", first give 1 to each variable leaving 7: C(7 + 3 − 1, 7) = C(9, 2) = 36.'
+        '"Select a committee" usually means combination. "Arrange in a row" means permutation. If positions or roles (president, secretary, treasurer) differ, order matters!'
       ],
       examples: [
         {
-          title: 'Integer Solutions with Lower Bounds',
-          problem: 'Find the number of integer solutions to x₁ + x₂ + x₃ + x₄ = 20 where x₁ ≥ 2, x₂ ≥ 1, x₃ ≥ 0, x₄ ≥ 3.',
+          title: 'Worked Example — Committee vs Officer Positions',
+          problem: 'From 8 students: (a) choose 3 for a committee; (b) choose a president, secretary, and treasurer.',
           steps: [
-            'Substitute y₁ = x₁ − 2, y₂ = x₂ − 1, y₃ = x₃, y₄ = x₄ − 3 so all yᵢ ≥ 0.',
-            'Sum becomes y₁ + y₂ + y₃ + y₄ = 20 − (2 + 1 + 0 + 3) = 14.',
-            'Apply Stars & Bars with n = 4, r = 14: C(4 + 14 − 1, 14) = C(17, 3).',
-            'C(17, 3) = (17 × 16 × 15) / 6 = 680.'
+            '(a) Order does not matter for a committee: C(8, 3) = (8×7×6)/(3×2×1) = 56.',
+            '(b) Assigning the same people to different offices gives different outcomes: P(8, 3) = 8 × 7 × 6 = 336.'
           ],
-          answer: '680'
+          answer: '(a) 56 committees; (b) 336 officer assignments.'
+        },
+        {
+          title: 'Worked Example — Repeated Letters & Team Selection',
+          problem: '(a) Count distinct arrangements of LEVEL. (b) Form a 4-person team with 2 women from 3 and 2 men from 5.',
+          steps: [
+            '(a) LEVEL has 5 letters with L repeated twice and E repeated twice: 5! / (2! × 2!) = 120 / 4 = 30.',
+            '(b) Multiply independent selections: ³C₂ × ⁵C₂ = 3 × 10 = 30.'
+          ],
+          answer: '(a) 30 arrangements; (b) 30 teams.'
         }
       ],
       quiz: [
@@ -211,7 +197,7 @@ export const countingProbabilitySection: Section = {
           question: 'How many non-negative integer solutions satisfy x₁ + x₂ + x₃ + x₄ = 12?',
           options: ['220', '455', '495', '165'],
           correctIndex: 1,
-          explanation: 'Using Stars & Bars: C(12 + 4 − 1, 4 − 1) = C(15, 3) = (15 × 14 × 13) / 6 = 455.',
+          explanation: 'Using Stars & Bars: C(12 + 4 − 1, 4 − 1) = C(15, 3) = 455.',
           difficulty: 'Core'
         },
         {
@@ -220,7 +206,7 @@ export const countingProbabilitySection: Section = {
           question: 'In how many ways can 6 people be seated around a round table if two particular people must sit next to each other?',
           options: ['48', '120', '240', '720'],
           correctIndex: 0,
-          explanation: 'Treat the pair as 1 unit → 5 units around a circle = (5 − 1)! = 24 ways. The pair can swap internally in 2! ways → 24 × 2 = 48.',
+          explanation: 'Treat the pair as 1 unit → (5 − 1)! = 24 circular ways × 2! internal swaps = 48.',
           difficulty: 'Moderate'
         },
         {
@@ -229,7 +215,7 @@ export const countingProbabilitySection: Section = {
           question: 'How many distinct permutations can be made from the letters of the word MISSISSIPPI?',
           options: ['34,650', '69,300', '17,325', '11!'],
           correctIndex: 0,
-          explanation: '11 letters total: M(1), I(4), S(4), P(2). Multinomial count = 11! / (4! 4! 2! 1!) = 34,650.',
+          explanation: '11! / (4! 4! 2! 1!) = 34,650.',
           difficulty: 'Core'
         }
       ]
@@ -237,49 +223,34 @@ export const countingProbabilitySection: Section = {
     {
       id: 'inclusion-exclusion',
       title: 'Inclusion-Exclusion Principle',
-      summary: 'Principle of Inclusion-Exclusion (PIE) for 2, 3, and n sets, Derangements D_n, Euler’s totient φ(n), and counting onto (surjective) functions.',
-      readMinutes: 6,
+      summary: 'When counting "A or B", adding |A| and |B| counts the overlap twice; inclusion-exclusion corrects double counting across two, three, or more sets.',
+      readMinutes: 5,
       diagramType: 'set-venn',
-      diagramCaption: 'Inclusion-Exclusion Overlap Visualizer — observe alternating + / − parity across overlapping regions.',
+      diagramCaption: 'Inclusion-Exclusion Overlap Visualizer — inspect how |A ∪ B| subtracts |A ∩ B| once.',
       concepts: [
         {
-          heading: 'General PIE Formula',
-          body: 'To find the size of a union of overlapping sets, add singletons, subtract pairwise intersections, add triple intersections, and alternate signs.',
-          points: [
-            '|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|.',
-            'Complement form: |A₁ᶜ ∩ ... ∩ Aₙᶜ| = |U| − ∑|Aᵢ| + ∑|Aᵢ∩Aⱼ| − ... + (−1)ⁿ|∩Aᵢ|.'
-          ]
-        },
-        {
-          heading: 'Derangements & Onto Functions',
-          body: 'Two famous UGC NET applications of PIE are Derangements (permutations with NO fixed point) and Surjections.',
-          points: [
-            'Derangement D_n: n! · (1 − 1/1! + 1/2! − 1/3! + ... + (−1)ⁿ/n!).',
-            'Quick values: D₁ = 0, D₂ = 1, D₃ = 2, D₄ = 9, D₅ = 44.',
-            'Surjective (Onto) functions from m elements to n elements: ∑_{k=0}^n (−1)^k C(n, k) (n − k)^m = n! · S(m, n).'
-          ]
+          heading: '3.5 Avoiding Double Counting',
+          body: 'For two finite sets, add their sizes and subtract the overlap: |A ∪ B| = |A| + |B| − |A ∩ B|. For three sets, add individual sizes, subtract pairwise overlaps, then add the triple overlap back. For integers 1 to N, count multiples of a by ⌊N/a⌋ and multiples of both a and b using LCM(a, b).'
         }
       ],
       formulas: [
-        { label: 'Derangement Recurrence', expression: 'D_n = (n − 1)(D_{n−1} + D_{n−2})' },
-        { label: 'Asymptotic Derangement Ratio', expression: 'D_n / n! → 1/e ≈ 0.3679' },
-        { label: 'Euler Totient via PIE', expression: 'φ(n) = n ∏_{p|n} (1 − 1/p)' }
+        { label: 'Two Sets', expression: '|A ∪ B| = |A| + |B| − |A ∩ B|' },
+        { label: 'Multiples up to N', expression: '⌊N/a⌋ + ⌊N/b⌋ − ⌊N / LCM(a, b)⌋' }
       ],
       examTips: [
-        'Memorize D₁=0, D₂=1, D₃=2, D₄=9, D₅=44! Questions like "5 letters placed in 5 addressed envelopes so none goes to the right one" ask directly for D₅ = 44.',
-        'Number of onto functions from a set of size 4 to size 3 is 3!·S(4,3) = 6 × 6 = 36.'
+        'When finding multiples of BOTH a and b, always use LCM(a, b) rather than blindly multiplying a × b (e.g., LCM(4, 6) = 12, not 24!).'
       ],
       examples: [
         {
-          title: 'Counting Onto Functions via PIE',
-          problem: 'How many surjective (onto) functions exist from set A (|A| = 4) to set B (|B| = 3)?',
+          title: 'Worked Example — Multiples of 4 or 6 from 1 to 100',
+          problem: 'How many integers from 1 to 100 are divisible by 4 or 6?',
           steps: [
-            'Total functions from A to B: 3⁴ = 81.',
-            'Functions missing at least 1 element of B: C(3, 1)·2⁴ = 3 × 16 = 48.',
-            'Functions missing at least 2 elements: C(3, 2)·1⁴ = 3 × 1 = 3.',
-            'By PIE: 81 − 48 + 3 = 36.'
+            'Multiples of 4: ⌊100 / 4⌋ = 25.',
+            'Multiples of 6: ⌊100 / 6⌋ = 16.',
+            'Multiples of both are multiples of LCM(4, 6) = 12: ⌊100 / 12⌋ = 8.',
+            'Total = 25 + 16 − 8 = 33.'
           ],
-          answer: '36 onto functions'
+          answer: '33 integers'
         }
       ],
       quiz: [
@@ -289,7 +260,7 @@ export const countingProbabilitySection: Section = {
           question: 'In how many ways can 4 different letters be placed into 4 addressed envelopes such that NO letter goes into its correct envelope?',
           options: ['6', '9', '15', '24'],
           correctIndex: 1,
-          explanation: 'This is the derangement D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 9.',
+          explanation: 'Derangement D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 9.',
           difficulty: 'Core',
           yearTag: 'UGC NET PYQ'
         },
@@ -299,7 +270,7 @@ export const countingProbabilitySection: Section = {
           question: 'How many integers between 1 and 100 (inclusive) are divisible by 2, 3, or 5?',
           options: ['72', '74', '76', '80'],
           correctIndex: 1,
-          explanation: '⌊100/2⌋+⌊100/3⌋+⌊100/5⌋ − ⌊100/6⌋−⌊100/10⌋−⌊100/15⌋ + ⌊100/30⌋ = 50+33+20 − 16−10−6 + 3 = 74.',
+          explanation: '50 + 33 + 20 − 16 − 10 − 6 + 3 = 74.',
           difficulty: 'Core'
         },
         {
@@ -316,43 +287,40 @@ export const countingProbabilitySection: Section = {
     {
       id: 'mathematical-induction',
       title: 'Mathematical Induction',
-      summary: 'Weak (First) Induction, Strong (Second) Induction, Structural Induction on trees/strings, and Well-Ordering Principle.',
+      summary: 'Induction proves a statement P(n) for every integer n ≥ n₀ using a Base Case, Induction Hypothesis, and Inductive Step.',
       readMinutes: 5,
       diagramType: 'combinatorics-pascal',
-      diagramCaption: 'Inductive Domino & Recurrence Ladder — inspect base case anchoring and inductive step propagation.',
+      diagramCaption: 'Inductive Step & Summation Explorer — trace base case anchoring and k → k + 1 transitions.',
       concepts: [
         {
-          heading: 'Weak vs Strong Induction',
-          body: 'Both Weak Induction, Strong Induction, and the Well-Ordering Principle are logically equivalent proof techniques over ℕ.',
+          heading: '3.6 Weak & Strong Mathematical Induction',
+          body: 'To prove P(n) for all integers n ≥ n₀:',
           points: [
-            'Weak Induction: Prove P(n₀) (Base Case), then prove P(k) → P(k + 1) for all k ≥ n₀.',
-            'Strong Induction: Prove Base Case(s), then assume ALL of P(n₀) ∧ P(n₀+1) ∧ ... ∧ P(k) to prove P(k + 1). Essential for recurrence relations like Fibonacci or prime factorization.'
+            '1. Base case: verify P(n₀).',
+            '2. Induction hypothesis: assume P(k) for an arbitrary k ≥ n₀ (a temporary assumption inside the proof, not an assertion that the result is already established for all n).',
+            '3. Inductive step: use the hypothesis to prove P(k + 1).',
+            'Strong induction assumes ALL of P(n₀), …, P(k) to prove P(k + 1); useful when the next case depends on multiple earlier cases.'
           ]
-        },
-        {
-          heading: 'Structural Induction',
-          body: 'Used on recursively defined structures (binary trees, well-formed formulas, strings). Prove the property holds for base structures, then show it is preserved by every constructor rule (e.g., internal nodes = leaves − 1 in full binary trees).'
         }
       ],
       formulas: [
-        { label: 'Sum of First n Integers', expression: '∑_{i=1}^n i = n(n + 1)/2' },
-        { label: 'Sum of Squares', expression: '∑_{i=1}^n i² = n(n + 1)(2n + 1)/6' },
-        { label: 'Geometric Sum', expression: '∑_{i=0}^n r^i = (r^{n+1} − 1)/(r − 1)' }
+        { label: 'Sum of First n Integers', expression: '1 + 2 + … + n = n(n + 1)/2' },
+        { label: 'Strong Induction Hypothesis', expression: '(∀j ∈ [n₀, k], P(j)) ⇒ P(k + 1)' }
       ],
       examTips: [
-        'Every classic inductive bug (like "all horses are the same color") happens when the inductive step fails to bridge n = 1 to n = 2 (no overlap between subsets)!',
-        'Strong induction is required when a step splits n into smaller arbitrary pieces like ⌊n/2⌋ and ⌈n/2⌉.'
+        'Make sure the inductive step explicitly uses the induction hypothesis P(k) to reach P(k + 1).'
       ],
       examples: [
         {
-          title: 'Proving Divisibility by Induction',
-          problem: 'Show that 6ⁿ − 1 is divisible by 5 for all n ≥ 1.',
+          title: 'Worked Example — Sum of First n Integers',
+          problem: 'Prove 1 + 2 + … + n = n(n + 1)/2 for all n ≥ 1.',
           steps: [
-            'Base case n = 1: 6¹ − 1 = 5, divisible by 5.',
-            'Inductive Hypothesis: Assume 6^k − 1 = 5m for some integer m.',
-            'Inductive Step (n = k + 1): 6^{k+1} − 1 = 6·6^k − 1 = 6(5m + 1) − 1 = 30m + 5 = 5(6m + 1), which is divisible by 5.'
+            'Base case n = 1: LHS = 1 and RHS = 1(2)/2 = 1. Holds.',
+            'Induction hypothesis: assume 1 + 2 + … + k = k(k + 1)/2.',
+            'Inductive step (n = k + 1): sum to k + 1 is k(k + 1)/2 + (k + 1) = (k + 1)(k/2 + 1) = (k + 1)(k + 2)/2.',
+            'This matches the formula at n = k + 1, completing the proof.'
           ],
-          answer: 'Proven by Weak Mathematical Induction.'
+          answer: 'Proven for all integers n ≥ 1.'
         }
       ],
       quiz: [
@@ -367,7 +335,7 @@ export const countingProbabilitySection: Section = {
             'Archimedean Property'
           ],
           correctIndex: 1,
-          explanation: 'The Well-Ordering Principle (every non-empty subset of non-negative integers has a least element) is mathematically equivalent to induction.',
+          explanation: 'The Well-Ordering Principle is mathematically equivalent to induction.',
           difficulty: 'Core'
         },
         {
@@ -381,7 +349,7 @@ export const countingProbabilitySection: Section = {
             'The well-ordering property does not apply'
           ],
           correctIndex: 1,
-          explanation: 'For n = 2, the two subsets {horse 1} and {horse 2} of size 1 have NO common horse in their intersection, breaking the transitivity bridge.',
+          explanation: 'For n = 2, the two subsets of size 1 have no common element in their intersection.',
           difficulty: 'Moderate'
         },
         {
@@ -395,7 +363,7 @@ export const countingProbabilitySection: Section = {
             '2ⁿ − 1'
           ],
           correctIndex: 1,
-          explanation: 'By Nicomachus’s theorem (proven by induction), the sum of cubes equals the square of the sum of integers: [n(n+1)/2]².',
+          explanation: 'The sum of cubes equals [n(n+1)/2]².',
           difficulty: 'Core'
         }
       ]
@@ -403,48 +371,45 @@ export const countingProbabilitySection: Section = {
     {
       id: 'probability',
       title: 'Probability',
-      summary: 'Sample spaces, axioms of probability, conditional probability, independent events, random variables, expectation, and variance.',
+      summary: 'Sample spaces, probability axioms, addition & complement rules, conditional probability P(A|B), and independence vs mutual exclusivity.',
       readMinutes: 6,
       diagramType: 'bayes-tree',
-      diagramCaption: 'Conditional Probability & Expected Value Explorer — adjust event probabilities to verify independence and axioms.',
+      diagramCaption: 'Conditional Probability Explorer — adjust prior and conditional branches.',
       concepts: [
         {
-          heading: 'Probability Axioms & Conditional Events',
-          body: 'For sample space S and events E, F ⊆ S, 0 ≤ P(E) ≤ 1, P(S) = 1, and P(E ∪ F) = P(E) + P(F) − P(E ∩ F).',
+          heading: '3.7 Probability Foundations',
+          body: 'A sample space S contains all possible outcomes, and an event A is a subset of S. For equally likely outcomes, P(A) = |A| / |S|.',
           points: [
-            'Conditional Probability: P(E | F) = P(E ∩ F) / P(F), provided P(F) > 0.',
-            'Independence: E and F are independent iff P(E ∩ F) = P(E) · P(F).'
+            '0 ≤ P(A) ≤ 1; P(S) = 1; P(∅) = 0.',
+            'Complement rule: P(A′) = 1 − P(A).',
+            'Addition rule: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).',
+            'If A and B are mutually exclusive, P(A ∩ B) = 0.'
           ]
         },
         {
-          heading: 'Expectation & Variance',
-          body: 'Expectation E[X] = ∑ x · P(X = x) is ALWAYS linear: E[X + Y] = E[X] + E[Y], EVEN when X and Y are dependent!',
-          points: [
-            'Variance: Var(X) = E[X²] − (E[X])².',
-            'If X and Y are independent, Var(X + Y) = Var(X) + Var(Y), and Var(aX + b) = a² Var(X).'
-          ]
+          heading: '3.8 Conditional Probability & Independence',
+          body: 'Conditional probability updates the sample space after learning that B occurred. A and B are independent if P(A ∩ B) = P(A)P(B), equivalently P(A | B) = P(A). With replacement, successive draws are often independent; without replacement, probabilities usually change after each draw.'
         }
       ],
       formulas: [
-        { label: 'Linearity of Expectation', expression: 'E[aX + bY] = aE[X] + bE[Y]' },
-        { label: 'Variance Identity', expression: 'Var(X) = E[X²] − (E[X])²' },
-        { label: 'Binomial Distribution', expression: 'E[X] = np, Var(X) = np(1 − p)' },
-        { label: 'Geometric Distribution', expression: 'E[X] = 1/p (trials until 1st success)' }
+        { label: 'Conditional Probability', expression: 'P(A | B) = P(A ∩ B) / P(B), provided P(B) > 0' },
+        { label: 'Multiplication Rule', expression: 'P(A ∩ B) = P(A | B)P(B) = P(B | A)P(A)' },
+        { label: 'Independence Condition', expression: 'P(A ∩ B) = P(A) · P(B)' }
       ],
       examTips: [
-        'Mutually exclusive events with positive probabilities are NEVER independent! Because P(E∩F) = 0 ≠ P(E)·P(F).',
-        'Linearity of expectation solves expected fixed-points in a random permutation effortlessly: E[fixed points] = n · (1/n) = 1 regardless of n.'
+        'Do not add probabilities without subtracting overlap unless events are disjoint (mutually exclusive).',
+        'Independent does NOT mean mutually exclusive: mutually exclusive events with positive probabilities are NOT independent!'
       ],
       examples: [
         {
-          title: 'Expected Trials in Geometric Distribution',
-          problem: 'A fair 6-sided die is rolled repeatedly until a 6 appears. What is the expected number of rolls?',
+          title: 'Worked Example — Mutual Exclusivity vs Independence',
+          problem: 'Suppose A and B are mutually exclusive with P(A) = 0.2 and P(B) = 0.5. Are they independent?',
           steps: [
-            'Success probability on each independent roll is p = 1/6.',
-            'This follows a Geometric distribution.',
-            'Expected value E[X] = 1 / p = 1 / (1/6) = 6 rolls.'
+            'Mutually exclusive means P(A ∩ B) = 0.',
+            'Check independence: P(A) · P(B) = 0.2 × 0.5 = 0.10 ≠ 0.',
+            'Since P(A ∩ B) ≠ P(A)P(B), they are dependent.'
           ],
-          answer: '6 rolls'
+          answer: 'Not independent (they are dependent).'
         }
       ],
       quiz: [
@@ -452,14 +417,9 @@ export const countingProbabilitySection: Section = {
           id: 'prob-q1',
           topicId: 'probability',
           question: 'If E and F are mutually exclusive events with P(E) = 0.3 and P(F) = 0.4, then E and F are:',
-          options: [
-            'Independent',
-            'Dependent',
-            'Complementary',
-            'Exhaustive'
-          ],
+          options: ['Independent', 'Dependent', 'Complementary', 'Exhaustive'],
           correctIndex: 1,
-          explanation: 'Mutually exclusive means P(E ∩ F) = 0, while P(E)·P(F) = 0.12 ≠ 0, so they cannot be independent—they are dependent.',
+          explanation: 'Mutually exclusive means P(E ∩ F) = 0, while P(E)·P(F) = 0.12 ≠ 0, so they are dependent.',
           difficulty: 'Core'
         },
         {
@@ -468,7 +428,7 @@ export const countingProbabilitySection: Section = {
           question: 'A random permutation of n distinct items is chosen uniformly at random. What is the expected number of items that remain in their original position?',
           options: ['1/n', '1', 'ln n', 'n/2'],
           correctIndex: 1,
-          explanation: 'Let Xᵢ = 1 if item i stays at position i (prob 1/n), else 0. By linearity of expectation, E[∑ Xᵢ] = ∑ (1/n) = n · (1/n) = 1.',
+          explanation: 'By linearity of expectation, E[∑ Xᵢ] = n · (1/n) = 1.',
           difficulty: 'Exam Level',
           yearTag: 'UGC NET Classic'
         },
@@ -478,7 +438,7 @@ export const countingProbabilitySection: Section = {
           question: 'If Var(X) = 4, what is Var(3X − 5)?',
           options: ['7', '12', '31', '36'],
           correctIndex: 3,
-          explanation: 'Shifting by a constant (−5) does not affect variance, and scaling by 3 multiplies variance by 3²: Var(3X − 5) = 9 · Var(X) = 36.',
+          explanation: 'Var(3X − 5) = 3² · Var(X) = 9 × 4 = 36.',
           difficulty: 'Core'
         }
       ]
@@ -486,45 +446,41 @@ export const countingProbabilitySection: Section = {
     {
       id: 'bayes-theorem',
       title: "Bayes' Theorem",
-      summary: 'Law of Total Probability, posterior probability updates, prior vs likelihood, and diagnostic testing / spam filtering applications.',
+      summary: 'Law of Total Probability over a partition B₁,…,Bₙ and Bayes’ theorem for reversing conditional probabilities using prior and likelihood.',
       readMinutes: 6,
       diagramType: 'bayes-tree',
-      diagramCaption: 'Interactive Bayes’ Theorem Tree — adjust Prior P(H), Sensitivity P(E|H), and False Positive P(E|¬H) to see Posterior P(H|E).',
+      diagramCaption: 'Interactive Bayes’ Theorem Tree — adjust Prior P(H), Sensitivity P(E|H), and False Positive P(E|¬H) to match the medical test example.',
       concepts: [
         {
-          heading: 'Posterior Inference from Evidence',
-          body: 'Bayes’ Theorem reverses conditional probabilities—allowing us to infer the probability of a hidden cause (hypothesis H) given observed evidence E.',
+          heading: '3.9 Total Probability & Posterior Updating',
+          body: 'If B₁, …, Bₙ form a mutually exclusive and exhaustive partition of the sample space, the Law of Total Probability gives P(A) = Σᵢ P(A | Bᵢ)P(Bᵢ). Bayes’ theorem reverses a conditional probability by combining the likelihood with the prior probability.',
           points: [
-            'Prior: P(H) — initial belief before observing evidence.',
-            'Likelihood: P(E | H) — probability of seeing evidence E if H is true.',
-            'Marginal Evidence (Law of Total Probability): P(E) = ∑ P(E | Hᵢ) · P(Hᵢ).',
-            'Posterior: P(H | E) = [P(E | H) · P(H)] / P(E).'
+            'Prior: P(Bⱼ)',
+            'Likelihood: P(A | Bⱼ)',
+            'Evidence: P(A) = Σᵢ P(A | Bᵢ)P(Bᵢ)',
+            'Posterior: P(Bⱼ | A)'
           ]
-        },
-        {
-          heading: 'Base Rate Fallacy',
-          body: 'When a condition is rare (very low prior P(H)), even a highly accurate test (99% sensitivity, 1% false positive) can yield a surprisingly low posterior P(H | Positive) because false positives from the huge healthy population outnumber true positives.'
         }
       ],
       formulas: [
-        { label: "Bayes' Rule (Binary)", expression: 'P(H|E) = P(E|H)P(H) / [P(E|H)P(H) + P(E|¬H)P(¬H)]' },
-        { label: 'Total Probability', expression: 'P(E) = ∑_{i=1}^k P(E|Bᵢ)P(Bᵢ)' }
+        { label: 'Law of Total Probability', expression: 'P(A) = Σᵢ P(A | Bᵢ) · P(Bᵢ)' },
+        { label: "Bayes' Theorem", expression: 'P(Bⱼ | A) = [P(A | Bⱼ) · P(Bⱼ)] / Σᵢ P(A | Bᵢ)P(Bᵢ)' }
       ],
       examTips: [
-        'Draw a 2-level probability tree whenever solving UGC NET Bayes problems: multiply along branches to get joint probabilities, then divide the target branch by the sum of all branches ending in the observed event.',
-        'Check denominator first: P(E) is always the sum of ALL ways event E can occur.'
+        'For Bayes problems, carefully identify the condition after the vertical bar: what event is already observed?',
+        'Always check that the prior probabilities across a partition sum to 1.'
       ],
       examples: [
         {
-          title: 'Two-Factory Defective Item Problem',
-          problem: 'Factory A produces 60% of items (2% defective) and Factory B produces 40% (5% defective). An item picked at random is defective. Find the probability it came from Factory B.',
+          title: 'Worked Example — Rare Condition Medical Test',
+          problem: 'Suppose 1% of a population has a condition. A test is positive for 99% of affected people (sensitivity) and falsely positive for 5% of unaffected people. Find P(condition | positive).',
           steps: [
-            'P(A) = 0.60, P(D|A) = 0.02 ⇒ P(A ∩ D) = 0.60 × 0.02 = 0.012.',
-            'P(B) = 0.40, P(D|B) = 0.05 ⇒ P(B ∩ D) = 0.40 × 0.05 = 0.020.',
-            'Total P(D) = 0.012 + 0.020 = 0.032.',
-            'P(B | D) = 0.020 / 0.032 = 20 / 32 = 5 / 8 = 0.625.'
+            'In 10,000 people: ~100 are affected (99 test positive) and 9,900 are unaffected (495 test positive falsely).',
+            'Probability form: P(positive) = 0.99×0.01 + 0.05×0.99 = 0.0099 + 0.0495 = 0.0594 (594 positives out of 10,000).',
+            'Posterior P(condition | positive) = 0.0099 / 0.0594 = 99 / 594 ≈ 16.67%.',
+            'Notice that even a highly sensitive test yields a modest posterior when the condition is rare!'
           ],
-          answer: '5/8 (62.5%)'
+          answer: '≈ 16.67% (99 / 594)'
         }
       ],
       quiz: [
@@ -534,7 +490,7 @@ export const countingProbabilitySection: Section = {
           question: 'Box 1 has 2 white and 3 black balls; Box 2 has 4 white and 1 black ball. A box is chosen uniformly at random and a ball drawn is white. What is the probability it came from Box 1?',
           options: ['1/3', '2/5', '1/2', '2/3'],
           correctIndex: 0,
-          explanation: 'P(W|B₁) = 2/5, P(W|B₂) = 4/5. With equal priors 1/2: P(B₁|W) = (2/5) / (2/5 + 4/5) = 2/6 = 1/3.',
+          explanation: 'P(B₁|W) = (2/5) / (2/5 + 4/5) = 2/6 = 1/3.',
           difficulty: 'Core',
           yearTag: 'UGC NET PYQ'
         },
@@ -544,16 +500,16 @@ export const countingProbabilitySection: Section = {
           question: 'A disease affects 1% of a population. A test has 90% true positive rate and 10% false positive rate. If a person tests positive, what is the approximate probability they have the disease?',
           options: ['~8.3%', '~50%', '~81.8%', '~90%'],
           correctIndex: 0,
-          explanation: 'P(D|+) = (0.9×0.01) / (0.9×0.01 + 0.1×0.99) = 0.009 / (0.009 + 0.099) = 0.009 / 0.108 = 1/12 ≈ 8.33%.',
+          explanation: 'P(D|+) = 0.009 / (0.009 + 0.099) = 1/12 ≈ 8.33%.',
           difficulty: 'Exam Level'
         },
         {
           id: 'bay-q3',
           topicId: 'bayes-theorem',
-          question: 'In Bayes’ formula P(H|E) = P(E|H)P(H)/P(E), the term P(E|H) is known as the:',
+          question: 'In Bayes’ formula P(B|A) = P(A|B)P(B)/P(A), the term P(A|B) is known as the:',
           options: ['Prior probability', 'Posterior probability', 'Likelihood', 'Marginal evidence'],
           correctIndex: 2,
-          explanation: 'P(H) is prior, P(H|E) is posterior, P(E) is marginal evidence, and P(E|H) is the likelihood.',
+          explanation: 'P(B) is prior, P(B|A) is posterior, P(A) is evidence, and P(A|B) is the likelihood.',
           difficulty: 'Core'
         }
       ]

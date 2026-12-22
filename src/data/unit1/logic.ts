@@ -5,67 +5,79 @@ export const logicSection: Section = {
   number: 1,
   title: 'Mathematical Logic',
   shortTitle: 'Mathematical Logic',
-  description: 'Propositional and predicate calculus, logical equivalences, canonical normal forms, quantifiers, and formal rules of inference.',
+  description: 'Logic studies statements, their truth values, valid transformations and valid reasoning. It is foundational for proofs, digital systems and computer science.',
   topics: [
     {
       id: 'propositional-logic',
       title: 'Propositional Logic',
-      summary: 'Atomic propositions, truth values, logical connectives (negation, conjunction, disjunction, implication, biconditional), and compound statement classification.',
+      summary: 'A proposition is a declarative statement that is either true or false, but not both. Compound propositions combine simpler propositions using logical connectives.',
       readMinutes: 6,
       diagramType: 'propositional-truth',
       diagramCaption: 'Interactive Truth Table & Connective Explorer — toggle inputs P and Q to inspect connective outcomes.',
       concepts: [
         {
-          heading: 'Propositions & Truth Connectives',
-          body: 'A proposition is a declarative sentence that is strictly either True (T) or False (F), never both. Compound propositions combine atomic variables using logical operators governed by precedence: ¬ (highest), ∧, ∨, →, ↔ (lowest).',
+          heading: '1.1 What a Proposition Really Is',
+          body: 'A proposition is a declarative statement that has exactly one truth value: true or false. "Chennai is in Tamil Nadu" is a proposition. "Close the door" is not, because it is a command. "x + 2 = 5" is an open sentence until a value or a quantifier is supplied.',
           points: [
-            'Implication (P → Q) is false ONLY when hypothesis P is True and conclusion Q is False.',
-            'Biconditional (P ↔ Q) is true when P and Q share identical truth values; equivalent to (P → Q) ∧ (Q → P).',
-            'Exclusive OR (P ⊕ Q) is true when P and Q have opposite truth values.'
+            'Compound propositions are built from simpler propositions using connectives: Negation (¬P) reverses a truth value; Conjunction (P ∧ Q) requires both parts to be true; Disjunction (P ∨ Q) is inclusive OR.',
+            'Implication (P → Q) says that whenever the antecedent is true, the consequent must be true (false ONLY when P = T and Q = F).',
+            'Biconditional (P ↔ Q) is true when P and Q have the same truth value; Exclusive OR (P ⊕ Q) is true when exactly one of P, Q is true.'
           ]
         },
         {
-          heading: 'Derived Conditional Forms & Classification',
-          body: 'Given a conditional statement P → Q, UGC NET frequently tests structural variants and semantic classifications.',
+          heading: '1.2 Converse, Inverse, Contrapositive & Classification',
+          body: 'Given P → Q: Converse is Q → P; Inverse is ¬P → ¬Q; Contrapositive is ¬Q → ¬P. The original implication is equivalent ONLY to its contrapositive; converse and inverse are equivalent to each other, but not generally to the original.',
           points: [
-            'Converse: Q → P (not logically equivalent to P → Q).',
-            'Inverse: ¬P → ¬Q (logically equivalent to the converse Q → P).',
-            'Contrapositive: ¬Q → ¬P (always logically equivalent to P → Q).',
-            'Tautology (always T), Contradiction (always F), Contingency (mixed T/F).'
+            'Tautology: true under every assignment (e.g., P ∨ ¬P).',
+            'Contradiction: false under every assignment (e.g., P ∧ ¬P).',
+            'Contingency: true for some assignments and false for others.',
+            'Two formulas are logically equivalent if their truth columns match for every assignment.'
+          ]
+        }
+      ],
+      tables: [
+        {
+          title: 'Logical Connectives & Truth Conditions',
+          headers: ['Symbol', 'Name', 'Meaning / Truth Condition', 'When It Is False'],
+          rows: [
+            ['¬P', 'Negation', 'True exactly when P is false.', 'When P is true'],
+            ['P ∧ Q', 'Conjunction', 'True only when both are true.', 'At least one is false'],
+            ['P ∨ Q', 'Inclusive disjunction', 'True when at least one is true.', 'Both are false'],
+            ['P → Q', 'Implication', 'False only when P is true and Q is false.', 'Only P = true, Q = false'],
+            ['P ↔ Q', 'Biconditional', 'True when P and Q have the same truth value.', 'When truth values differ'],
+            ['P ⊕ Q', 'Exclusive OR', 'True when exactly one of P, Q is true.', 'When P and Q have same truth value']
+          ]
+        },
+        {
+          title: 'Complete Truth Table of Compound Connectives',
+          headers: ['P', 'Q', '¬P', 'P ∧ Q', 'P ∨ Q', 'P → Q', 'P ↔ Q', 'P ⊕ Q'],
+          rows: [
+            ['F', 'F', 'T', 'F', 'F', 'T', 'T', 'F'],
+            ['F', 'T', 'T', 'F', 'T', 'T', 'F', 'T'],
+            ['T', 'F', 'F', 'F', 'T', 'F', 'F', 'T'],
+            ['T', 'T', 'F', 'T', 'T', 'T', 'T', 'F']
           ]
         }
       ],
       formulas: [
-        { label: 'Implication Elimination', expression: 'P → Q ≡ ¬P ∨ Q', note: 'Fundamental rewrite' },
-        { label: 'Contrapositive Identity', expression: 'P → Q ≡ ¬Q → ¬P' },
-        { label: 'Truth Assignments', expression: '2^n rows for n variables', note: '2^(2^n) distinct Boolean functions' }
+        { label: 'Implication Equivalence', expression: 'P → Q ≡ ¬P ∨ Q' },
+        { label: 'Negation of Implication', expression: '¬(P → Q) ≡ P ∧ ¬Q' },
+        { label: 'Truth Table Size & Functions', expression: 'Rows = 2ⁿ · Distinct Boolean functions = 2^(2ⁿ)' }
       ],
       examTips: [
-        'In English translations, "P only if Q" translates to P → Q, whereas "P if Q" translates to Q → P.',
-        '"P is sufficient for Q" means P → Q; "P is necessary for Q" means Q → P.',
-        'Vacuous truth: Whenever P is False, P → Q is automatically True regardless of Q.'
+        '"P only if Q" means P → Q; "P if Q" means Q → P.',
+        'Do not confuse P → Q with Q → P: "divisible by 4 implies even" does not claim every even number is divisible by 4.'
       ],
       examples: [
         {
-          title: 'Translating Sufficient vs Necessary Conditions',
-          problem: 'Express "A student passes the exam only if they attend lectures or complete all assignments" using P (passes), A (attends lectures), C (completes assignments).',
+          title: 'Worked Example — Implication Direction',
+          problem: 'Let P = "a number is divisible by 4" and Q = "the number is even". Analyze P → Q vs Q → P.',
           steps: [
-            'Identify the phrasing "X only if Y", which maps directly to X → Y.',
-            'Here X = P (passes) and Y = A ∨ C (attends or completes assignments).',
-            'Combine into the formal implication: P → (A ∨ C).'
+            'Whenever P holds (a number is divisible by 4), Q follows (it is even), so the row P = true, Q = false cannot occur.',
+            'Thus P → Q is true for every integer.',
+            'Notice that P → Q does NOT claim that every even number is divisible by 4 (for 6, Q is true and P is false); that converse claim would be Q → P.'
           ],
-          answer: 'P → (A ∨ C)'
-        },
-        {
-          title: 'Checking Tautology via Semantic Tableaux',
-          problem: 'Determine whether ((P → Q) ∧ ¬Q) → ¬P is a tautology.',
-          steps: [
-            'Assume the entire implication is False: antecedent ((P → Q) ∧ ¬Q) = T and consequent ¬P = F.',
-            'From ¬P = F, we get P = T.',
-            'From ¬Q = T, we get Q = F.',
-            'Substitute P = T, Q = F into (P → Q): T → F = F, contradicting (P → Q) = T.'
-          ],
-          answer: 'No falsifying assignment exists; therefore the formula is a Tautology.'
+          answer: 'P → Q holds for all integers; Q → P is false (e.g., n = 6).'
         }
       ],
       quiz: [
@@ -107,46 +119,51 @@ export const logicSection: Section = {
     {
       id: 'predicate-logic',
       title: 'Predicate Logic',
-      summary: 'First-order syntax, terms, predicates, free vs bound variables, scope of quantifiers, and domain of discourse interpretation.',
-      readMinutes: 6,
+      summary: 'A predicate P(x) is a statement whose truth depends on x over a known domain. Quantifiers turn predicates into propositions.',
+      readMinutes: 5,
       diagramType: 'predicate-quantifiers',
-      diagramCaption: 'Predicate & Variable Scope Visualizer — inspect how predicates map domain elements to truth values.',
+      diagramCaption: 'Predicate & Domain Explorer — inspect how predicates map domain elements to truth values.',
       concepts: [
         {
-          heading: 'Beyond Propositional Expressiveness',
-          body: 'Propositional logic cannot inspect internal structure of statements like "Every prime > 2 is odd." Predicate logic (First-Order Logic) introduces individuals (constants/variables), functions, and predicates P(x) that return truth values over a Domain of Discourse (D).',
+          heading: '1.5 Predicates, Domains & Logical Translations',
+          body: 'A predicate P(x) is a statement whose truth depends on variable x, and its domain must be specified. Unlike an open sentence like "x + 2 = 5" (not a complete proposition until x is assigned or quantified), binding variables with quantifiers produces a statement with a definite truth value.',
           points: [
-            'Unary predicate P(x) represents a property; n-ary predicate R(x₁, ..., xₙ) represents an n-ary relation.',
-            'A predicate P(x) is a propositional function—it becomes a proposition only when x is bound by a quantifier or substituted with a constant.'
+            'Universal quantification (∀x P(x)) holds when P(x) is true for every element in the domain.',
+            'Existential quantification (∃x P(x)) holds when at least one element in the domain satisfies P(x).',
+            'The domain matters: a quantified predicate can be true over integers yet false over a finite set or real numbers.'
           ]
-        },
+        }
+      ],
+      tables: [
         {
-          heading: 'Free vs Bound Variables & Scope',
-          body: 'In ∀x (P(x) → Q(x, y)), x lies inside the scope of ∀x and is a bound variable, while y is not governed by any quantifier and remains a free variable.',
-          points: [
-            'A formula with no free variables is called a Closed Formula (or Sentence) and has a definite truth value under an interpretation.',
-            'Variable capture occurs erroneously when substituting a term containing a variable that becomes bound by an enclosing quantifier.'
+          title: 'Translating English Statements into Predicate Logic',
+          headers: ['English Statement', 'Logical Form'],
+          rows: [
+            ['All A are B', '∀x (A(x) → B(x))'],
+            ['No A are B', '∀x (A(x) → ¬B(x))'],
+            ['Some A are B', '∃x (A(x) ∧ B(x))'],
+            ['Some A are not B', '∃x (A(x) ∧ ¬B(x))'],
+            ['Not all A are B', '∃x (A(x) ∧ ¬B(x))']
           ]
         }
       ],
       formulas: [
-        { label: 'Atomic Formula', expression: 'P(t₁, t₂, ..., tₙ)', note: 'P is n-ary predicate, tᵢ are terms' },
-        { label: 'Sentence Condition', expression: 'FreeVars(φ) = ∅', note: 'Evaluates to T or F under model M' }
+        { label: 'Universal Translation', expression: 'All A are B ⇒ ∀x (A(x) → B(x))' },
+        { label: 'Existential Translation', expression: 'Some A are B ⇒ ∃x (A(x) ∧ B(x))' }
       ],
       examTips: [
-        'Changing the Domain of Discourse can flip a statement from True to False (e.g., ∀x (x² ≥ x) is True on ℤ, False on ℝ at x = 0.5).',
-        'A variable can appear both free and bound in the same formula if one occurrence lies outside the quantifier scope: P(x) ∧ ∀x Q(x).'
+        'Always verify the domain of discourse before evaluating a predicate statement.',
+        'Pair "All A are B" with implication (→) and "Some A are B" with conjunction (∧).'
       ],
       examples: [
         {
-          title: 'Identifying Free and Bound Occurrences',
-          problem: 'In φ = ∀x (P(x, y) → ∃z Q(x, z)) ∨ R(x, z), identify which occurrences are free and which are bound.',
+          title: 'Translating Categorical Statements',
+          problem: 'Express "No primes are composite" and "Not all primes are odd" using predicates Prime(x), Composite(x), Odd(x).',
           steps: [
-            'In the left disjunct ∀x (P(x, y) → ∃z Q(x, z)), x is bound by ∀x, z is bound by ∃z, and y is free.',
-            'Notice the right disjunct R(x, z) is OUTSIDE the scope of both ∀x and ∃z.',
-            'Therefore in R(x, z), both x and z are free occurrences.'
+            '"No A are B" translates to ∀x (A(x) → ¬B(x)) ⇒ ∀x (Prime(x) → ¬Composite(x)).',
+            '"Not all A are B" means at least one A fails B: ∃x (A(x) ∧ ¬B(x)) ⇒ ∃x (Prime(x) ∧ ¬Odd(x)), witnessed by x = 2.'
           ],
-          answer: 'Bound variables: x, z (in left disjunct). Free variables: y (everywhere), x and z (in right disjunct R(x, z)).'
+          answer: '∀x (Prime(x) → ¬Composite(x)) and ∃x (Prime(x) ∧ ¬Odd(x)).'
         }
       ],
       quiz: [
@@ -179,7 +196,7 @@ export const logicSection: Section = {
             '∀x (Integer(x) ∧ Even(x) ∧ Prime(x))'
           ],
           correctIndex: 2,
-          explanation: 'Existential statements ("Some A are B") always pair ∃ with conjunction (∧), NEVER implication (→), because ∃x (A(x) → B(x)) is vacuously true if any non-A exists.',
+          explanation: 'Existential statements ("Some A are B") always pair ∃ with conjunction (∧), NEVER implication (→).',
           difficulty: 'Exam Level'
         }
       ]
@@ -187,47 +204,56 @@ export const logicSection: Section = {
     {
       id: 'propositional-equivalences',
       title: 'Propositional Equivalences',
-      summary: 'Algebraic laws of logic (De Morgan, Distributive, Absorption, Idempotent) and proving equivalence without truth tables.',
+      summary: 'Logical equivalence means two expressions have the same truth value under every assignment. Equivalence laws remove implications, push negations inward, and simplify formulas.',
       readMinutes: 5,
       diagramType: 'equivalence-laws',
-      diagramCaption: 'Logical Equivalence Transformation Stepper — examine algebraic identities and dual pairs.',
+      diagramCaption: 'Logical Equivalence Transformation Stepper — verify algebraic identities and De Morgan rules.',
       concepts: [
         {
-          heading: 'Core Algebraic Laws',
-          body: 'Two propositions A and B are logically equivalent (A ≡ B) if A ↔ B is a tautology. Algebraic reduction is essential for simplifying expressions in UGC NET questions.',
-          points: [
-            'De Morgan’s Laws: ¬(P ∧ Q) ≡ ¬P ∨ ¬Q and ¬(P ∨ Q) ≡ ¬P ∧ ¬Q.',
-            'Distributive Laws: P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R) and P ∧ (Q ∨ R) ≡ (P ∧ Q) ∨ (P ∧ R).',
-            'Absorption Laws: P ∨ (P ∧ Q) ≡ P and P ∧ (P ∨ Q) ≡ P.',
-            'Exportation Law: ((P ∧ Q) → R) ≡ (P → (Q → R)).'
-          ]
-        },
+          heading: '1.3 Equivalence Laws: Why They Help',
+          body: 'Two formulas are logically equivalent (≡) if their truth columns match for every assignment. Algebraic equivalence laws act as rewriting tools that let you eliminate implications, push negations inward via De Morgan’s laws, and arrange expressions into standard forms without building full truth tables.'
+        }
+      ],
+      tables: [
         {
-          heading: 'Duality Principle',
-          body: 'The dual of a compound proposition (containing only ¬, ∧, ∨) is obtained by replacing ∧ with ∨, ∨ with ∧, T with F, and F with T. If A ≡ B, then A* ≡ B*.'
+          title: 'Propositional Equivalence Laws',
+          headers: ['Law', 'Equivalence'],
+          rows: [
+            ['Identity', 'P ∧ T ≡ P ;  P ∨ F ≡ P'],
+            ['Domination', 'P ∨ T ≡ T ;  P ∧ F ≡ F'],
+            ['Idempotent', 'P ∨ P ≡ P ;  P ∧ P ≡ P'],
+            ['Double negation', '¬¬P ≡ P'],
+            ['Complement', 'P ∨ ¬P ≡ T ;  P ∧ ¬P ≡ F'],
+            ['Commutative', 'P ∨ Q ≡ Q ∨ P ;  P ∧ Q ≡ Q ∧ P'],
+            ['Associative', '(P ∨ Q) ∨ R ≡ P ∨ (Q ∨ R), similarly ∧'],
+            ['Distributive (∧ over ∨)', 'P ∧ (Q ∨ R) ≡ (P ∧ Q) ∨ (P ∧ R)'],
+            ['Distributive (∨ over ∧)', 'P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)'],
+            ['Absorption', 'P ∨ (P ∧ Q) ≡ P ;  P ∧ (P ∨ Q) ≡ P'],
+            ['De Morgan', '¬(P ∧ Q) ≡ ¬P ∨ ¬Q ;  ¬(P ∨ Q) ≡ ¬P ∧ ¬Q'],
+            ['Implication', 'P → Q ≡ ¬P ∨ Q'],
+            ['Biconditional', 'P ↔ Q ≡ (P → Q) ∧ (Q → P)']
+          ]
         }
       ],
       formulas: [
-        { label: 'De Morgan', expression: '¬(P ∧ Q) ≡ ¬P ∨ ¬Q' },
-        { label: 'Absorption', expression: 'P ∨ (P ∧ Q) ≡ P' },
-        { label: 'Exportation', expression: '(P ∧ Q) → R ≡ P → (Q → R)' },
-        { label: 'Implication Distribution', expression: 'P → (Q → R) ≡ (P → Q) → (P → R)' }
+        { label: 'Implication Elimination', expression: 'P → Q ≡ ¬P ∨ Q' },
+        { label: 'De Morgan Laws', expression: '¬(P ∧ Q) ≡ ¬P ∨ ¬Q  |  ¬(P ∨ Q) ≡ ¬P ∧ ¬Q' },
+        { label: 'Negated Implication', expression: '¬(P → Q) ≡ P ∧ ¬Q' }
       ],
       examTips: [
-        'Watch out for Implication Non-Associativity: (P → Q) → R is NOT equivalent to P → (Q → R).',
-        'Check ¬(P → Q) carefully: it simplifies to P ∧ ¬Q (NOT ¬P → ¬Q).'
+        'Use implication elimination (P → Q ≡ ¬P ∨ Q) as the first step before applying De Morgan’s laws.',
+        'Check ¬(P → Q): it simplifies to P ∧ ¬Q, showing an implication is false exactly when its premise is true and its conclusion is false.'
       ],
       examples: [
         {
-          title: 'Simplifying Nested Implications',
-          problem: 'Simplify ¬(P → (¬Q ∧ R)) to a form using only ¬, ∧, ∨.',
+          title: 'Worked Example — Simplify an Expression',
+          problem: 'Simplify ¬(P → Q) using propositional equivalence laws.',
           steps: [
-            'Apply ¬(A → B) ≡ A ∧ ¬B with A = P and B = (¬Q ∧ R).',
-            'Result: P ∧ ¬(¬Q ∧ R).',
-            'Apply De Morgan’s Law to ¬(¬Q ∧ R): ¬(¬Q) ∨ ¬R ≡ Q ∨ ¬R.',
-            'Final expression: P ∧ (Q ∨ ¬R).'
+            'Apply implication elimination: ¬(P → Q) ≡ ¬(¬P ∨ Q).',
+            'Apply De Morgan’s law: ¬(¬P) ∧ ¬Q.',
+            'Apply double negation: P ∧ ¬Q.'
           ],
-          answer: 'P ∧ (Q ∨ ¬R)'
+          answer: 'P ∧ ¬Q (an implication is false iff its premise is true and its conclusion is false).'
         }
       ],
       quiz: [
@@ -260,7 +286,7 @@ export const logicSection: Section = {
             'P → (Q ∨ R) ≡ (P ∧ ¬Q) → R'
           ],
           correctIndex: 2,
-          explanation: 'Implication is NOT associative. When P = F, Q = F, R = F: (F → F) → F = T → F = F, whereas F → (F → F) = F → T = T.',
+          explanation: 'Implication is NOT associative. When P = F, Q = F, R = F: (F → F) → F = F, whereas F → (F → F) = T.',
           difficulty: 'Exam Level'
         }
       ]
@@ -268,50 +294,64 @@ export const logicSection: Section = {
     {
       id: 'normal-forms',
       title: 'Normal Forms',
-      summary: 'Disjunctive Normal Form (DNF), Conjunctive Normal Form (CNF), Principal/Canonical PDNF & PCNF, and Prenex Normal Form.',
+      summary: 'Conjunctive Normal Form (CNF), Disjunctive Normal Form (DNF), Principal DNF (PDNF), and Principal CNF (PCNF) built from minterms and maxterms.',
       readMinutes: 6,
       diagramType: 'normal-forms',
       diagramCaption: 'CNF / DNF Structure & Minterm-Maxterm Dual Visualizer — toggle rows to derive canonical PDNF and PCNF.',
       concepts: [
         {
-          heading: 'DNF and CNF',
-          body: 'Normal forms standardize arbitrary formulas for automated theorem proving (SAT solvers, Resolution).',
+          heading: '1.4 CNF, DNF, PDNF and PCNF',
+          body: 'In Conjunctive Normal Form (CNF), clauses are ORs of literals and the clauses are ANDed. In Disjunctive Normal Form (DNF), terms are ANDs of literals and the terms are ORed. The distinction is about the outermost connective.',
           points: [
-            'Literal: an atomic variable P or its negation ¬P.',
-            'DNF (Sum of Products): Disjunction (∨) of conjunctions (∧) of literals, e.g., (P ∧ ¬Q) ∨ (Q ∧ R).',
-            'CNF (Product of Sums): Conjunction (∧) of disjunctions (∨) of literals, e.g., (P ∨ ¬Q) ∧ (¬P ∨ R).'
+            'Literal: a variable or its negation.',
+            'DNF: OR of AND terms, e.g. (P ∧ Q) ∨ (¬P ∧ R).',
+            'CNF: AND of OR clauses, e.g. (P ∨ Q) ∧ (¬P ∨ R).',
+            'Minterm: an AND term containing every variable exactly once, complemented or uncomplemented.',
+            'Maxterm: an OR clause containing every variable exactly once.',
+            'PDNF: OR of minterms corresponding to truth-table rows where output is 1.',
+            'PCNF: AND of maxterms corresponding to rows where output is 0.'
           ]
-        },
+        }
+      ],
+      tables: [
         {
-          heading: 'Principal (Canonical) PDNF & PCNF',
-          body: 'In Principal DNF (PDNF), every minterm contains all n variables (either positive or negated). In Principal CNF (PCNF), every maxterm contains all n variables.',
-          points: [
-            'PDNF is constructed from truth table rows where the formula evaluates to True (minterms mᵢ).',
-            'PCNF is constructed from truth table rows where the formula evaluates to False (maxterms Mᵢ).',
-            'PDNF and PCNF are unique up to ordering for any propositional function!'
+          title: 'Bit-to-Literal Rules for Minterms and Maxterms',
+          headers: ['Bit in Truth-Table Row', 'Minterm Literal', 'Maxterm Literal'],
+          rows: [
+            ['0', 'Complemented (¬X)', 'Uncomplemented (X)'],
+            ['1', 'Uncomplemented (X)', 'Complemented (¬X)']
           ]
         }
       ],
       formulas: [
-        { label: 'Minterm / Maxterm Complement', expression: '¬mᵢ ≡ Mᵢ', note: 'De Morgan duality' },
-        { label: 'PDNF + PCNF Count', expression: '|PDNF| + |PCNF| = 2^n', note: 'Sum of minterms & maxterms' },
-        { label: 'CNF Tautology Check', expression: 'A clause is valid iff it has P and ¬P', note: 'Complementary literals' }
+        { label: 'Minterm / Maxterm Complement', expression: '¬mᵢ ≡ Mᵢ' },
+        { label: 'Total Canonical Terms', expression: '|PDNF| + |PCNF| = 2ⁿ' }
       ],
       examTips: [
-        'Validity of a CNF formula is trivial to check in O(n): a CNF is a tautology iff EVERY clause contains a complementary pair (P ∨ ¬P).',
-        'Satisfiability of a DNF formula is trivial: a DNF is satisfiable iff AT LEAST ONE product term has no complementary pair (P ∧ ¬P).'
+        'For a minterm, bit 1 gives an uncomplemented literal and bit 0 gives a complemented literal. For a maxterm, the rule is reversed!',
+        'To convert a DNF formula like (P ∧ Q) ∨ R into CNF, distribute OR over AND: (P ∨ R) ∧ (Q ∨ R).'
       ],
       examples: [
         {
-          title: 'Finding PCNF from PDNF',
-          problem: 'A formula f(P, Q) has PDNF = (P ∧ Q) ∨ (¬P ∧ ¬Q). Find its PCNF.',
+          title: 'Worked Example — Minterm, Maxterm & PDNF',
+          problem: 'For variables A, B, C and row 101 (decimal index 5), write the minterm and maxterm. Also write PDNF if F = 1 at rows 001, 011, and 111.',
           steps: [
-            'Identify true rows: (T, T) [m₃] and (F, F) [m₀].',
-            'Remaining false rows are (T, F) [m₂] and (F, T) [m₁].',
-            'Write maxterm for (T, F): (¬P ∨ Q). Write maxterm for (F, T): (P ∨ ¬Q).',
-            'Combine with ∧: (¬P ∨ Q) ∧ (P ∨ ¬Q).'
+            'For row 101 (A=1, B=0, C=1): minterm m₅ = A ∧ ¬B ∧ C.',
+            'For maxterm M₅, complement 1s and leave 0s uncomplemented: (¬A ∨ B ∨ ¬C).',
+            'Rows 001 (1), 011 (3), and 111 (7) correspond to minterms m₁, m₃, m₇.',
+            'Therefore PDNF is m₁ ∨ m₃ ∨ m₇.'
           ],
-          answer: 'PCNF = (¬P ∨ Q) ∧ (P ∨ ¬Q)'
+          answer: 'm₅ = A¬BC; M₅ = (¬A ∨ B ∨ ¬C); PDNF = m₁ ∨ m₃ ∨ m₇.'
+        },
+        {
+          title: 'Worked Example — Recognising & Converting CNF/DNF',
+          problem: 'Identify (P ∨ ¬Q) ∧ (R ∨ S) vs (P ∧ Q) ∨ (¬R ∧ S), and convert (P ∧ Q) ∨ R into CNF.',
+          steps: [
+            '(P ∨ ¬Q) ∧ (R ∨ S) is CNF: it is an AND of OR-clauses.',
+            '(P ∧ Q) ∨ (¬R ∧ S) is DNF: it is an OR of AND-terms.',
+            'Distribute ∨ over ∧ on (P ∧ Q) ∨ R to get (P ∨ R) ∧ (Q ∨ R).'
+          ],
+          answer: '(P ∨ R) ∧ (Q ∨ R)'
         }
       ],
       quiz: [
@@ -335,7 +375,7 @@ export const logicSection: Section = {
             'Both CNF validity and DNF satisfiability are NP-complete.'
           ],
           correctIndex: 2,
-          explanation: 'A CNF is valid (tautology) iff every clause contains a complementary literal pair (P ∨ ¬P), checkable in polynomial/linear time. (CNF-SAT is NP-complete.)',
+          explanation: 'A CNF is valid (tautology) iff every clause contains a complementary literal pair (P ∨ ¬P), checkable in polynomial/linear time.',
           difficulty: 'Exam Level',
           yearTag: 'UGC NET Classic'
         },
@@ -350,7 +390,7 @@ export const logicSection: Section = {
             '(¬P ∧ Q) ∨ (P ∧ ¬Q)'
           ],
           correctIndex: 0,
-          explanation: 'Replace each implication using A → B ≡ ¬A ∨ B: (¬P ∨ Q) ∧ (¬Q ∨ P), which is already a conjunction of disjunctions of literals.',
+          explanation: 'Replace each implication using A → B ≡ ¬A ∨ B: (¬P ∨ Q) ∧ (¬Q ∨ P).',
           difficulty: 'Core'
         }
       ]
@@ -358,50 +398,50 @@ export const logicSection: Section = {
     {
       id: 'predicates-quantifiers',
       title: 'Predicates and Quantifiers',
-      summary: 'Universal (∀) and Existential (∃) quantifiers, uniqueness quantifier (∃!), De Morgan’s laws for quantifiers, and distributivity.',
-      readMinutes: 6,
+      summary: 'Universal (∀x), Existential (∃x), and Uniqueness (∃!x) quantifiers, scope, domain dependence, and De Morgan quantifier negations.',
+      readMinutes: 5,
       diagramType: 'predicate-quantifiers',
-      diagramCaption: 'Quantifier Equivalence & Domain Explorer — test ∀ and ∃ over finite integer domains.',
+      diagramCaption: 'Quantifier & Domain Explorer — test ∀ and ∃ over finite integer domains.',
       concepts: [
         {
-          heading: 'Universal & Existential Semantics',
-          body: 'Over a finite domain D = {x₁, x₂, ..., xₙ}, quantifiers behave like generalized conjunctions and disjunctions.',
+          heading: '1.5 Quantifiers and Scope',
+          body: 'Universal quantification means a predicate holds for every element in the domain. Existential quantification means at least one element satisfies it. The uniqueness quantifier (∃!x P(x)) asserts that exactly one element in the domain satisfies P.',
           points: [
-            '∀x P(x) ≡ P(x₁) ∧ P(x₂) ∧ ... ∧ P(xₙ) — needs only ONE counterexample to be False.',
-            '∃x P(x) ≡ P(x₁) ∨ P(x₂) ∨ ... ∨ P(xₙ) — needs only ONE witness to be True.',
-            'Uniqueness quantifier ∃!x P(x) means: ∃x (P(x) ∧ ∀y (P(y) → y = x)).'
+            'Negating a universal statement flips ∀ to ∃ and negates the predicate: ¬∀x P(x) ≡ ∃x ¬P(x).',
+            'Negating an existential statement flips ∃ to ∀ and negates the predicate: ¬∃x P(x) ≡ ∀x ¬P(x).',
+            'Remember the domain matters: statements like "every x has a larger y" can be true over integers but false over a finite set with a largest element.'
           ]
-        },
+        }
+      ],
+      tables: [
         {
-          heading: 'Distributivity Pitfalls (High-Yield NET Topic)',
-          body: 'Quantifiers distribute cleanly across only one operator each—mixing them breaks equivalence!',
-          points: [
-            '∀ distributes over ∧: ∀x (P(x) ∧ Q(x)) ≡ ∀x P(x) ∧ ∀x Q(x).',
-            '∃ distributes over ∨: ∃x (P(x) ∨ Q(x)) ≡ ∃x P(x) ∨ ∃x Q(x).',
-            'WARNING: ∀x (P(x) ∨ Q(x)) is NOT equivalent to ∀x P(x) ∨ ∀x Q(x).',
-            'WARNING: ∃x (P(x) ∧ Q(x)) is NOT equivalent to ∃x P(x) ∧ ∃x Q(x).'
+          title: 'Standard Quantifier Forms',
+          headers: ['Form', 'Meaning', 'Example'],
+          rows: [
+            ['∀x P(x)', 'For every x, P(x).', 'Every natural number is ≥ 0.'],
+            ['∃x P(x)', 'At least one x satisfies P.', 'There is an even prime.'],
+            ['∃!x P(x)', 'Exactly one x satisfies P.', 'There is a unique identity element in a group.']
           ]
         }
       ],
       formulas: [
         { label: 'Negating Universal', expression: '¬∀x P(x) ≡ ∃x ¬P(x)' },
-        { label: 'Negating Existential', expression: '¬∃x P(x) ≡ ∀x ¬P(x)' },
-        { label: 'Null Quantification', expression: '∀x (P(x) ∨ C) ≡ (∀x P(x)) ∨ C', note: 'when x not free in C' }
+        { label: 'Negating Existential', expression: '¬∃x P(x) ≡ ∀x ¬P(x)' }
       ],
       examTips: [
-        'For "All A are B": ALWAYS use ∀x (A(x) → B(x)), never ∀x (A(x) ∧ B(x)).',
-        'On an empty domain, ∀x P(x) is vacuously True while ∃x P(x) is False; standard FOL assumes a non-empty domain.'
+        'To disprove ∀x P(x), you only need a single counterexample x where P(x) is false.',
+        'To prove ∃x P(x), you only need to exhibit one witness x where P(x) is true.'
       ],
       examples: [
         {
-          title: 'Disproving Distributivity of ∃ over ∧',
-          problem: 'Show that ∃x (Even(x) ∧ Odd(x)) is not equivalent to ∃x Even(x) ∧ ∃x Odd(x) over ℤ.',
+          title: 'Negating Quantified Statements',
+          problem: 'Find the logical negation of ∀x (P(x) → Q(x)).',
           steps: [
-            'Evaluate LHS: No integer is simultaneously even and odd, so LHS = False.',
-            'Evaluate RHS: 2 is even (True) and 3 is odd (True), so RHS = True ∧ True = True.',
-            'Since False ≠ True, ∃ does NOT distribute over ∧.'
+            'Apply quantifier negation: ¬∀x (P(x) → Q(x)) ≡ ∃x ¬(P(x) → Q(x)).',
+            'Use ¬(A → B) ≡ A ∧ ¬B.',
+            'Result: ∃x (P(x) ∧ ¬Q(x)).'
           ],
-          answer: 'RHS → LHS fails; only LHS → RHS holds universally.'
+          answer: '∃x (P(x) ∧ ¬Q(x))'
         }
       ],
       quiz: [
@@ -416,7 +456,7 @@ export const logicSection: Section = {
             '∃x (P(x) → Q(x)) → (∃x P(x) → ∃x Q(x))'
           ],
           correctIndex: 0,
-          explanation: 'If P holds for all x, or Q holds for all x, then P ∨ Q certainly holds for all x. The reverse implication fails (e.g., Even(x) ∨ Odd(x)).',
+          explanation: 'If P holds for all x, or Q holds for all x, then P ∨ Q certainly holds for all x.',
           difficulty: 'Exam Level'
         },
         {
@@ -444,7 +484,7 @@ export const logicSection: Section = {
             '∀x (P(x) → ∃y (P(y) ∧ x ≠ y))'
           ],
           correctIndex: 1,
-          explanation: '"At most one" allows zero elements to satisfy P, or one. ∀x∀y ((P(x) ∧ P(y)) → x = y) holds if 0 or 1 element satisfies P.',
+          explanation: '∀x∀y ((P(x) ∧ P(y)) → x = y) holds if 0 or 1 element satisfies P.',
           difficulty: 'Moderate'
         }
       ]
@@ -452,42 +492,45 @@ export const logicSection: Section = {
     {
       id: 'nested-quantifiers',
       title: 'Nested Quantifiers',
-      summary: 'Order of quantifiers (∀x∃y vs ∃y∀x), negation of multi-quantifier statements, and translating mathematical definitions.',
-      readMinutes: 6,
+      summary: 'Quantifier order matters when different quantifiers (∀x∃y vs ∃y∀x) are nested. Learn how dependency changes truth values.',
+      readMinutes: 5,
       diagramType: 'predicate-quantifiers',
-      diagramCaption: 'Nested Quantifier Matrix — inspect ∀x∃y vs ∃y∀x across a 2D relation grid.',
+      diagramCaption: 'Nested Quantifier Scope Explorer — compare ∀x∃y (dependent witness) vs ∃y∀x (single fixed witness).',
       concepts: [
         {
-          heading: 'Order of Quantifiers Matters',
-          body: 'Same-type quantifiers commute (∀x∀y ≡ ∀y∀x and ∃x∃y ≡ ∃y∃x), but alternating quantifiers NEVER commute cleanly.',
-          points: [
-            '∀x ∃y L(x, y): "For every x, there exists a (possibly different) y such that L(x, y)." (y depends on x).',
-            '∃y ∀x L(x, y): "There is ONE single y that works for ALL x simultaneously." (y is independent of x).',
-            'Important Hierarchy: ∃y ∀x P(x, y) → ∀x ∃y P(x, y) is always VALID, while the converse is false!'
-          ]
-        },
+          heading: '1.6 Why Quantifier Order Matters',
+          body: 'When two quantifiers of the same kind appear consecutively (∀x∀y or ∃x∃y), their order does not change the meaning. However, when ∀ and ∃ are mixed, swapping their order fundamentally changes whether y can depend on x or must work simultaneously for all x.'
+        }
+      ],
+      tables: [
         {
-          heading: 'Negating Nested Quantifiers',
-          body: 'Push the negation symbol inward step by step, flipping ∀ ↔ ∃ at each quantifier crossed, until ¬ reaches the inner predicate.'
+          title: 'Nested Quantifier Meanings',
+          headers: ['Expression', 'Meaning'],
+          rows: [
+            ['∀x ∀y P(x, y)', 'Every x is related to every y as P specifies.'],
+            ['∃x ∃y P(x, y)', 'There is at least one pair (x, y) satisfying P.'],
+            ['∀x ∃y P(x, y)', 'For each x, a possibly different y can be chosen.'],
+            ['∃y ∀x P(x, y)', 'One fixed y works for every x simultaneously.']
+          ]
         }
       ],
       formulas: [
-        { label: 'Quantifier Hierarchy', expression: '∃y ∀x P(x, y) ⊨ ∀x ∃y P(x, y)' },
-        { label: 'Nested Negation', expression: '¬∀x ∃y ∀z P(x, y, z) ≡ ∃x ∀y ∃z ¬P(x, y, z)' }
+        { label: 'Quantifier Hierarchy', expression: '∃y ∀x P(x, y) ⇒ ∀x ∃y P(x, y)' },
+        { label: 'Nested Negation', expression: '¬∀x ∃y P(x, y) ≡ ∃x ∀y ¬P(x, y)' }
       ],
       examTips: [
-        'Think of ∀x∃y as a game: Opponent picks x first, then you get to choose y depending on x. In ∃y∀x, you must commit to y BEFORE seeing x!',
-        'Limit definition (ε-δ) is a classic 3-quantifier formula: ∀ε>0 ∃δ>0 ∀x (0 < |x−a| < δ → |f(x)−L| < ε).'
+        '∀x∃y allows y to depend on x; ∃y∀x requires a single fixed y independent of x.',
+        'When negating nested quantifiers, flip every quantifier crossed from left to right and negate the inner predicate.'
       ],
       examples: [
         {
-          title: 'Comparing ∀x∃y vs ∃y∀x over ℤ',
-          problem: 'Evaluate ∀x ∃y (x + y = 0) and ∃y ∀x (x + y = 0) where domain is integers ℤ.',
+          title: 'Worked Example — Order Matters Over Integers',
+          problem: 'Evaluate ∀x ∃y (y > x) and ∃y ∀x (y > x) over the integers ℤ.',
           steps: [
-            'For ∀x ∃y (x + y = 0): given any integer x, choose y = −x. Then x + (−x) = 0. So this is TRUE.',
-            'For ∃y ∀x (x + y = 0): there would need to be a single fixed integer y such that x + y = 0 for every integer x (say x = 1 and x = 2), which forces y = −1 and y = −2 simultaneously. Impossible, so FALSE.'
+            'For ∀x ∃y (y > x): for each integer x, choose y = x + 1, which satisfies y > x. So this is TRUE.',
+            'For ∃y ∀x (y > x): it asks for one single fixed integer y larger than every integer x. No largest integer exists, so this is FALSE.'
           ],
-          answer: '∀x∃y (x + y = 0) is TRUE; ∃y∀x (x + y = 0) is FALSE.'
+          answer: '∀x ∃y (y > x) is true; ∃y ∀x (y > x) is false.'
         }
       ],
       quiz: [
@@ -516,7 +559,7 @@ export const logicSection: Section = {
             '∃x ∀y (x + y = y + 1)'
           ],
           correctIndex: 2,
-          explanation: 'Choosing y = 1 satisfies x · 1 = x for all x ∈ ℝ (even x = 0). Option B fails at x = 0 because 0 has no multiplicative inverse.',
+          explanation: 'Choosing y = 1 satisfies x · 1 = x for all x ∈ ℝ.',
           difficulty: 'Moderate'
         },
         {
@@ -530,7 +573,7 @@ export const logicSection: Section = {
             '∀x (∃y (x ≠ y ∧ P(x, y)) ∧ ¬P(x, x))'
           ],
           correctIndex: 0,
-          explanation: '∀x ∃y (x ≠ y ∧ P(x, y)) says for every person x, there exists a person y distinct from x whom x likes (leaving P(x, x) unconstrained: "except possibly themselves").',
+          explanation: '∀x ∃y (x ≠ y ∧ P(x, y)) says every person x likes at least one other person y ≠ x.',
           difficulty: 'Exam Level'
         }
       ]
@@ -538,51 +581,60 @@ export const logicSection: Section = {
     {
       id: 'rules-of-inference',
       title: 'Rules of Inference',
-      summary: 'Valid deductive arguments, Modus Ponens, Modus Tollens, Hypothetical & Disjunctive Syllogism, Resolution, Universal/Existential Instantiation, and Fallacies.',
+      summary: 'Inference rules preserve truth: if their premises are true, their conclusion must be true. Covers Modus Ponens, Modus Tollens, Syllogisms, Resolution, and Predicate rules.',
       readMinutes: 6,
       diagramType: 'inference-rules',
-      diagramCaption: 'Inference Derivation & Resolution Stepper — trace premise-to-conclusion validity rules.',
+      diagramCaption: 'Inference Derivation Explorer — trace premise-to-conclusion validity in Modus Ponens and Modus Tollens.',
       concepts: [
         {
-          heading: 'Propositional Rules of Inference',
-          body: 'An argument (P₁ ∧ P₂ ∧ ... ∧ Pₙ) → Q is valid if whenever all premises Pᵢ are true, conclusion Q must be true.',
+          heading: '1.7 Propositional & Predicate Rules of Inference',
+          body: 'Inference rules preserve truth: if their premises are true, their conclusion must be true. Modus ponens uses P and P → Q to conclude Q. Modus tollens uses ¬Q and P → Q to conclude ¬P. Hypothetical syllogism chains implications. Disjunctive syllogism eliminates one alternative when it is known to be false.',
           points: [
-            'Modus Ponens: P, P → Q ⊢ Q',
-            'Modus Tollens: ¬Q, P → Q ⊢ ¬P',
-            'Hypothetical Syllogism: P → Q, Q → R ⊢ P → R',
-            'Disjunctive Syllogism: P ∨ Q, ¬P ⊢ Q',
-            'Resolution: P ∨ Q, ¬P ∨ R ⊢ Q ∨ R (foundation of automated theorem proving)'
+            'Universal Instantiation (UI): ∀x P(x) ⇒ P(c).',
+            'Universal Generalization (UG): P(c) ⇒ ∀x P(x), only if c is arbitrary.',
+            'Existential Instantiation (EI): ∃x P(x) ⇒ P(c), with a fresh constant name c.',
+            'Existential Generalization (EG): P(c) ⇒ ∃x P(x).'
           ]
         },
         {
-          heading: 'Quantified Inference & Common Fallacies',
-          body: 'Moving between quantified and ground statements requires strict ordering rules.',
-          points: [
-            'Universal Instantiation (UI): ∀x P(x) ⊢ P(c) for any arbitrary c.',
-            'Existential Instantiation (EI): ∃x P(x) ⊢ P(c) for a NEW constant c not previously used.',
-            'Fallacy of Affirming the Consequent: (P → Q) ∧ Q ⊬ P (Invalid!).',
-            'Fallacy of Denying the Antecedent: (P → Q) ∧ ¬P ⊬ ¬Q (Invalid!).'
+          heading: 'Invalid Fallacies to Avoid',
+          body: 'Affirming the consequent (P → Q, Q ⊢ P) and Denying the antecedent (P → Q, ¬P ⊢ ¬Q) are BOTH invalid fallacies!'
+        }
+      ],
+      tables: [
+        {
+          title: 'Standard Propositional Rules of Inference',
+          headers: ['Rule', 'Premises', 'Conclusion'],
+          rows: [
+            ['Modus Ponens', 'P → Q ; P', 'Q'],
+            ['Modus Tollens', 'P → Q ; ¬Q', '¬P'],
+            ['Hypothetical syllogism', 'P → Q ; Q → R', 'P → R'],
+            ['Disjunctive syllogism', 'P ∨ Q ; ¬P', 'Q'],
+            ['Addition', 'P', 'P ∨ Q'],
+            ['Simplification', 'P ∧ Q', 'P (or Q)'],
+            ['Conjunction', 'P ; Q', 'P ∧ Q'],
+            ['Resolution', 'P ∨ Q ; ¬P ∨ R', 'Q ∨ R']
           ]
         }
       ],
       formulas: [
-        { label: 'Resolution Rule', expression: '(A ∨ B) ∧ (¬A ∨ C) ⇒ (B ∨ C)' },
-        { label: 'Constructive Dilemma', expression: '(P → Q) ∧ (R → S) ∧ (P ∨ R) ⇒ (Q ∨ S)' }
+        { label: 'Modus Ponens & Tollens', expression: '(P ∧ (P → Q)) ⇒ Q  |  (¬Q ∧ (P → Q)) ⇒ ¬P' },
+        { label: 'Resolution', expression: '(P ∨ Q) ∧ (¬P ∨ R) ⇒ (Q ∨ R)' }
       ],
       examTips: [
-        'In Resolution refutation, negate the desired conclusion, convert all statements to CNF clauses, and derive the empty clause (□).',
-        'Never apply Universal Generalization (UG) to a constant introduced by Existential Instantiation (EI)!'
+        'Fast exam cues: P → Q and P ⇒ MP gives Q. P → Q and ¬Q ⇒ MT gives ¬P. OR plus negation of one option ⇒ Disjunctive Syllogism.',
+        'Do not confuse Modus Tollens with affirming the consequent: from D → F and F, concluding D is invalid.'
       ],
       examples: [
         {
-          title: 'Deriving a Conclusion via Resolution',
-          problem: 'Given premises: (1) ¬P ∨ Q, (2) ¬Q ∨ R, (3) P. Prove R.',
+          title: 'Worked Example — Server Health Check (Modus Tollens)',
+          problem: 'Premises: If the server is down, the health check fails (D → F). The health check does not fail (¬F). What can be concluded?',
           steps: [
-            'Resolve (1) ¬P ∨ Q and (3) P on literal P to derive Q.',
-            'Resolve Q with (2) ¬Q ∨ R on literal Q to derive R.',
-            'Alternatively, add ¬R and derive the empty clause □.'
+            'Identify the conditional premise: D → F.',
+            'Identify the negated consequent: ¬F.',
+            'By Modus Tollens, infer ¬D (the server is not down, assuming the implication is reliable).'
           ],
-          answer: 'R follows validly in 2 resolution steps.'
+          answer: '¬D (The server is not down).'
         }
       ],
       quiz: [
@@ -606,7 +658,7 @@ export const logicSection: Section = {
             'P ∨ Q, ¬P ⊢ Q'
           ],
           correctIndex: 2,
-          explanation: 'P → Q and Q does not imply P; this is the Fallacy of Affirming the Consequent (when P = F and Q = T, both premises are true but P is false).',
+          explanation: 'P → Q and Q does not imply P; this is the Fallacy of Affirming the Consequent.',
           difficulty: 'Core'
         },
         {
@@ -620,7 +672,7 @@ export const logicSection: Section = {
             'Q ∧ ¬R ∧ S'
           ],
           correctIndex: 0,
-          explanation: 'Resolving on the complementary literals P and ¬P merges the remaining literals into (Q ∨ Q ∨ ¬R ∨ S) ≡ Q ∨ ¬R ∨ S.',
+          explanation: 'Resolving on P and ¬P merges the remaining literals into Q ∨ ¬R ∨ S.',
           difficulty: 'Moderate'
         }
       ]

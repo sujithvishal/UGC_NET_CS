@@ -5,51 +5,51 @@ export const graphTheorySection: Section = {
   number: 5,
   title: 'Graph Theory',
   shortTitle: 'Graph Theory',
-  description: 'Simple/multi/weighted graphs, paths, Dijkstra shortest paths, Eulerian & Hamiltonian circuits, planarity, coloring, bipartite matching, trees, prefix codes, traversals, MST, and cut-sets.',
+  description: 'A graph models relationships using vertices and edges. Covers representations, simple/multi/weighted graphs, paths, shortest paths, Eulerian & Hamiltonian circuits, planarity, coloring, bipartite graphs, trees, prefix codes, traversals, MST, and cut-sets.',
   topics: [
     {
       id: 'simple-graph',
       title: 'Simple Graph',
-      summary: 'Graph definitions, Handshaking Lemma, degree sequences (Havel-Hakimi), complete graphs K_n, regular graphs, and adjacency/incidence matrices.',
+      summary: 'A graph G = (V, E) has order |V| and size |E|. A simple undirected graph has no self-loops or parallel edges, obeys the Handshaking Lemma Σ deg(v) = 2|E|, and has at most n(n − 1)/2 edges.',
       readMinutes: 6,
       diagramType: 'graph-types',
       diagramCaption: 'Simple Graph & Handshaking Visualizer — toggle K₄, K₅, C₅, and Wheel W₅ to inspect vertex degrees and edge counts.',
       concepts: [
         {
-          heading: 'Simple Graphs & Handshaking Lemma',
-          body: 'A Simple Graph G = (V, E) has no self-loops and no parallel (multiple) edges; each edge connects two distinct vertices.',
+          heading: '5.1 & 5.2 Graph Basics, Representations & Types',
+          body: 'A graph G = (V, E) models relationships using vertices and edges, with order = |V| and size = |E|. Represent graphs using an edge list, adjacency list, adjacency matrix, or incidence matrix. For an undirected simple graph, the adjacency matrix is symmetric with zero diagonal.',
           points: [
-            'Handshaking Lemma: ∑_{v ∈ V} deg(v) = 2|E|.',
-            'Corollary: Every graph has an EVEN number of vertices of odd degree.',
-            'Maximum edges in a simple graph with n vertices: n(n − 1)/2 (achieved by Complete Graph K_n).'
+            'Simple graph: edges join two distinct vertices; no self-loops or parallel edges allowed.',
+            'Complete graph Kₙ: every distinct vertex pair is adjacent (n(n − 1)/2 edges).',
+            'r-regular graph: every vertex has degree r, giving nr = 2m.',
+            'Null graph: has vertices but no edges.'
           ]
         },
         {
-          heading: 'Special Families & Complements',
-          body: 'A graph G is k-regular if every vertex has degree k (edges = nk/2). Its complement Ḡ has edge (u, v) iff (u, v) ∉ E(G). If G ≅ Ḡ, G is self-complementary (requires n ≡ 0 or 1 mod 4).'
+          heading: '5.3 Degree & Handshaking Lemma',
+          body: 'Degree counts incident edge-ends. The Handshaking Lemma states Σᵥ deg(v) = 2|E|. Therefore the number of odd-degree vertices is always even.'
         }
       ],
       formulas: [
-        { label: 'Handshaking Lemma', expression: '∑ deg(v) = 2|E|' },
-        { label: 'Simple Graphs on n vertices', expression: '2^{n(n − 1)/2} labeled graphs' },
-        { label: 'Disconnected Max Edges', expression: '(n − k)(n − k + 1)/2 (k components)' }
+        { label: 'Order & Size', expression: 'G = (V, E) ; order = |V| ; size = |E|' },
+        { label: 'Max Simple Edges', expression: 'n(n − 1) / 2 (achieved by Kₙ)' },
+        { label: 'Handshaking Lemma', expression: 'Σᵥ deg(v) = 2|E| ; r-regular: n·r = 2m' }
       ],
       examTips: [
-        'For a disconnected simple graph with n vertices and k components, the maximum possible number of edges is (n − k)(n − k + 1)/2.',
-        'If a simple graph has n vertices and degree sequence sums to an odd number, it is IMPOSSIBLE!'
+        'For any undirected simple graph, the adjacency matrix is symmetric with zeros along the main diagonal.',
+        'The number of odd-degree vertices in any graph must be even.'
       ],
       examples: [
         {
-          title: 'Finding Number of Vertices from Degrees',
-          problem: 'A simple graph has 24 edges, 4 vertices of degree 3, and all remaining vertices of degree 4. How many vertices does the graph have?',
+          title: 'Worked Example — Handshaking Lemma',
+          problem: 'If vertex degrees in a graph are 3, 3, 2, 2, and 2, how many edges does the graph have?',
           steps: [
-            'By Handshaking Lemma, sum of degrees = 2|E| = 2(24) = 48.',
-            '4 vertices contribute 4 × 3 = 12 to the degree sum.',
-            'Remaining degree sum = 48 − 12 = 36.',
-            'Number of degree-4 vertices = 36 / 4 = 9.',
-            'Total vertices = 4 + 9 = 13.'
+            'Sum the vertex degrees: 3 + 3 + 2 + 2 + 2 = 12.',
+            'By the Handshaking Lemma, Σ deg(v) = 2|E|.',
+            'Therefore |E| = 12 / 2 = 6.',
+            'Note there are two odd-degree vertices (an even count).'
           ],
-          answer: '13 vertices'
+          answer: '|E| = 6 edges'
         }
       ],
       quiz: [
@@ -91,34 +91,36 @@ export const graphTheorySection: Section = {
     {
       id: 'multigraph',
       title: 'Multigraph',
-      summary: 'Parallel edges, pseudographs (self-loops), degree conventions for loops, directed multigraphs, and incidence representations.',
+      summary: 'A multigraph permits multiple (parallel) edges between the same vertex pair, while a pseudograph allows both parallel edges and self-loops (each loop adds 2 to degree).',
       readMinutes: 4,
       diagramType: 'graph-types',
       diagramCaption: 'Multigraph & Pseudograph Inspector — compare simple graphs, parallel edges, and self-loop degree contributions.',
       concepts: [
         {
-          heading: 'Multigraphs vs Pseudographs',
-          body: 'Unlike simple graphs, a Multigraph permits multiple (parallel) edges between the same pair of vertices (crucial for modeling redundant network links or Königsberg bridges). A Pseudograph allows BOTH parallel edges and self-loops (edges from a vertex to itself).',
+          heading: '5.2 & 5.3 Multigraphs, Pseudographs & Degree Rules',
+          body: 'A multigraph permits multiple (parallel) edges between the same pair of vertices (loop conventions vary by textbook). A pseudograph commonly allows both loops and parallel edges.',
           points: [
-            'Self-loop contribution: Each self-loop at vertex v contributes +2 to deg(v) so that the Handshaking Lemma ∑ deg(v) = 2|E| remains valid!',
-            'In a directed multigraph: ∑ indeg(v) = ∑ outdeg(v) = |E|.'
+            'Degree counts incident edge-ends; a self-loop contributes 2 to degree in an undirected graph.',
+            'Isolated vertex has degree 0; pendant vertex has degree 1.',
+            'In a directed graph (digraph), arcs have direction and total indegree = total outdegree = number of arcs.'
           ]
         }
       ],
       formulas: [
-        { label: 'Loop Degree Rule', expression: 'Self-loop adds +2 to deg(v)' },
-        { label: 'Digraph Balance', expression: '∑ indeg(v) = ∑ outdeg(v) = |E|' }
+        { label: 'Undirected Loop Rule', expression: 'Self-loop contributes +2 to deg(v)' },
+        { label: 'Directed Graph Balance', expression: 'Σ indeg(v) = Σ outdeg(v) = |E|' }
       ],
       examTips: [
-        'In adjacency matrix A of a pseudograph, A[i][j] counts the number of parallel edges between i and j (and A[i][i] counts self-loops, often stored as 1 or 2 depending on convention, though degree sums always count a loop as +2).'
+        'Note the textbook convention distinction: some texts define multigraphs without loops (calling loop-allowing graphs pseudographs), while others permit loops in multigraphs.',
+        'Regardless of naming, each self-loop contributes 2 to deg(v) so Σ deg(v) = 2|E| still holds.'
       ],
       examples: [
         {
-          title: 'Degree Calculation in a Pseudograph',
-          problem: 'Vertex A has 2 edges to B, 1 edge to C, and 2 self-loops. What is deg(A)?',
+          title: 'Worked Example — Degree with Parallel Edges & Self-Loops',
+          problem: 'Vertex A has 2 parallel edges to B, 1 edge to C, and 2 self-loops. Find deg(A).',
           steps: [
-            'Edges to other vertices: 2 + 1 = 3.',
-            'Each self-loop adds 2 to the degree: 2 × 2 = 4.',
+            'Incident edges to distinct neighbors: 2 + 1 = 3.',
+            'Each self-loop contributes 2 to the degree: 2 × 2 = 4.',
             'Total deg(A) = 3 + 4 = 7.'
           ],
           answer: 'deg(A) = 7'
@@ -157,37 +159,39 @@ export const graphTheorySection: Section = {
     {
       id: 'weighted-graph',
       title: 'Weighted Graph',
-      summary: 'Edge-weighted networks, adjacency cost matrices, Traveling Salesperson Problem (TSP), and network flow models.',
+      summary: 'A weighted graph assigns a numerical cost, distance, or time to each edge, forming the basis for shortest-path and minimum spanning tree algorithms.',
       readMinutes: 4,
       diagramType: 'shortest-path',
       diagramCaption: 'Weighted Network & Adjacency Cost Matrix — inspect edge weights and path total cost.',
       concepts: [
         {
-          heading: 'Modeling Networks with Weights',
-          body: 'A Weighted Graph G = (V, E, w) assigns a numerical weight w(e) ∈ ℝ (distance, latency, cost, or capacity) to each edge.',
+          heading: '5.2 & 5.5 Weighted Graph Modeling',
+          body: 'A weighted graph assigns a cost, distance, or time to each edge. It is fundamental to networks, routing, scheduling, dependency analysis, and optimization.',
           points: [
-            'Adjacency Matrix: W[i][j] = w(i, j) if edge exists, 0 on diagonal, and ∞ if no direct edge exists.',
-            'Length of a path = sum of weights of its edges (not edge count!).'
+            'Path cost is the sum of its edge weights, not simply the number of edges (hops).',
+            'Adjacency cost matrices typically store edge weights W[i][j] = w(i, j), 0 on the diagonal, and ∞ where no direct edge exists.'
           ]
         }
       ],
       formulas: [
-        { label: 'Path Weight', expression: 'w(P) = ∑_{e ∈ P} w(e)' },
-        { label: 'Triangle Inequality', expression: 'd(u, v) ≤ d(u, x) + d(x, v)' }
+        { label: 'Total Path Cost', expression: 'w(P) = Σ_{e ∈ P} w(e)' },
+        { label: 'Relaxation Condition', expression: 'if dist[u] + w(u, v) < dist[v], update dist[v]' }
       ],
       examTips: [
-        'In weighted graphs, a path with fewer edges is NOT necessarily shorter (e.g., 1 edge of weight 10 vs 3 edges of weight 2 each).'
+        'A path with more edges can have a strictly smaller total weight than a single direct edge.',
+        'Watch whether weights can be negative: Dijkstra requires non-negative weights, while Bellman–Ford handles negative weights.'
       ],
       examples: [
         {
-          title: 'Comparing Hop Count vs Weighted Distance',
-          problem: 'Direct edge (A, C) has weight 12. Edges (A, B) = 4 and (B, C) = 5. Which is the shortest path from A to C?',
+          title: 'Worked Example — Minimum Cost vs Minimum Edges',
+          problem: 'In a weighted graph, A–B = 4, A–C = 1, C–B = 2, B–D = 1, C–D = 5. Compare routes from A to D.',
           steps: [
-            'Direct path A → C has 1 edge, weight = 12.',
-            'Indirect path A → B → C has 2 edges, weight = 4 + 5 = 9.',
-            'Since 9 < 12, A → B → C is shorter.'
+            'Two-edge path A → C → D costs 1 + 5 = 6.',
+            'Two-edge path A → B → D costs 4 + 1 = 5.',
+            'Three-edge path A → C → B → D costs 1 + 2 + 1 = 4.',
+            'The three-edge route has the minimum total weight (4).'
           ],
-          answer: 'A → B → C (total weight 9)'
+          answer: 'A → C → B → D with cost 4'
         }
       ],
       quiz: [
@@ -233,44 +237,43 @@ export const graphTheorySection: Section = {
     {
       id: 'paths-circuits',
       title: 'Paths and Circuits',
-      summary: 'Walks, trails, paths, circuits/cycles, vertex/edge connectivity κ(G) and λ(G), cut vertices (articulation points), and bridges.',
+      summary: 'Distinguishes walks (may repeat vertices/edges), trails (no repeated edges), paths (no repeated vertices), circuits, and cycles, alongside connectivity, bridges, and cut-vertices.',
       readMinutes: 5,
       diagramType: 'euler-hamilton',
       diagramCaption: 'Walks, Paths, Circuits & Connectivity Explorer — inspect articulation points and bridges.',
       concepts: [
         {
-          heading: 'Walk vs Trail vs Path vs Cycle',
-          body: 'Distinguishing traversal definitions avoids subtle UGC NET traps:',
+          heading: '5.4 Walks, Trails, Paths, Circuits & Cycles',
+          body: 'Graph traversals are ordered strictly by what may or may not repeat (noting slight variations across texts):',
           points: [
-            'Walk: alternating sequence of vertices and edges (vertices & edges may repeat).',
-            'Trail: a walk with NO repeated edges (vertices may repeat).',
-            'Path (Simple Path): a trail with NO repeated vertices.',
-            'Circuit (Closed Trail) vs Cycle (Simple Circuit — only start = end repeats).'
+            'Walk: may repeat both vertices and edges.',
+            'Trail: does not repeat edges (vertices may repeat).',
+            'Path: does not repeat vertices (and hence no edges repeat).',
+            'Circuit: a closed trail. Cycle: a closed path.'
           ]
         },
         {
-          heading: 'Connectivity & Whitney’s Inequality',
-          body: 'Vertex connectivity κ(G) is min vertices whose removal disconnects G (or makes it trivial). Edge connectivity λ(G) is min edges to disconnect G. Whitney’s Theorem states: κ(G) ≤ λ(G) ≤ δ(G) (minimum vertex degree).'
+          heading: 'Connectivity, Bridges & Cut-Vertices',
+          body: 'A connected undirected graph has a path between every pair of vertices. A bridge is an edge whose removal disconnects its component; a cut-vertex is a vertex whose removal increases the number of components.'
         }
       ],
       formulas: [
         { label: "Whitney's Inequality", expression: 'κ(G) ≤ λ(G) ≤ δ(G)' },
-        { label: 'Adjacency Matrix Powers', expression: '(A^k)[i][j] = # of walks of length k from i to j' }
+        { label: 'Walks of Length k', expression: '(A^k)[i][j] = number of walks of length k from i to j' }
       ],
       examTips: [
-        'Number of walks of length k between u and v equals entry (u, v) in A^k (k-th power of adjacency matrix)!',
-        'A graph is bipartite if and only if it contains NO cycle of odd length.'
+        'Walk permits repeated edges/vertices; Trail forbids repeated edges; Path forbids repeated vertices.',
+        'A bridge is a one-edge cut that disconnects its component when removed.'
       ],
       examples: [
         {
-          title: 'Counting Walks of Length 2 via Adjacency Matrix',
-          problem: 'In triangle K₃, how many walks of length 2 go from vertex 1 back to vertex 1?',
+          title: 'Worked Example — Walks vs Trails vs Paths',
+          problem: 'In triangle K₃ with vertices 1, 2, 3, classify 1→2→1→2 and 1→2→3→1.',
           steps: [
-            'Each entry of A²[1][1] counts walks of length 2 from 1 to 1.',
-            'In K₃, deg(1) = 2: 1 → 2 → 1 and 1 → 3 → 1.',
-            'A²[1][1] = deg(1) = 2.'
+            '1 → 2 → 1 → 2 repeats both edges and vertices ⇒ a Walk (not a trail or path).',
+            '1 → 2 → 3 → 1 visits 2 and 3 once without repeating any edge and returns to start 1 ⇒ a Cycle (and also a closed trail / circuit).'
           ],
-          answer: '2 walks'
+          answer: '1→2→1→2 is a walk; 1→2→3→1 is a cycle/circuit.'
         }
       ],
       quiz: [
@@ -322,41 +325,50 @@ export const graphTheorySection: Section = {
     {
       id: 'shortest-paths',
       title: 'Shortest Paths in Weighted Graphs',
-      summary: 'Dijkstra’s greedy algorithm, Bellman-Ford (negative weights & cycle detection), and Floyd-Warshall all-pairs shortest paths.',
+      summary: 'Dijkstra’s algorithm (non-negative edge weights), Bellman–Ford (negative weights and negative-cycle detection), and Floyd–Warshall (all-pairs shortest paths).',
       readMinutes: 6,
       diagramType: 'shortest-path',
       diagramCaption: 'Interactive Dijkstra Shortest-Path Stepper — step forward through vertex relaxations and observe distance table updates.',
       concepts: [
         {
-          heading: 'Single-Source vs All-Pairs Algorithms',
-          body: 'Choosing the right shortest-path algorithm depends on edge weights and graph density.',
+          heading: '5.5 Dijkstra, Bellman–Ford & Floyd–Warshall',
+          body: 'A shortest-path algorithm finds a minimum-cost route from a chosen source to a destination (or all pairs).',
           points: [
-            'Dijkstra’s Algorithm: Greedy, single-source, requires NON-NEGATIVE weights (w ≥ 0). Complexity: O((V + E) log V) with binary heap, or O(V²) with array.',
-            'Bellman-Ford: Dynamic programming, single-source, handles NEGATIVE weights and detects negative-weight cycles in O(VE) time.',
-            'Floyd-Warshall: Dynamic programming, ALL-PAIRS shortest paths in O(V³) time; detects negative cycles via negative diagonal entries dist[i][i] < 0.'
+            'Dijkstra’s algorithm (non-negative weights): initialize source distance 0 and others ∞; repeatedly settle the unvisited vertex with smallest tentative distance; relax its outgoing edges; continue.',
+            'Bellman–Ford: handles negative edge weights and detects a reachable negative cycle.',
+            'Floyd–Warshall: computes all-pairs shortest paths.'
           ]
         }
       ],
       formulas: [
-        { label: 'Dijkstra (Min-Heap)', expression: 'O((V + E) log V)' },
-        { label: 'Bellman-Ford', expression: 'O(V · E) — V−1 relaxation passes' },
-        { label: 'Floyd-Warshall', expression: 'D[i][j] = min(D[i][j], D[i][k] + D[k][j]), O(V³)' }
+        { label: 'Dijkstra Time (Min-Heap)', expression: 'O((V + E) log V)' },
+        { label: 'Bellman–Ford Time', expression: 'O(V · E) (detects reachable negative cycles)' },
+        { label: 'Floyd–Warshall Recurrence', expression: 'D[i][j] = min(D[i][j], D[i][k] + D[k][j]), O(V³)' }
       ],
       examTips: [
-        'Why does Dijkstra fail on negative edge weights? Because once a vertex is popped as finalized, Dijkstra assumes its distance cannot later be reduced by a negative edge!',
-        'On an unweighted graph, BFS finds single-source shortest paths in O(V + E) time.'
+        'Do not confuse shortest path with MST: Dijkstra/Bellman–Ford solve shortest path; Prim and Kruskal solve minimum spanning tree.',
+        'Dijkstra requires all edge weights to be non-negative.'
       ],
       examples: [
         {
-          title: 'Dijkstra Failing on Negative Edges',
-          problem: 'Source S has edges (S→A, weight 5), (S→B, weight 2), and (A→B, weight −4). Trace Dijkstra.',
+          title: 'Worked Example — Shortest Path A to D',
+          problem: 'Given edges A–B = 4, A–C = 1, C–B = 2, B–D = 1, C–D = 5, find the shortest path from A to D.',
           steps: [
-            'Start at S (dist 0). Relax neighbors: dist[A] = 5, dist[B] = 2.',
-            'Greedy step picks minimum unvisited B (dist 2) and marks B finalized.',
-            'Next picks A (dist 5) and inspects A→B: 5 + (−4) = 1 < 2, but B was already finalized!',
-            'True shortest distance to B is 1, proving Dijkstra fails with negative weights.'
+            'Start at A (0). Neighbors: C = 1, B = 4.',
+            'Settle C (1) next; relax C–B: min(4, 1 + 2) = 3, and C–D: 1 + 5 = 6.',
+            'Settle B (3) next; relax B–D: min(6, 3 + 1) = 4.'
           ],
-          answer: 'Dijkstra returns 2 instead of optimal 1.'
+          answer: 'A → C → B → D with total cost 1 + 2 + 1 = 4.'
+        },
+        {
+          title: 'Worked Example — Dijkstra Trace from S to T',
+          problem: 'Suppose S–A = 2, S–B = 5, A–B = 1, and B–T = 3. Trace Dijkstra from S to T.',
+          steps: [
+            'Starting at S, tentative distances are A = 2 and B = 5.',
+            'Visit A first; relaxing A–B improves B to 2 + 1 = 3.',
+            'Visit B (3) next and reach T at 3 + 3 = 6.'
+          ],
+          answer: 'S → A → B → T with total cost 6.'
         }
       ],
       quiz: [
@@ -397,40 +409,39 @@ export const graphTheorySection: Section = {
     {
       id: 'eulerian-paths',
       title: 'Eulerian Paths and Circuits',
-      summary: 'Euler’s theorem for Eulerian circuits and trails, Fleury’s algorithm, and Chinese Postman problem.',
+      summary: 'An Euler trail uses every edge exactly once; an Euler circuit is closed. Exact vertex-degree parity characterizes existence in connected undirected graphs.',
       readMinutes: 5,
       diagramType: 'euler-hamilton',
       diagramCaption: 'Eulerian Circuit & Trail Tester — inspect vertex degree parities across K₄, K₅, Königsberg, and Octahedron.',
       concepts: [
         {
-          heading: 'Exact Degree Characterization',
-          body: 'An Eulerian circuit traverses EVERY EDGE of a graph exactly once and returns to the starting vertex. An Eulerian trail traverses every edge once without necessarily returning.',
+          heading: '5.6 Exact Degree Parity Characterization',
+          body: 'An Euler trail uses every edge exactly once. An Euler circuit is an Euler trail that returns to its start. For a connected undirected graph (ignoring isolated vertices):',
           points: [
-            'Connected Undirected Graph has an Eulerian Circuit iff EVERY vertex has EVEN degree.',
-            'Connected Undirected Graph has an Eulerian Path (non-closed trail) iff EXACTLY TWO vertices have ODD degree (start and end at the odd-degree vertices).',
-            'Directed Graph has an Eulerian Circuit iff it is weakly connected (on non-isolated vertices) and indeg(v) = outdeg(v) for all v.'
+            '0 odd-degree vertices ⇔ Euler circuit exists (every vertex has even degree).',
+            'Exactly 2 odd-degree vertices ⇔ open Euler trail exists (starting and ending at those two odd-degree vertices), with no Euler circuit.',
+            'More than 2 odd-degree vertices ⇔ neither Euler trail nor Euler circuit exists.'
           ]
         }
       ],
       formulas: [
-        { label: 'Euler Circuit Condition', expression: 'All vertices have even degree' },
-        { label: 'Euler Path Condition', expression: '0 or 2 odd-degree vertices' },
-        { label: 'Complete Graph K_n', expression: 'Euler circuit iff n is odd (n ≥ 3)' }
+        { label: 'Euler Circuit', expression: 'Connected + 0 odd-degree vertices' },
+        { label: 'Open Euler Trail', expression: 'Connected + exactly 2 odd-degree vertices' }
       ],
       examTips: [
-        'For Complete Bipartite Graph K_{m,n}: Eulerian circuit exists iff BOTH m and n are even!',
-        'Hypercube Q_n is n-regular, so Q_n has an Eulerian circuit iff n is even.'
+        'Euler = every edge once. Hamilton = every vertex once.',
+        'If a connected graph has exactly two odd-degree vertices, it has an Euler trail but no Euler circuit.'
       ],
       examples: [
         {
-          title: 'Eulerian Properties of K_{4,6} and K₅',
-          problem: 'Determine whether K_{4,6}, K_{3,4}, and K₅ contain Eulerian circuits.',
+          title: 'Worked Example — Checking Odd-Degree Vertices',
+          problem: 'Determine Euler properties for K₅, K₄, and a connected graph with degrees {2, 2, 3, 3, 4}.',
           steps: [
-            'In K_{4,6}, degrees are 6 and 4 (all even) → Eulerian circuit EXISTS.',
-            'In K_{3,4}, 3 vertices have degree 4 (even) and 4 vertices have degree 3 (odd) → 4 odd vertices ⇒ NEITHER Eulerian circuit NOR Eulerian path.',
-            'In K₅, every vertex has degree 4 (even) → Eulerian circuit EXISTS.'
+            'In K₅, all 5 vertices have degree 4 (0 odd vertices) ⇒ Euler circuit exists.',
+            'In K₄, all 4 vertices have degree 3 (4 odd vertices > 2) ⇒ no Euler trail or circuit.',
+            'With degrees {2, 2, 3, 3, 4}, there are 2 odd-degree vertices ⇒ open Euler trail exists, no closed circuit.'
           ],
-          answer: 'K_{4,6} and K₅ have Eulerian circuits; K_{3,4} has none.'
+          answer: 'K₅: Euler circuit; K₄: none; {2,2,3,3,4}: open Euler trail.'
         }
       ],
       quiz: [
@@ -477,39 +488,38 @@ export const graphTheorySection: Section = {
     {
       id: 'hamiltonian-paths',
       title: 'Hamiltonian Paths and Circuits',
-      summary: 'Hamiltonian cycles, Dirac’s and Ore’s sufficient conditions, Gray codes on Q_n, and NP-completeness contrast with Eulerian circuits.',
+      summary: 'A Hamiltonian path visits every vertex exactly once; a Hamiltonian circuit returns to the start. Covers Dirac’s and Ore’s sufficient conditions.',
       readMinutes: 5,
       diagramType: 'euler-hamilton',
       diagramCaption: 'Hamiltonian Circuit & Dirac/Ore Visualizer — trace vertex-visiting cycles vs non-Hamiltonian Petersen Graph.',
       concepts: [
         {
-          heading: 'Necessary vs Sufficient Conditions',
-          body: 'A Hamiltonian Circuit visits EVERY VERTEX exactly once and returns to start. Unlike Eulerian circuits, NO simple necessary-and-sufficient characterization is known (Hamiltonian Cycle is NP-complete!).',
+          heading: '5.7 Hamiltonian Conditions & Contrast with Euler',
+          body: 'A Hamiltonian path visits every vertex exactly once; a Hamiltonian circuit (cycle) also returns to the start. Degree parity does NOT provide a complete Hamiltonian test—no simple necessary-and-sufficient degree test exists for general Hamiltonicity.',
           points: [
-            'Dirac’s Theorem (Sufficient): Simple graph with n ≥ 3 vertices where deg(v) ≥ n/2 for every vertex v is Hamiltonian.',
-            'Ore’s Theorem (Sufficient): Simple graph with n ≥ 3 where deg(u) + deg(v) ≥ n for every pair of NON-adjacent vertices u, v is Hamiltonian.',
-            'Bipartite Necessary Condition: A bipartite graph with parts V₁, V₂ can have a Hamiltonian cycle ONLY IF |V₁| = |V₂|.'
+            'Dirac’s sufficient condition: for a simple graph with n ≥ 3, if every vertex has deg(v) ≥ n/2, the graph is Hamiltonian.',
+            'Ore’s sufficient condition: for every pair of non-adjacent vertices u, v (n ≥ 3), if deg(u) + deg(v) ≥ n, the graph is Hamiltonian.'
           ]
         }
       ],
       formulas: [
-        { label: "Dirac's Condition", expression: 'deg(v) ≥ n/2 ∀v (n ≥ 3) ⇒ Hamiltonian' },
-        { label: "Ore's Condition", expression: 'deg(u) + deg(v) ≥ n ∀ non-adjacent u,v' },
-        { label: 'Bipartite K_{m,n}', expression: 'Hamiltonian circuit iff m = n ≥ 2' }
+        { label: "Dirac's Sufficient Condition", expression: 'n ≥ 3 and ∀v, deg(v) ≥ n/2 ⇒ Hamiltonian' },
+        { label: "Ore's Sufficient Condition", expression: 'n ≥ 3 and ∀ non-adjacent u, v, deg(u) + deg(v) ≥ n ⇒ Hamiltonian' }
       ],
       examTips: [
-        'Dirac and Ore are SUFFICIENT but NOT necessary (e.g., C₁₀ has deg = 2 < 5 yet is trivially Hamiltonian!).',
-        'The famous Petersen graph (10 vertices, 3-regular) has a Hamiltonian PATH, but NO Hamiltonian CIRCUIT!'
+        'Euler = every edge once. Hamilton = every vertex once.',
+        'Dirac and Ore are sufficient conditions, not necessary (e.g., an n-cycle Cₙ has degree 2 yet is always Hamiltonian).'
       ],
       examples: [
         {
-          title: 'Testing Hamiltonian Circuits on K_{m,n}',
-          problem: 'Does K_{3,4} have a Hamiltonian path? Does it have a Hamiltonian circuit?',
+          title: 'Worked Example — Checking Dirac’s & Ore’s Conditions',
+          problem: 'A simple graph on n = 8 vertices has every vertex of degree at least 4. Does it have a Hamiltonian circuit?',
           steps: [
-            'Since vertices alternate between V₁ (size 3) and V₂ (size 4) along any path, a path of 7 vertices starts and ends in V₂: V₂-V₁-V₂-V₁-V₂-V₁-V₂. So Hamiltonian PATH exists!',
-            'To close a circuit back to V₂ requires equal numbers from V₁ and V₂, impossible since 3 ≠ 4. No Hamiltonian CIRCUIT.'
+            'Here n = 8 ≥ 3 and n / 2 = 4.',
+            'Every vertex satisfies deg(v) ≥ 4 = n/2.',
+            'By Dirac’s theorem (and similarly Ore’s, since 4 + 4 ≥ 8), the graph is guaranteed to be Hamiltonian.'
           ],
-          answer: 'Has a Hamiltonian path; no Hamiltonian circuit.'
+          answer: 'Yes, guaranteed Hamiltonian by Dirac’s condition.'
         }
       ],
       quiz: [
@@ -556,46 +566,41 @@ export const graphTheorySection: Section = {
     {
       id: 'planar-graph',
       title: 'Planar Graph',
-      summary: 'Planar embeddings, Euler’s Formula (v − e + f = 2), edge bounds (e ≤ 3v − 6 and e ≤ 2v − 4), and Kuratowski’s K₅ & K_{3,3} theorem.',
-      readMinutes: 6,
+      summary: 'A planar graph can be drawn in the plane without edge crossings. Connected planar embeddings satisfy V − E + F = 2, E ≤ 3V − 6, and K₅, K₃,₃ are non-planar.',
+      readMinutes: 5,
       diagramType: 'planar-coloring',
       diagramCaption: 'Planar Embedding & Euler Formula Explorer — verify v − e + f = 2 and compare planar K₄ vs non-planar K₅ & K_{3,3}.',
       concepts: [
         {
-          heading: 'Euler’s Formula & Edge Bounds',
-          body: 'A graph is Planar if it can be drawn in the plane without any edges crossing.',
+          heading: '5.8 Planarity, Euler’s Formula & Edge Bounds',
+          body: 'A planar graph can be drawn in the plane without edge crossings. For a connected planar embedding, counting the outer face gives Euler’s formula:',
           points: [
-            'Euler’s Formula (connected planar graph): v − e + f = 2 (where f includes the unbounded outer region). For k components: v − e + f = k + 1.',
-            'General planar bound (v ≥ 3): e ≤ 3v − 6.',
-            'Triangle-free planar bound (e.g., bipartite planar, v ≥ 3): e ≤ 2v − 4.',
-            'Every simple planar graph has at least one vertex of degree ≤ 5.'
+            'Euler’s formula (connected planar graph): V − E + F = 2.',
+            'Simple connected planar graph with V ≥ 3: E ≤ 3V − 6.',
+            'Simple connected planar bipartite graph with V ≥ 3: E ≤ 2V − 4.',
+            'Standard non-planar graphs: K₅ and K₃,₃.'
           ]
-        },
-        {
-          heading: 'Kuratowski’s Theorem',
-          body: 'A graph is non-planar IF AND ONLY IF it contains a subgraph that is a subdivision (homeomorphic) of K₅ (5-clique) or K_{3,3} (3-utility bipartite graph).'
         }
       ],
       formulas: [
-        { label: "Euler's Formula", expression: 'v − e + f = 2 (connected)' },
-        { label: 'Planar Edge Bound', expression: 'e ≤ 3v − 6 (simple, v ≥ 3)' },
-        { label: 'Triangle-Free Bound', expression: 'e ≤ 2v − 4 (no C₃, v ≥ 3)' }
+        { label: "Euler's Formula", expression: 'V − E + F = 2 (counting outer face)' },
+        { label: 'General Planar Bound (V ≥ 3)', expression: 'E ≤ 3V − 6' },
+        { label: 'Bipartite Planar Bound (V ≥ 3)', expression: 'E ≤ 2V − 4' }
       ],
       examTips: [
-        'Proving K₅ is non-planar: v = 5, e = 10 > 3(5) − 6 = 9!',
-        'Proving K_{3,3} is non-planar: v = 6, e = 9, bipartite (triangle-free) ⇒ 9 > 2(6) − 4 = 8!',
-        'If a connected planar graph has 6 vertices all of degree 4: e = (6×4)/2 = 12, then f = 2 − 6 + 12 = 8 faces!'
+        'Use E ≤ 3V − 6 to quickly disprove planarity for general simple graphs (like K₅: 10 > 9).',
+        'For bipartite (triangle-free) graphs like K₃,₃, use the tighter bound E ≤ 2V − 4 (9 > 8).'
       ],
       examples: [
         {
-          title: 'Finding Planar Regions from Degree Sequence',
-          problem: 'A connected planar graph has 8 vertices and each vertex has degree 3. How many regions (faces) does its planar drawing have?',
+          title: 'Worked Example — Testing K₅ and K₃,₃ for Non-Planarity',
+          problem: 'Show why K₅ and K₃,₃ cannot be planar, and find faces F for a connected planar graph with V = 8 and E = 12.',
           steps: [
-            'By Handshaking Lemma: 2e = 8 × 3 = 24 ⇒ e = 12.',
-            'Apply Euler’s Formula: v − e + f = 2 ⇒ 8 − 12 + f = 2.',
-            'f = 6 regions (this is the 3D cube graph Q₃!).'
+            'For K₅: V = 5, E = 10. Bound 3V − 6 = 15 − 6 = 9 < 10 ⇒ non-planar.',
+            'For K₃,₃: V = 6, E = 9, bipartite. Bound 2V − 4 = 12 − 4 = 8 < 9 ⇒ non-planar.',
+            'For V = 8, E = 12: F = 2 − V + E = 2 − 8 + 12 = 6 faces.'
           ],
-          answer: '6 regions'
+          answer: 'K₅ and K₃,₃ violate planar edge bounds; F = 6 faces.'
         }
       ],
       quiz: [
@@ -632,45 +637,39 @@ export const graphTheorySection: Section = {
     {
       id: 'graph-coloring',
       title: 'Graph Coloring',
-      summary: 'Proper vertex coloring, chromatic number χ(G), Brooks’ Theorem, Four-Color Theorem, edge coloring, and chromatic polynomials.',
-      readMinutes: 6,
+      summary: 'A proper vertex coloring assigns different colors to adjacent vertices. The chromatic number χ(G) is 2 for even cycles/trees/bipartite graphs, 3 for odd cycles, n for Kₙ, and ≤ 4 for planar graphs.',
+      readMinutes: 5,
       diagramType: 'planar-coloring',
       diagramCaption: 'Interactive Graph Coloring Studio — click vertices to assign colors and verify chromatic number χ(G) constraints.',
       concepts: [
         {
-          heading: 'Chromatic Number χ(G)',
-          body: 'The chromatic number χ(G) is the minimum number of colors needed to color all vertices so that no two adjacent vertices share the same color.',
+          heading: '5.9 Chromatic Number χ(G)',
+          body: 'A proper vertex coloring gives different colors to adjacent vertices; the minimum number needed is the chromatic number χ(G).',
           points: [
-            'χ(K_n) = n (complete graph).',
-            'χ(G) = 2 iff G is bipartite (with ≥ 1 edge).',
-            'Cycle C_n: χ(C_n) = 2 if n is even; χ(C_n) = 3 if n is odd.',
-            'Wheel W_n (n-cycle + 1 hub): χ(W_n) = 3 if n is even; χ(W_n) = 4 if n is odd.',
-            'Four-Color Theorem: Every loopless planar graph has χ(G) ≤ 4.'
+            'Complete graph: χ(Kₙ) = n.',
+            'Cycles: an even cycle needs 2 colors; an odd cycle needs 3 colors.',
+            'Bipartite & Trees: a nontrivial bipartite graph needs 2 colors; a tree with at least one edge needs 2 colors.',
+            'Planar graphs: every planar graph can be colored with at most 4 colors.'
           ]
-        },
-        {
-          heading: 'Bounds & Register Allocation',
-          body: 'General upper bound: χ(G) ≤ Δ(G) + 1 (max degree + 1). Brooks’ Theorem tightens this to χ(G) ≤ Δ(G) unless G is a complete graph or an odd cycle. Graph coloring models compiler register allocation and exam timetabling.'
         }
       ],
       formulas: [
-        { label: 'Odd vs Even Cycle', expression: 'χ(C_{2k}) = 2, χ(C_{2k+1}) = 3' },
-        { label: 'Chromatic Polynomial of Tree', expression: 'P(T_n, k) = k(k − 1)^{n−1}' },
-        { label: 'Planar Upper Bound', expression: 'χ(G) ≤ 4 (Appel–Haken Theorem)' }
+        { label: 'Complete & Cycle Bounds', expression: 'χ(Kₙ) = n ; χ(C_{2k}) = 2 ; χ(C_{2k+1}) = 3' },
+        { label: 'Planar Chromatic Bound', expression: 'χ(G) ≤ 4 for every planar graph' }
       ],
       examTips: [
-        'Watch out for Wheel Graph W_n notation! Some books call W_n a hub + C_n (n + 1 vertices), others call W_n an n-vertex wheel. Check the context carefully: odd cycle rim needs 3 colors + 1 hub = 4!',
-        'Independent Set α(G) and χ(G) satisfy χ(G) ≥ n / α(G).'
+        'Bipartite graphs (and trees with ≥ 1 edge) are always 2-colorable.',
+        'Adding a single hub vertex connected to all vertices of an odd cycle raises the chromatic number from 3 to 4.'
       ],
       examples: [
         {
-          title: 'Chromatic Polynomial of a 4-Vertex Tree',
-          problem: 'In how many ways can a tree on 4 vertices be properly colored using k = 3 colors?',
+          title: 'Worked Example — Coloring Even Cycle C₆ vs Odd Cycle C₅',
+          problem: 'Compare the chromatic numbers of C₆ and C₅.',
           steps: [
-            'For any tree on n vertices, chromatic polynomial is k(k − 1)^{n−1}.',
-            'Substitute n = 4, k = 3: 3 · (3 − 1)^{4−1} = 3 · 2³ = 3 × 8 = 24 ways.'
+            'A cycle C₆ has even length: alternating two colors around it leaves the last vertex adjacent to a different color ⇒ χ(C₆) = 2.',
+            'C₅ has odd length: alternating two colors eventually forces adjacent vertices to share a color, so a 3rd color is needed ⇒ χ(C₅) = 3.'
           ],
-          answer: '24 proper colorings'
+          answer: 'χ(C₆) = 2; χ(C₅) = 3.'
         }
       ],
       quiz: [
@@ -712,44 +711,39 @@ export const graphTheorySection: Section = {
     {
       id: 'bipartite-graphs',
       title: 'Bipartite Graphs',
-      summary: 'Bipartition (V₁, V₂), odd-cycle characterization, complete bipartite K_{m,n}, Hall’s Marriage Theorem, and maximum matching.',
+      summary: 'A bipartite graph splits vertices into two parts so every edge crosses between parts. A graph is bipartite iff it contains no odd cycle, and Kₘ,ₙ has m + n vertices and mn edges.',
       readMinutes: 5,
       diagramType: 'bipartite-matching',
       diagramCaption: 'Bipartite 2-Coloring & Hall’s Marriage Explorer — inspect partition sets V₁, V₂ and valid matchings.',
       concepts: [
         {
-          heading: 'Characterization & Properties',
-          body: 'A graph G = (V, E) is Bipartite if V can be partitioned into two disjoint sets V₁ and V₂ such that every edge connects a vertex in V₁ to a vertex in V₂.',
+          heading: '5.10 Bipartite Characterization & Complete Bipartite Kₘ,ₙ',
+          body: 'In a bipartite graph, vertices can be partitioned into two disjoint sets so that every edge crosses between the two parts (never within the same part).',
           points: [
-            'Theorem: A graph is Bipartite IF AND ONLY IF it contains NO odd-length cycles (testable via BFS 2-coloring in O(V + E)).',
-            'Complete Bipartite K_{m,n} has m + n vertices and m · n edges.',
-            'Maximum edges in ANY bipartite graph on n vertices is ⌊n² / 4⌋ (achieved by K_{⌊n/2⌋, ⌈n/2⌉}).'
+            'Characterization: A graph is bipartite if and only if it has NO odd cycle.',
+            'Coloring: Every bipartite graph can be properly colored with at most 2 colors.',
+            'Complete bipartite graph Kₘ,ₙ has m + n vertices and m·n edges.'
           ]
-        },
-        {
-          heading: 'Hall’s Marriage Theorem',
-          body: 'A bipartite graph G = (V₁, V₂, E) has a matching that covers all of V₁ IF AND ONLY IF for every subset S ⊆ V₁, |N(S)| ≥ |S| (where N(S) is the neighbor set of S).'
         }
       ],
       formulas: [
-        { label: 'Max Edges in Bipartite', expression: '⌊n² / 4⌋ (Turán / Mantel Theorem)' },
-        { label: 'K_{m,n} Edges', expression: 'm · n edges' },
-        { label: "Hall's Condition", expression: '∀S ⊆ V₁, |N(S)| ≥ |S|' }
+        { label: 'Complete Bipartite Kₘ,ₙ', expression: '|V| = m + n ; |E| = m·n' },
+        { label: 'Bipartite Edge Maximum', expression: 'Max edges on n vertices = ⌊n² / 4⌋' }
       ],
       examTips: [
-        'Hypercube graphs Q_n are ALWAYS bipartite (partition vertices by even vs odd number of 1s in their n-bit binary label)!',
-        'K_{3,3} is bipartite AND non-planar; K_{2,n} is always planar.'
+        'Quick check: Is C₇ bipartite? No, because it is an odd cycle.',
+        'For any bipartite graph, every edge goes between parts, so triangle-free bound E ≤ 2V − 4 applies when planar (V ≥ 3).'
       ],
       examples: [
         {
-          title: 'Maximum Edges in Triangle-Free / Bipartite Graph',
-          problem: 'What is the maximum number of edges in a simple bipartite graph with 11 vertices?',
+          title: 'Worked Example — Testing C₆, C₇, and K₄,₅',
+          problem: 'Check whether C₆ and C₇ are bipartite, and find the vertex and edge counts of K₄,₅.',
           steps: [
-            'Split 11 vertices as evenly as possible: 5 and 6.',
-            'Number of edges in K_{5,6} = 5 × 6 = 30.',
-            'Formula check: ⌊11² / 4⌋ = ⌊121 / 4⌋ = 30.'
+            'C₆ has no odd cycles ⇒ bipartite (2-colorable).',
+            'C₇ is itself an odd cycle of length 7 ⇒ NOT bipartite.',
+            'For K₄,₅: |V| = 4 + 5 = 9 vertices, |E| = 4 × 5 = 20 edges.'
           ],
-          answer: '30 edges'
+          answer: 'C₆ is bipartite; C₇ is not; K₄,₅ has 9 vertices and 20 edges.'
         }
       ],
       quiz: [
@@ -791,49 +785,42 @@ export const graphTheorySection: Section = {
     {
       id: 'trees-rooted-trees',
       title: 'Trees and Rooted Trees',
-      summary: 'Equivalent characterizations of trees, m-ary trees, full/complete binary trees, leaf-internal node identities, and Catalan numbers.',
+      summary: 'A tree is connected and acyclic with n − 1 edges and a unique simple path between every pair. Covers rooted-tree terms and full, complete, and perfect binary trees.',
       readMinutes: 6,
       diagramType: 'tree-huffman',
       diagramCaption: 'Rooted & Full m-ary Tree Visualizer — inspect internal nodes i, leaves l, and height h bounds.',
       concepts: [
         {
-          heading: 'Unrooted Tree Equivalences',
-          body: 'An undirected graph T on n vertices is a Tree iff it satisfies ANY two of: Connected, Acyclic, or |E| = n − 1.',
+          heading: '5.11 Tree Equivalences & Rooted Trees',
+          body: 'A tree is connected and acyclic. Equivalent facts: a tree with n vertices has n − 1 edges; exactly one simple path joins each vertex pair; removing any edge disconnects it; adding an edge creates one cycle.',
           points: [
-            'Every pair of vertices in a tree is connected by a UNIQUE simple path.',
-            'Adding any single edge creates a unique cycle; removing any edge disconnects T.',
-            'A Forest with n vertices and k connected components has exactly n − k edges.'
-          ]
-        },
-        {
-          heading: 'Full m-ary Tree Identities (High-Yield NET)',
-          body: 'In a FULL m-ary tree (every internal node has exactly m children) with i internal nodes, l leaves, and n total vertices:',
-          points: [
-            'n = m·i + 1.',
-            'l = (m − 1)·i + 1.',
-            'For Binary Trees (m = 2): l = i + 1 (leaves = internal nodes + 1!).',
-            'Height bounds for m-ary tree of height h: at most m^h leaves (so h ≥ ⌈log_m(l)⌉).'
+            'Rooted-tree terms: root, parent, child, sibling, leaf, internal node, depth, and height.',
+            'Binary tree: at most two children per node.',
+            'Full binary tree: each node has either 0 or 2 children (every internal node has exactly two children).',
+            'Complete binary tree: all levels except possibly the last are full, and the last level is filled left to right.',
+            'Perfect binary tree: all internal nodes have two children and all leaves share the same depth.'
           ]
         }
       ],
       formulas: [
-        { label: 'Full m-ary Total Nodes', expression: 'n = m·i + 1' },
-        { label: 'Full m-ary Leaves', expression: 'l = (m − 1)·i + 1' },
-        { label: 'Unlabeled Binary Trees (Catalan)', expression: 'C_n = (1/(n + 1)) · C(2n, n)' }
+        { label: 'Tree Edge Count', expression: '|E| = n − 1 (for n vertices)' },
+        { label: 'Full Binary Tree Counts', expression: 'leaves = i + 1 ; total nodes = 2i + 1' },
+        { label: 'Full m-ary Tree', expression: 'n = m·i + 1 ; leaves = (m − 1)i + 1' }
       ],
       examTips: [
-        'For m = 3 (ternary) or m = 4 (4-ary) full trees, UGC NET directly asks for number of leaves given internal nodes: use l = (m − 1)i + 1!',
-        'Number of structurally distinct binary trees on n nodes is the n-th Catalan number: C₁=1, C₂=2, C₃=5, C₄=14, C₅=42.'
+        'In a full binary tree with i internal nodes, leaves = i + 1 and total nodes = 2i + 1.',
+        'Every pair of vertices in a tree is joined by a unique simple path.'
       ],
       examples: [
         {
-          title: 'Leaves in a Full 4-ary Tree',
-          problem: 'A full 4-ary tree has 20 internal nodes. Find its total vertices and number of leaves.',
+          title: 'Worked Example — Full Binary Tree Counts',
+          problem: 'A full binary tree has 7 internal nodes. Find its number of leaves and total nodes.',
           steps: [
-            'Total vertices n = m·i + 1 = 4(20) + 1 = 81.',
-            'Leaves l = (m − 1)i + 1 = (4 − 1)(20) + 1 = 61 (check: 20 + 61 = 81).'
+            'In a full binary tree, every internal node has exactly 2 children.',
+            'Leaves = i + 1 = 7 + 1 = 8.',
+            'Total nodes = 2i + 1 = 2(7) + 1 = 15 (check: 7 + 8 = 15).'
           ],
-          answer: '81 total vertices; 61 leaves.'
+          answer: '8 leaves and 15 total nodes.'
         }
       ],
       quiz: [
@@ -870,45 +857,40 @@ export const graphTheorySection: Section = {
     {
       id: 'prefix-codes',
       title: 'Prefix Codes',
-      summary: 'Prefix-free (instantaneous) codes, Kraft-McMillan inequality, binary coding trees, and optimal Huffman coding.',
+      summary: 'A prefix code ensures no codeword is the prefix of another for unambiguous left-to-right decoding. Huffman coding constructs an optimal prefix code greedily.',
       readMinutes: 5,
       diagramType: 'tree-huffman',
       diagramCaption: 'Huffman Optimal Prefix Code Tree — inspect symbol frequencies, tree merge order, and weighted path length.',
       concepts: [
         {
-          heading: 'Prefix-Free Codes & Kraft Inequality',
-          body: 'A code is a Prefix Code if NO codeword is a prefix of any other codeword. Prefix codes allow unambiguous, instantaneous left-to-right decoding without separator markers.',
+          heading: '5.12 Prefix Codes & Huffman Coding',
+          body: 'A prefix code is a variable-length code in which no codeword is the prefix of another. This makes decoding unambiguous from left to right without delimiters.',
           points: [
-            'Tree correspondence: Symbols sit ONLY at the LEAVES of a binary tree (left branch = 0, right branch = 1).',
-            'Kraft Inequality: A binary prefix code with codeword lengths l₁, l₂, ..., l_n exists iff ∑_{i=1}^n 2^{−lᵢ} ≤ 1.'
+            'Symbols appear exclusively at the leaves of a binary coding tree (branches labeled 0 and 1).',
+            'Huffman coding repeatedly combines the two least frequent symbols/nodes and labels branches 0 and 1 to construct an optimal prefix code for known symbol frequencies.',
+            'More frequent symbols sit closer to the root and receive shorter codewords.'
           ]
-        },
-        {
-          heading: 'Huffman Coding Algorithm',
-          body: 'Huffman’s greedy algorithm constructs an optimal prefix code minimizing expected bits ∑ fᵢ · lᵢ: repeatedly merge the two lowest-frequency nodes until one root remains. Time complexity: O(n log n) with a min-heap.'
         }
       ],
       formulas: [
-        { label: "Kraft's Inequality", expression: '∑ 2^{−lᵢ} ≤ 1 (prefix code existence)' },
-        { label: 'Average Code Length', expression: 'L_avg = ∑ pᵢ · lᵢ (bits/symbol)' },
-        { label: 'Huffman Complexity', expression: 'O(n log n) with min-priority queue' }
+        { label: "Kraft's Inequality", expression: 'Σ 2^{−lᵢ} ≤ 1' },
+        { label: 'Total Encoded Bits', expression: 'Σ frequencyᵢ × lengthᵢ' }
       ],
       examTips: [
-        'For any prefix code tree, verify ∑ 2^{−lᵢ} ≤ 1! If the sum exceeds 1 (e.g., lengths {1, 2, 2, 3} give 1/2+1/4+1/4+1/8 = 9/8 > 1), NO prefix code is possible.',
-        'In Huffman coding, the two least-frequent symbols ALWAYS share the maximum depth as siblings!'
+        'Because no codeword can be a prefix of another, symbols sit strictly at leaves—never at internal nodes.',
+        'At every step of Huffman coding, merge the two smallest frequencies currently available.'
       ],
       examples: [
         {
-          title: 'Building a Huffman Code & Weighted Path Length',
-          problem: 'Characters A, B, C, D, E have frequencies 5, 9, 12, 13, 16. Find minimum total bits needed.',
+          title: 'Worked Example — Huffman Merging Strategy',
+          problem: 'Characters have frequencies {a: 10, b: 15, c: 30, d: 45}. Build the optimal Huffman code lengths.',
           steps: [
-            'Sort: 5(A), 9(B), 12(C), 13(D), 16(E).',
-            'Merge 5+9 = 14 → list: 12(C), 13(D), 14(AB), 16(E).',
-            'Merge 12+13 = 25 → list: 14(AB), 16(E), 25(CD).',
-            'Merge 14+16 = 30 → list: 25(CD), 30(ABE). Merge 25+30 = 55.',
-            'Depths: C(2), D(2), E(2), A(3), B(3). Total bits = (12+13+16)×2 + (5+9)×3 = 82 + 42 = 124 bits.'
+            'Merge the two least frequent nodes: 10(a) + 15(b) = 25(ab).',
+            'Remaining weights: 25(ab), 30(c), 45(d). Merge 25(ab) + 30(c) = 55(abc).',
+            'Merge 55(abc) + 45(d) = 100.',
+            'Resulting depths (codeword lengths): d = 1, c = 2, a = 3, b = 3; total bits = 45(1) + 30(2) + 10(3) + 15(3) = 180.'
           ],
-          answer: '124 total bits (average 124/55 ≈ 2.25 bits/char).'
+          answer: 'Optimal lengths: d(1), c(2), a(3), b(3); total = 180 bits.'
         }
       ],
       quiz: [
@@ -950,44 +932,51 @@ export const graphTheorySection: Section = {
     {
       id: 'tree-traversals',
       title: 'Tree Traversals',
-      summary: 'Preorder (NLR), Inorder (LNR), Postorder (LRN), Level-order (BFS), Expression Trees (Polish/Reverse Polish), and tree reconstruction.',
+      summary: 'Covers Preorder (Root, Left, Right), Inorder (Left, Root, Right), Postorder (Left, Right, Root), and Level-order (BFS) traversals, plus BST sorting.',
       readMinutes: 5,
       diagramType: 'tree-traversal',
       diagramCaption: 'Interactive Tree Traversal Animator — switch between Preorder, Inorder, Postorder, and Level-order step-by-step.',
       concepts: [
         {
-          heading: 'Depth-First & Breadth-First Traversals',
-          body: 'Visiting every node in a rooted binary tree systematically:',
+          heading: '5.13 Tree Traversals',
+          body: 'In a rooted tree, depth-first orders (preorder, inorder, postorder) visit subtrees recursively, while level-order uses breadth-first traversal with a queue:',
           points: [
-            'Preorder (Root → Left → Right): produces Prefix (Polish) notation on expression trees.',
-            'Inorder (Left → Root → Right): visits a Binary Search Tree (BST) in sorted ascending order!',
-            'Postorder (Left → Right → Root): produces Postfix (Reverse Polish) notation; used for evaluating expression trees and freeing memory.',
-            'Level-order: uses a Queue (BFS) top-to-bottom, left-to-right.'
+            'Preorder: visits root before subtrees (Root, Left, Right).',
+            'Inorder: visits left subtree, then root, then right subtree (for binary trees). Inorder traversal of a binary search tree visits keys in sorted order.',
+            'Postorder: visits subtrees before root (Left, Right, Root).',
+            'Level order: visits nodes level by level using breadth-first search (queue).'
           ]
-        },
+        }
+      ],
+      tables: [
         {
-          heading: 'Unique Tree Reconstruction Rule',
-          body: 'Preorder + Postorder CANNOT uniquely reconstruct a general binary tree (ambiguous when nodes have 1 child), UNLESS the tree is strictly full (every internal node has 2 children). However, Inorder + Preorder (or Inorder + Postorder) ALWAYS uniquely reconstructs ANY binary tree!'
+          title: 'Binary Tree Traversal Orders',
+          headers: ['Traversal', 'Visit Order'],
+          rows: [
+            ['Preorder', 'Root, Left, Right'],
+            ['Inorder', 'Left, Root, Right (sorted order for a BST)'],
+            ['Postorder', 'Left, Right, Root'],
+            ['Level order', 'Level by level, typically using a queue']
+          ]
         }
       ],
       formulas: [
-        { label: 'Unique Reconstruction', expression: 'Inorder + (Preorder OR Postorder)' },
-        { label: 'Pre + Post Ambiguity', expression: 'Unique iff tree is Full Binary (0 or 2 children)' }
+        { label: 'BST Property', expression: 'Inorder traversal yields sorted ascending keys' },
+        { label: 'Unique Reconstruction', expression: 'Inorder + (Preorder OR Postorder)' }
       ],
       examTips: [
-        'Quick trick to find Postorder from Preorder + Inorder: First element of Preorder is Root; find Root in Inorder to split Left and Right subtrees; recurse!',
-        'If Preorder = Postorder reverse? Specifically, Preorder and Postorder are exact reverses of each other only when the tree is a single linear chain (every node has ≤ 1 child).'
+        'Inorder traversal of a Binary Search Tree always visits keys in sorted ascending order.',
+        'Preorder gives the root first; Postorder gives the root last; Inorder splits Left and Right subtrees around the root.'
       ],
       examples: [
         {
-          title: 'Reconstructing Binary Tree from Preorder & Inorder',
-          problem: 'Preorder: A B D E C F. Inorder: D B E A F C. Find the Postorder traversal.',
+          title: 'Worked Example — Postorder from Preorder & Inorder',
+          problem: 'Given Preorder: A B D E C F and Inorder: D B E A F C, find Postorder.',
           steps: [
-            'Root from Preorder = A.',
-            'In Inorder D B E | A | F C: Left subtree = {D, B, E}, Right subtree = {F, C}.',
-            'Left subtree Preorder B D E, Inorder D B E ⇒ Root B, Left D, Right E ⇒ Postorder: D E B.',
-            'Right subtree Preorder C F, Inorder F C ⇒ Root C, Left F ⇒ Postorder: F C.',
-            'Combine (Left, Right, Root): D E B F C A.'
+            'First element of Preorder is root A.',
+            'Locate A in Inorder: Left subtree is {D, B, E}; Right subtree is {F, C}.',
+            'Recursively: Left (Pre B D E, In D B E) gives Postorder D E B; Right (Pre C F, In F C) gives Postorder F C.',
+            'Combine Left, Right, Root: D E B F C A.'
           ],
           answer: 'D E B F C A'
         }
@@ -1031,44 +1020,45 @@ export const graphTheorySection: Section = {
     {
       id: 'spanning-trees-cutsets',
       title: 'Spanning Trees and Cut-Sets',
-      summary: 'Spanning tree counts (Cayley’s n^{n−2} & Matrix-Tree theorem), Kruskal & Prim MSTs, Cycle Property, Cut Property, and Fundamental Cut-Sets.',
+      summary: 'A spanning tree includes all V vertices using V − 1 edges. Covers Kruskal’s and Prim’s MST algorithms, MST uniqueness, cut-sets, bridges, min-cuts, and the cut property.',
       readMinutes: 6,
       diagramType: 'mst-cutset',
       diagramCaption: 'MST (Kruskal) & Fundamental Cut-Set Explorer — step through Kruskal’s edge selection and observe graph cuts.',
       concepts: [
         {
-          heading: 'Spanning Trees & Counting',
-          body: 'A Spanning Tree of connected graph G is a subgraph that is a tree containing ALL vertices of G (using n − 1 edges).',
+          heading: '5.14 Spanning Trees & Minimum Spanning Trees (MST)',
+          body: 'A spanning tree of a connected graph includes every vertex and is a tree, so it has n − 1 edges (V − 1). A disconnected graph has a spanning forest. A minimum spanning tree (MST) minimizes total edge weight.',
           points: [
-            'Cayley’s Formula: Complete graph K_n has exactly n^{n−2} labeled spanning trees.',
-            'Every spanning tree leaves e − (n − 1) = e − n + 1 chords (fundamental circuit rank / nullity).',
-            'Minimum Spanning Tree (MST) Algorithms: Kruskal’s sorts edges O(E log E) and uses Union-Find; Prim’s grows a single tree O((V + E) log V).'
+            'Kruskal: sort edges by increasing weight; add the next lightest edge that does not create a cycle; stop after n − 1 edges.',
+            'Prim: start at a vertex; repeatedly add the cheapest edge from the current tree to an outside vertex.',
+            'If all edge weights are distinct, the MST is unique; equal weights may permit multiple MSTs.'
           ]
         },
         {
-          heading: 'Cut-Sets & Fundamental Cut-Sets',
-          body: 'A Cut-Set is a minimal set of edges whose removal disconnects G. Every spanning tree T defines n − 1 Fundamental Cut-Sets (each removing 1 branch of T plus the chords crossing the induced vertex partition) and e − n + 1 Fundamental Circuits.'
+          heading: '5.15 Cut-Sets & Cut Property',
+          body: 'A cut partitions vertices into two non-empty subsets; its cut-set contains edges whose removal disconnects the two sides. A bridge is a one-edge cut. A minimum cut minimizes total capacity separating specified source and destination vertices. The cut property states a lightest edge crossing a cut is safe for some MST (and the unique lightest crossing edge is in every MST).'
         }
       ],
       formulas: [
-        { label: "Cayley's Formula (K_n)", expression: 'τ(K_n) = n^{n − 2}' },
-        { label: 'Fundamental Circuits (Nullity)', expression: 'μ = e − n + 1' },
-        { label: 'Fundamental Cut-Sets (Rank)', expression: 'r = n − 1' },
-        { label: 'MST Uniqueness', expression: 'Distinct edge weights ⇒ Unique MST' }
+        { label: 'Spanning Tree Edges', expression: '|E_T| = V − 1 (fundamental circuits: E − V + 1)' },
+        { label: "Cayley's Formula", expression: 'Labeled spanning trees of Kₙ = n^{n − 2}' },
+        { label: 'MST Uniqueness', expression: 'Distinct edge weights ⇒ unique MST' }
       ],
       examTips: [
-        'Cut-Set & Circuit Intersection Property: Any cut-set and any cycle MUST have an EVEN number of edges in common (0, 2, 4...).',
-        'For K_n: τ(K₃) = 3, τ(K₄) = 4² = 16, τ(K₅) = 5³ = 125.'
+        'Do not confuse: Dijkstra solves shortest path; Prim and Kruskal solve minimum spanning tree.',
+        'Any cycle and any cut-set share an even number of edges.'
       ],
       examples: [
         {
-          title: 'Fundamental Circuits and Cut-Sets of a Graph',
-          problem: 'A connected graph G has 8 vertices and 15 edges. Find the rank (number of branches / fundamental cut-sets) and nullity (number of chords / fundamental circuits) of any spanning tree.',
+          title: 'Worked Example — Kruskal’s MST Algorithm',
+          problem: 'Consider edges AB = 1, BC = 2, AC = 3, CD = 4, and BD = 5 on 4 vertices {A, B, C, D}. Find the MST weight using Kruskal.',
           steps: [
-            'Rank (edges in spanning tree = fundamental cut-sets): r = n − 1 = 8 − 1 = 7.',
-            'Nullity (chords = fundamental circuits): μ = e − n + 1 = 15 − 8 + 1 = 8.'
+            'Sort edges by weight: AB (1), BC (2), AC (3), CD (4), BD (5).',
+            'Choose AB (weight 1) and BC (weight 2).',
+            'Skip AC (weight 3) because it would form cycle A–B–C–A.',
+            'Choose CD (weight 4). Now 3 edges (= V − 1) connect all 4 vertices.'
           ],
-          answer: '7 fundamental cut-sets; 8 fundamental circuits.'
+          answer: 'MST edges {AB, BC, CD} with total weight 1 + 2 + 4 = 7.'
         }
       ],
       quiz: [
